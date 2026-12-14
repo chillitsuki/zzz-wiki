@@ -1,9 +1,10 @@
-# アーキテクチャ — v2.12
+# アーキテクチャ — v2.13
 
 ## 配信と構成
 GitHub Pages の main/root にある静的 HTML。ビルド工程なし。UI、CSS、JS、攻略データ、画像の大半が index.html 内にある。favicon は icon.svg。サーバー側の個人データ保存には Supabase を使用。
 
-- DOM: tasks / agents / disks / judge / calc / terms / content / updates
+- DOM: tasks / agents / team / disks / judge / calc / terms / content / updates
+- teamGuides に編成ごとのタイトル・確認日・メンバー（agentGuides の ID と役割を編成順に3件）・手順・出典を追加すると teamCard が描画する。各手順は見出し、短いフロー、見出し付きの補足の配列。公開用の固定データのみを使い、個人プロフィール・保存・同期とは独立。検索時は一致した詳細を展開し、検索解除で元の開閉状態に戻す。
 - lists: チェック項目配列（インデックスが保存データと対応）
 - sets: 6セット・9用途の厳選データ。独自評価の重みを持つ。
 - suitable、stats、discThumbs、gameDiscArt: キャラ適性・属性・ディスク画像等。
