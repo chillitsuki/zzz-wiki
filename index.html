@@ -104,7 +104,55 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
   #agentPicker .agent-choice{font-size:13px}
   .agent-guide dl{grid-template-columns:4.25em 1fr}
 }
-</style><header><small>PERSONAL ARCHIVE / V2.11</small><h1>ZENLESS ZONE ZERO</h1><div>攻略・育成・厳選ダッシュボード</div></header><nav><a href="#tasks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></svg><span>日課・週課</span></a><a href="#agents"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/></svg><span>育成</span></a><a href="#disks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="m5.6 5.6 3 3m6.8 6.8 3 3"/></svg><span>ディスク</span></a><a href="#judge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 2 2 4-4m-6 11 2 2 4-4M13 6h8m-8 9h8m-8 5h8"/></svg><span>厳選判定</span></a><a href="#calc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m6 0h1m-8 4h1m6 0h1"/></svg><span>計算機</span></a><a href="#terms"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2zm0 0v15"/></svg><span>用語辞典</span></a><a href="#content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M7 10v5m-2-2.5h5m5-1h.1m3 3h.1"/></svg><span>コンテンツ</span></a><a href="#updates"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 7m-3-7V5m0 7h7m2-5v5l4 2"/></svg><span>更新履歴</span></a></nav><main><div id="cloudPanel" class="panel" style="margin:12px 0"><strong>クラウド同期</strong> <span id="cloudStatus" role="status" aria-live="polite">未ログイン</span><form id="cloudLogin" class="row"><label>メール<input id="cloudEmail" type="email" autocomplete="username" required></label><label>パスワード<input id="cloudPassword" type="password" autocomplete="current-password" required></label><button type="submit">ログイン</button></form><div id="cloudActions" hidden><button id="cloudRefresh" type="button">今すぐ同期</button> <button id="cloudLogout" type="button">ログアウト</button></div><p class="muted">初回ログイン時、クラウドに記録がある場合はそちらを優先します。端末の未同期データは別途バックアップ可能です。</p></div><input id="search" placeholder="攻略を検索（例：願火、HP、会心率）" type="search"><section id="tasks"><h2>日課・週課</h2><div class="grid"><article><h3>DAILY / 日課</h3><div id="daily"></div></article><article><h3>WEEKLY / 週課</h3><div id="weekly"></div></article></div><p class="muted">日本時間05:00更新（週課は月曜日）。進捗はこのブラウザ内だけに保存。式輿・危局などはゲーム内の個別期限を確認。</p></section>
+/* ディスク厳選 */
+.jd-modes,.jd-board,.jd-line,.jd-set,#subs>div{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.jd-modes{max-width:460px;margin-bottom:14px;padding:4px;gap:4px;background:#24282b;border-radius:10px}
+.jd-modes button,.jd-actions button,#agents .jd-link{min-height:44px;font-size:15px}
+.jd-modes button[aria-pressed=false],#jdUndo{background:transparent;color:#d0d5da;border-color:transparent}
+#agents .jd-link{margin-left:auto;color:var(--accent);background:#252b1e;border:1px solid #525e36;padding:6px 14px}
+#judge article{min-width:0}
+#judge label{display:grid;gap:5px;font-size:14px;color:#c5cdd5;min-width:0}
+#judge :is(select,input){width:100%;min-width:0;min-height:44px;font-size:16px}
+#judge summary{cursor:pointer;font-weight:600;line-height:1.6;padding:10px 0}
+#judge details{border-top:1px solid #393e44;margin-top:14px}
+#judge .muted,#jdNotice,#judge details p{font-size:14px;line-height:1.7;margin:8px 0}
+#jdSaved{font-size:13px;color:var(--accent);margin-left:8px}
+.jd-line{grid-template-columns:repeat(auto-fit,minmax(min(100%,134px),1fr));margin:12px 0}
+#jdContext>.jd-line{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+#jdContext{padding-bottom:10px}
+.jd-actions,#jdWho{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.jd-board{align-items:start}
+.jd-set{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#jdPieceField{margin-top:12px}
+#jdFallback{color:#f6c978}
+#jdIcon{flex-direction:column;gap:2px;font-size:12px}
+#jdIcon:empty{display:none}
+#subs{border-top:1px solid #393e44;margin-top:18px;padding-top:4px}
+#subs>div{grid-template-columns:minmax(0,1fr) minmax(88px,28%);margin-top:10px}
+#jdWho{color:#cdd5da;font-weight:600}
+#judgeresult{font-size:clamp(21px,2vw,26px);color:var(--accent);margin:14px 0 0}
+#judgehelp{margin:6px 0 14px}
+#jdWhy>div{border-top:1px solid #373c40;padding:12px 0;overflow-wrap:anywhere}
+#jdWhy strong{display:block;font-size:13px;color:#acbac7;margin-bottom:4px}
+#jdWhy .jd-target{border:1px solid #475835;background:#242d21;border-radius:8px;padding:12px 14px;margin-bottom:10px}
+#jdWhy .jd-target strong{color:var(--accent)}
+#judge :focus-visible{outline:2px solid #92ceff;outline-offset:2px}
+@media(min-width:1000px){.jd-output{position:sticky;top:82px}}
+@media(max-width:900px){.jd-board{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:600px){
+  #jdContext>.jd-line,#jdForm .jd-line{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #jdContext>.jd-line label,#jdBaseline .jd-wide{grid-column:1/-1}
+  #judge .jd-board .jd-line{grid-template-columns:1fr 1fr;gap:8px}
+  #judge .jd-board .jd-line label:last-child{grid-column:1/-1}
+  #agents .jd-link{margin:0;width:100%}
+  .jd-modes button{padding:4px;font-size:14px}
+  .jd-actions{gap:4px}
+  #jdUndo{font-size:13px}
+  #judge .jd-set{gap:6px}
+  #jdIcon span{display:none}
+  #jdIcon{padding-top:24px;grid-column:auto}
+}
+</style><header><small>PERSONAL ARCHIVE / V2.12</small><h1>ZENLESS ZONE ZERO</h1><div>攻略・育成・厳選ダッシュボード</div></header><nav><a href="#tasks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></svg><span>日課・週課</span></a><a href="#agents"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/></svg><span>育成</span></a><a href="#disks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="m5.6 5.6 3 3m6.8 6.8 3 3"/></svg><span>ディスク</span></a><a href="#judge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 2 2 4-4m-6 11 2 2 4-4M13 6h8m-8 9h8m-8 5h8"/></svg><span>厳選判定</span></a><a href="#calc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m6 0h1m-8 4h1m6 0h1"/></svg><span>計算機</span></a><a href="#terms"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2zm0 0v15"/></svg><span>用語辞典</span></a><a href="#content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M7 10v5m-2-2.5h5m5-1h.1m3 3h.1"/></svg><span>コンテンツ</span></a><a href="#updates"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 7m-3-7V5m0 7h7m2-5v5l4 2"/></svg><span>更新履歴</span></a></nav><main><div id="cloudPanel" class="panel" style="margin:12px 0"><strong>クラウド同期</strong> <span id="cloudStatus" role="status" aria-live="polite">未ログイン</span><form id="cloudLogin" class="row"><label>メール<input id="cloudEmail" type="email" autocomplete="username" required></label><label>パスワード<input id="cloudPassword" type="password" autocomplete="current-password" required></label><button type="submit">ログイン</button></form><div id="cloudActions" hidden><button id="cloudRefresh" type="button">今すぐ同期</button> <button id="cloudLogout" type="button">ログアウト</button></div><p class="muted">初回ログイン時、クラウドに記録がある場合はそちらを優先します。端末の未同期データは別途バックアップ可能です。</p></div><input id="search" placeholder="攻略を検索（例：願火、HP、会心率）" type="search"><section id="tasks"><h2>日課・週課</h2><div class="grid"><article><h3>DAILY / 日課</h3><div id="daily"></div></article><article><h3>WEEKLY / 週課</h3><div id="weekly"></div></article></div><p class="muted">日本時間05:00更新（週課は月曜日）。未ログイン時は端末に保存し、ログイン中は同期します。式輿・危局などはゲーム内の個別期限を確認。</p></section>
 <section id="agents">
   <h2>エージェント育成</h2>
   <div id="agentPicker" role="group" aria-label="エージェントを選択"></div>
@@ -113,7 +161,60 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
     <button type="button" data-view="checks" aria-pressed="false">チェックリスト</button>
   </div>
   <div id="agentPanels" data-view="guide"></div>
-  <article id="agentAdvice"><h3>撃破枠の選び方</h3><p>育成済みの高凸青衣はすぐ使える。クレタはSTR解放後の鋭御支援と短い出場時間が魅力。敵の耐性・育成状況・ブレイク周期によって選択し、同条件の実戦で比較する。紅き翼4セットの鋭撃バフは重複しない。</p><p class="muted">育成優先順位はサンブリンガー＋ロビン編成を想定した提案。スキル目標は実用目安でDPS実測ではない。<a href="https://gamewith.jp/zenless/590095">紅き翼の効果</a></p></article></section><section id="disks"><h2>ディスクデータベース</h2><div class="mobile-only"><label for="mobileDiskView">表示する用途</label><select id="mobileDiskView"></select></div><div id="diskcards" class="grid"></div><article class="mobile-only"><h3>この用途のサブステータス</h3><div id="mobileStatList"></div><p class="muted">◎ 最優先 / ○ 有効 / △ 条件付き / × 低優先</p></article><article class="scroll desktop-matrix"><h3>サブステータス早見表</h3><table id="matrix"></table></article><article><h3>強化・分解の基本</h3><p>1〜3番は有効属性2つ以上を優先。4〜6番は適正メインを先に確保。Lv.3刻みで伸びを確認し、使うものだけLv.15へ。A級以下は自動分解、良品はロック。</p></article></section><section id="judge"><h2>インタラクティブ厳選判定</h2><article><div class="row"><label>用途<select id="purpose"></select></label><label>部位<select id="slot"></select></label><label>Lv.<select id="level"></select></label><label>メイン<select id="primary"></select></label></div><div id="subs"></div><p id="judgeresult" class="result"></p><p id="judgehelp" class="muted"></p></article></section><section id="calc"><h2>ステータス計算機</h2><div class="grid"><article><h3>サンブリンガー 会心率</h3><label>表示会心率 <input id="crit" type="number" value="100" min="0" step="0.1"></label><br><label>不夜 <input id="night" type="number" value="40"></label><br><label>未反映の音動機・セット・外部バフ合計 <input id="extra" type="number" value="32"></label><p class="result" id="critout"></p><p class="muted">表示に含まれるバフは重複加算しない。従来の128%目標は表示仕様未検証。</p></article><article><h3>ロビン 防御力バフ</h3><label>開幕HP <input id="hp" type="number" value="26000" min="0"></label><p class="result" id="hpout"></p><p class="muted">特殊Lv.12の従来整理値による試算。ゲーム内説明を優先。</p></article></div></section><section id="terms"><h2>専門用語辞典 / 日中対照</h2><div class="termfilters"><label for="termgroup">分類</label><select id="termgroup"></select><label for="termquery">辞典内検索</label><input id="termquery" type="search" placeholder="読み方・中国語・スキル名"></div><p id="termcount" class="muted" aria-live="polite"></p><div class="grid" id="termcards"></div><p class="muted">過去の解説を再構成。造語の読み・中国語訳・一部名称は推定または未再検証。ゲーム内表記を優先。</p></section><section id="content"><h2>コンテンツガイド</h2><div class="grid"><article><h3>周期征討・コード・スクエア</h3><p>懸賞ポイント8000/8000、2倍報酬、特派補給を確認。通常作戦と共有される報酬は重複周回不要。初回報酬・図鑑は後回し。</p></article><article><h3>復帰勢の進行</h3><p>期限付き報酬を優先し、メインストーリーは実装順に。先行解放は必要時のみ。研究の道筋・ボンプラネットは恒常進行を基本とする。</p></article><article><h3>コア素材・資源</h3><p>要警戒狩り無料3回を優先。未加工マスターテープは恒常変調用。予備バッテリーは上限2400、通常バッテリーに変換。</p></article></div></section><section id="updates"><h2>更新履歴・進捗共有</h2><article><h3>v2.11 育成画面の統一</h3><p>4人の育成進捗を一覧で確認し、選んだエージェントのガイドとチェックリストを表示。スマホではタブで切り替えられます。</p></article><article><h3>v2.10 エージェント画像追加</h3><p>青衣・クレタのゲーム内ポートレートを育成カードと適正エージェント欄に追加。既存のチェックリスト・同期設定は維持。</p></article><article><h3>v2.9 撃破エージェント育成</h3><p>青衣・クレタの育成ガイド、スキル優先度、鋭御編成用装備、ポテンシャル解放とクラウド同期対応チェックリストを追加。既存の進捗キーは維持。</p></article><article><h3>v2.8 ディスク画像・周回先</h3><p>区域防衛のゲーム画面から6セットの円形画像を採用。カード・比較表・厳選判定に表示し、周回先の名称を追加。</p></article><article><h3>v2.7 キャラクター画像改善</h3><p>ゲーム内のチーム編成画面からサンブリンガー・ロビンのポートレートを切り出し、横長表示と適正エージェント欄の画像に採用。</p></article><article><h3>v2.6 表示改善</h3><p>ディスク識別用のオリジナルSVG、適正キャラのタグ表示、比較表の色分け、同期パネルの縮小。公式高解像度画像は未導入。</p></article><article><h3>端末間の進捗移行</h3><p>自動同期ではありません。PCで書き出した進捗をiPhoneで読み込むことで移行できます。データは公開リポジトリに送信されません。</p><div class="backup-actions"><button id="makeBackup">書き出し</button><button id="copyBackup">コピー</button><button id="saveBackup">JSON保存</button></div><textarea id="backupText" rows="5" placeholder="ここにバックアップを貼り付け"></textarea><label>JSONファイルから読み込み<input id="backupFile" type="file" accept=".json,application/json"></label><button id="restoreBackup">進捗を復元</button><p id="backupStatus" role="status"></p><p class="muted">復元は該当する記録を上書きします。現在の日課・週課と育成チェックのみ対応。</p></article><article>v2.4 — キャラ・ディスクの小画像、手動進捗共有（JSON／コピー）を追加。<br>v2.3 — 用語辞典 166件・分類検索・ナビゲーションSVGアイコンを追加。<br>v2.2 — 全6セットの適正エージェント候補と用途を追加（過去の攻略整理に基づく候補、最適装備の保証ではない）。<br>v2.1 — モバイル用タブ・タップ領域・セット別早見表を追加。<br>v2.0 初版 — ネイティブWeb記事、6セット厳選、育成チェック、日課週課、計算機。<p class="muted">非公式ファン資料。過去の会話を基にした暫定攻略で、数値・仕様の再検証は未実施。PDF原本の移行および端末間同期は未実装。</p></article></section></main><footer>UNOFFICIAL FAN GUIDE • ZZZ / Personal Archive</footer><script>
+  <article id="agentAdvice"><h3>撃破枠の選び方</h3><p>育成済みの高凸青衣はすぐ使える。クレタはSTR解放後の鋭御支援と短い出場時間が魅力。敵の耐性・育成状況・ブレイク周期によって選択し、同条件の実戦で比較する。紅き翼4セットの鋭撃バフは重複しない。</p><p class="muted">育成優先順位はサンブリンガー＋ロビン編成を想定した提案。スキル目標は実用目安でDPS実測ではない。<a href="https://gamewith.jp/zenless/590095">紅き翼の効果</a></p></article></section><section id="disks"><h2>ディスクデータベース</h2><div class="mobile-only"><label for="mobileDiskView">表示する用途</label><select id="mobileDiskView"></select></div><div id="diskcards" class="grid"></div><article class="mobile-only"><h3>この用途のサブステータス</h3><div id="mobileStatList"></div><p class="muted">◎ 最優先 / ○ 有効 / △ 条件付き / × 低優先</p></article><article class="scroll desktop-matrix"><h3>サブステータス早見表</h3><table id="matrix"></table></article><article><h3>強化・分解の基本</h3><p>1〜3番は有効属性2つ以上を優先。4〜6番は適正メインを先に確保。Lv.3刻みで伸びを確認し、使うものだけLv.15へ。A級以下は自動分解、良品はロック。</p></article></section><section id="judge">
+<h2>ディスク厳選</h2>
+<div class="jd-modes" role="group" aria-label="判定モード">
+  <button type="button" id="byAgent" aria-pressed="true">キャラ別厳選</button>
+  <button type="button" id="bySet" aria-pressed="false">汎用保存判定</button>
+</div>
+<article id="jdContext">
+  <div class="jd-line">
+    <label>エージェント<select id="jdAgent"></select></label>
+    <label>運用<select id="jdRole"></select></label>
+  </div>
+  <details id="jdProfile">
+    <summary>育成プロフィール <span id="jdSaved"></span></summary>
+    <p class="muted" id="jdScope"></p>
+    <form id="jdForm" autocomplete="off">
+      <div class="jd-line">
+        <label>心象映画<select id="jdM"></select></label>
+        <label>音動機名<input id="jdEngine" maxlength="60" placeholder="任意"></label>
+        <label>重ね段階<select id="jdW"></select></label>
+        <label id="jdStrLabel">ポテンシャル<select id="jdStr"></select></label>
+      </div>
+      <div id="jdBaseline"></div>
+      <div class="jd-actions"><button type="submit">プロフィールを保存</button><button type="button" id="jdUndo">編集を戻す</button></div>
+    </form>
+    <p id="jdNotice" role="status"></p>
+  </details>
+</article>
+<div class="jd-board">
+  <article>
+    <div class="jd-set"><label><span id="jdPurposeLabel">ディスクセット</span><select id="purpose"></select></label><div class="disc-preview" id="jdIcon"></div></div>
+    <div class="jd-line">
+      <label>部位<select id="slot"></select></label>
+      <label>レベル<select id="level"></select></label>
+      <label>初期サブ<select id="jdStart"><option value="auto">自動判別</option><option value="3">3個</option><option value="4">4個</option></select></label>
+    </div>
+    <label>メインステータス<select id="primary"></select></label>
+    <label id="jdPieceField">装備後のセット構成<select id="jdPieces"><option value="4">4セット</option><option value="2">2セット</option></select></label><p hidden id="jdFallback">このセットは汎用判定の対象外です。評価する用途を選び直してください。</p><div id="subs"></div>
+    <p class="muted" id="jdRolls"></p>
+  </article>
+  <article class="jd-output">
+    <div id="jdWho"></div>
+    <div aria-live="polite"><h3 id="judgeresult"></h3><p id="judgehelp"></p></div>
+    <div id="jdWhy"></div>
+    <p class="muted">S級ディスク用の独自評価。点数はサブの重み付き合計で、実測DPSではありません。</p>
+    <details><summary>判定の前提と参考資料</summary>
+      <p>初期3個はLv.3で4個目を追加。初期4個は最初から強化。どちらもLv.3ごとに1回、Lv.15で完成です。＋0は初期値を表します。</p>
+      <p>4・5・6番のメインとセットの適性は点数と別に判定。会心率やHPの目標をまたぐ場合、届くまでの分を優先します。固定値と％は別の属性です。</p>
+      <p>音動機・M・Wの効果は自動加算しません。STRは支援条件の目安に使います。汎用判定は既存の6セット・9用途の重みで評価します。</p>
+      <p class="jd-links"><a href="https://wikiwiki.jp/zenless/ドライバディスク">ディスク数値</a>　<a href="https://gamewith.jp/zenless/560579">サンブリンガー</a>　<a href="https://wikiwiki.jp/zenless/ロビン">ロビン</a>　<a href="https://gamewith.jp/zenless/590095">紅き翼</a>　<a href="https://gamewith.jp/zenless/456216">青衣</a>　<a href="https://gamewith.jp/zenless/455332">クレタ</a></p>
+    </details>
+  </article>
+</div>
+</section>
+<section id="calc"><h2>ステータス計算機</h2><div class="grid"><article><h3>サンブリンガー 会心率</h3><label>表示会心率 <input id="crit" type="number" value="100" min="0" step="0.1"></label><br><label>不夜 <input id="night" type="number" value="40"></label><br><label>未反映の音動機・セット・外部バフ合計 <input id="extra" type="number" value="32"></label><p class="result" id="critout"></p><p class="muted">表示に含まれるバフは重複加算しない。従来の128%目標は表示仕様未検証。</p></article><article><h3>ロビン 防御力バフ</h3><label>開幕HP <input id="hp" type="number" value="26000" min="0"></label><p class="result" id="hpout"></p><p class="muted">特殊Lv.12の従来整理値による試算。ゲーム内説明を優先。</p></article></div></section><section id="terms"><h2>専門用語辞典 / 日中対照</h2><div class="termfilters"><label for="termgroup">分類</label><select id="termgroup"></select><label for="termquery">辞典内検索</label><input id="termquery" type="search" placeholder="読み方・中国語・スキル名"></div><p id="termcount" class="muted" aria-live="polite"></p><div class="grid" id="termcards"></div><p class="muted">過去の解説を再構成。造語の読み・中国語訳・一部名称は推定または未再検証。ゲーム内表記を優先。</p></section><section id="content"><h2>コンテンツガイド</h2><div class="grid"><article><h3>周期征討・コード・スクエア</h3><p>懸賞ポイント8000/8000、2倍報酬、特派補給を確認。通常作戦と共有される報酬は重複周回不要。初回報酬・図鑑は後回し。</p></article><article><h3>復帰勢の進行</h3><p>期限付き報酬を優先し、メインストーリーは実装順に。先行解放は必要時のみ。研究の道筋・ボンプラネットは恒常進行を基本とする。</p></article><article><h3>コア素材・資源</h3><p>要警戒狩り無料3回を優先。未加工マスターテープは恒常変調用。予備バッテリーは上限2400、通常バッテリーに変換。</p></article></div></section><section id="updates"><h2>更新履歴・進捗共有</h2><article><h3>v2.12 キャラ別ディスク厳選</h3><p>育成画面から4人の適性を判定。汎用保存判定、初期サブ数とLv.15の完成品評価に対応。プロフィールはログイン先ごとに同期し、従来のチェック用JSONには含めません。</p></article><article><h3>v2.11 育成画面の統一</h3><p>4人の育成進捗を一覧で確認し、選んだエージェントのガイドとチェックリストを表示。スマホではタブで切り替えられます。</p></article><article><h3>v2.10 エージェント画像追加</h3><p>青衣・クレタのゲーム内ポートレートを育成カードと適正エージェント欄に追加。既存のチェックリスト・同期設定は維持。</p></article><article><h3>v2.9 撃破エージェント育成</h3><p>青衣・クレタの育成ガイド、スキル優先度、鋭御編成用装備、ポテンシャル解放とクラウド同期対応チェックリストを追加。既存の進捗キーは維持。</p></article><article><h3>v2.8 ディスク画像・周回先</h3><p>区域防衛のゲーム画面から6セットの円形画像を採用。カード・比較表・厳選判定に表示し、周回先の名称を追加。</p></article><article><h3>v2.7 キャラクター画像改善</h3><p>ゲーム内のチーム編成画面からサンブリンガー・ロビンのポートレートを切り出し、横長表示と適正エージェント欄の画像に採用。</p></article><article><h3>v2.6 表示改善</h3><p>ディスク識別用のオリジナルSVG、適正キャラのタグ表示、比較表の色分け、同期パネルの縮小。公式高解像度画像は未導入。</p></article><article><h3>端末間の進捗移行</h3><p>ログイン中はクラウド同期を利用できます。ここでは育成・日課・週課のチェックのみをJSONで移行します。厳選プロフィールは対象外です。データは公開リポジトリに送信されません。</p><div class="backup-actions"><button id="makeBackup">書き出し</button><button id="copyBackup">コピー</button><button id="saveBackup">JSON保存</button></div><textarea id="backupText" rows="5" placeholder="ここにバックアップを貼り付け"></textarea><label>JSONファイルから読み込み<input id="backupFile" type="file" accept=".json,application/json"></label><button id="restoreBackup">進捗を復元</button><p id="backupStatus" role="status"></p><p class="muted">復元は該当する記録を上書きします。現在の日課・週課と育成チェックのみ対応。</p></article><article>v2.4 — キャラ・ディスクの小画像、手動進捗共有（JSON／コピー）を追加。<br>v2.3 — 用語辞典 166件・分類検索・ナビゲーションSVGアイコンを追加。<br>v2.2 — 全6セットの適正エージェント候補と用途を追加（過去の攻略整理に基づく候補、最適装備の保証ではない）。<br>v2.1 — モバイル用タブ・タップ領域・セット別早見表を追加。<br>v2.0 初版 — ネイティブWeb記事、6セット厳選、育成チェック、日課週課、計算機。<p class="muted">非公式ファン資料。過去の会話を基にした暫定攻略で、数値・仕様の再検証は未実施。PDF原本の移行および端末間同期は未実装。</p></article></section></main><footer>UNOFFICIAL FAN GUIDE • ZZZ / Personal Archive</footer><script>
 const $=id=>document.getElementById(id);
 const stats=['会心率','会心ダメージ','防御力%','防御力固定値','攻撃力%','攻撃力固定値','HP%','HP固定値','異常マスタリー','貫通値'];
 const sets=[
@@ -141,12 +242,7 @@ const mark=x=>x>=.8?'◎':x>=.4?'○':x>0?'△':'×';
 $('diskcards').innerHTML=sets.map((s,i)=>'<article><span class="tag">'+s[1]+'</span><h3>'+s[0]+'</h3><div class="fit"><small>適正エージェント候補</small><strong>'+suitable[i][0]+'</strong><span>'+suitable[i][1]+'</span></div><p>4番：'+s[2]+'<br>5番：'+s[3]+'<br>6番：'+s[4]+'</p><p>優先：'+stats.filter((_,i)=>s[5][i]>=.8).join('・')+'</p></article>').join('');
 $('matrix').innerHTML='<tr><th>属性</th>'+sets.map(s=>'<th>'+s[0]+'<br><small>'+s[1]+'</small></th>').join('')+'</tr>'+stats.map((s,i)=>'<tr><th>'+s+'</th>'+sets.map(d=>'<td>'+mark(d[5][i])+'</td>').join('')+'</tr>').join('');
 const opts=a=>a.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('');
-$('purpose').innerHTML=opts(sets.map(s=>s[0]+' / '+s[1]));$('slot').innerHTML=opts([1,2,3,4,5,6]);$('level').innerHTML=opts(Array.from({length:16},(_,i)=>i));
 const mainOptions=[['HP固定'],['攻撃力固定'],['防御力固定'],['会心率','会心ダメージ','異常マスタリー','HP%','防御力%','攻撃力%'],['炎属性ダメージ','氷属性ダメージ','電気属性ダメージ','エーテル属性ダメージ','物理属性ダメージ','HP%','防御力%','攻撃力%','貫通率'],['HP%','防御力%','攻撃力%','衝撃力','異常掌握','エネルギー自動回復']];
-function mains(){$('primary').innerHTML=opts(mainOptions[+$('slot').value]);judge()}
-$('subs').innerHTML=Array.from({length:4},(_,i)=>'<p class="row"><label>サブ'+(i+1)+'<select class="sub">'+opts(['なし',...stats])+'</select></label><label>強化回数<select class="roll">'+opts([0,1,2,3,4,5])+'</select></label></p>').join('');
-function judge(){const s=sets[+$('purpose').value],sl=+$('slot').value,lv=+$('level').value,subs=[...document.querySelectorAll('.sub')].map(x=>+x.value),rolls=[...document.querySelectorAll('.roll')].map(x=>+x.value),chosen=subs.filter(Boolean),main=mainOptions[sl][+$('primary').value];if(!main)return;let rem=5-Math.floor(lv/3),sum=rolls.reduce((a,b)=>a+b,0);if(new Set(chosen).size!==chosen.length||subs.some((v,i)=>!v&&rolls[i])||sum>Math.floor(lv/3)||chosen.some(v=>stats[v-1]===main)|| (lv>=3&&chosen.length!==4)){ $('judgeresult').textContent='入力を確認してください';$('judgehelp').textContent='重複属性、メインとの重複、強化回数、Lv.3以降の4属性を確認。';return}let score=subs.reduce((a,v,i)=>a+(v?s[5][v-1]*(1+rolls[i]):0),0),valid=chosen.filter(v=>s[5][v-1]>=.4).length,good=sl<3||s[sl-1].split(' / ').some(x=>x===main||x==='属性ダメージ'&&main.endsWith('属性ダメージ'));let top=Math.max(0,...chosen.map(v=>s[5][v-1]));let verdict=!good?'メイン不適正・別用途を確認':score>=5?'ロック・優先装備':valid>=2?'ロック・段階強化候補':sl>=3?'適正メイン・保留':'更新・分解候補';$('judgeresult').textContent=verdict+' ｜ 評価 '+score.toFixed(1);$('judgehelp').textContent='残り強化 '+rem+'回 / 上振れ目安 '+(score+rem*(chosen.length<4?1:top)).toFixed(1)+'点。独自の保存基準でありDPS計算ではありません。';}
-$('slot').onchange=mains;document.querySelectorAll('#judge select').forEach(x=>{if(x.id!=='slot')x.onchange=judge});mains();
 function period(weekly){const d=new Date(Date.now()+4*3600000);if(weekly)d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)}
 const lists={daily:['ログイン報酬・メール','コーヒー','バッテリー消費','デイリー報酬','期限付きイベント確認'],weekly:['懸賞依頼 8000/8000','2倍ボーナス報酬','特派補給','要警戒狩り無料3回','エリー週記','式輿・危局の期限確認'],sun:['キャラLv.60','音動機Lv.60','コアF','星の碑4＋ウッドペッカー2','適正メイン6部位','ディスク全Lv.15','特殊Lv.12','連携Lv.12','通常Lv.11以上','会心率調整'],robin:['キャラLv.60','音動機Lv.60','コアF','雪うさぎ4＋雲嶽2','適正メイン6部位','ディスク全Lv.15','特殊Lv.12','支援Lv.9','連携Lv.9','開幕HP26,000目安'],"qingyi":["キャラLv.60","音動機Lv.60","コアF","紅き翼4＋衝撃力／ブレイク系2","適正メイン6部位","ディスク全Lv.15","発動時会心率50%以上（紅き翼）","通常Lv.12（凸加算前）","回避Lv.11（凸加算前）","特殊Lv.11（凸加算前）","支援・連携Lv.9（凸加算前）"],"koleda":["キャラLv.60","音動機Lv.60","コアF","紅き翼4＋衝撃力／ブレイク系2","適正メイン6部位","ディスク全Lv.15","発動時会心率50%以上（紅き翼）","特殊Lv.12（凸加算前）","通常・支援Lv.11（凸加算前）","連携Lv.9・回避Lv.7（凸加算前）","STR1解放","STR2覚醒","STR6（長期目標）"]};
 function tasks(){for(const [id,items] of Object.entries(lists)){const key='zzz-v2-'+id+(['daily','weekly'].includes(id)?period(id==='weekly'):'');let data;try{data=JSON.parse(localStorage.getItem(key)||'[]')}catch{data=[]}const root=$(id);updateAgentProgress(id,data.filter(Boolean).length,items.length);root.innerHTML='<progress max="'+items.length+'" value="'+data.filter(Boolean).length+'"></progress><span class="muted">'+data.filter(Boolean).length+'/'+items.length+'</span>'+items.map((t,i)=>'<label class="task"><input type="checkbox" '+(data[i]?'checked':'')+'>'+t+'</label>').join('');root.querySelectorAll('input').forEach((el,i)=>el.onchange=()=>{data[i]=el.checked;try{localStorage.setItem(key,JSON.stringify(data))}catch{}window.cloudChange?.(key,i,el.checked);tasks();root.querySelectorAll("input")[i].focus({preventScroll:true})})}}
@@ -314,34 +410,7 @@ $('saveBackup').onclick=()=>{try{let url=URL.createObjectURL(new Blob([exportPro
 $('backupFile').onchange=async e=>{if(e.target.files[0]){try{$('backupText').value=await e.target.files[0].text()}catch(err){$('backupStatus').textContent='ファイルを読み込めません。'}}};
 $('restoreBackup').onclick=()=>{try{let o=JSON.parse($('backupText').value);if(o.format!=='zzz-archive-progress'||o.version!==1||!o.data||typeof o.data!=='object')throw Error();const keys=syncKeys(),valid=[];for(const k of keys){if(!Object.prototype.hasOwnProperty.call(o.data,k))continue;let a=o.data[k],id=k.startsWith('zzz-v2-daily')?'daily':k.startsWith('zzz-v2-weekly')?'weekly':k.slice(7);if(!Array.isArray(a)||!lists[id]||a.length>lists[id].length||a.some(x=>typeof x!=='boolean'&&x!==null))throw Error();valid.push([k,a.map(Boolean)])}if(!valid.length)throw Error();if(!confirm('この端末の該当する進捗を上書きしますか？'))return;for(const [k,a] of valid){localStorage.setItem(k,JSON.stringify(a));a.forEach((v,i)=>window.cloudChange?.(k,i,v));}tasks();$('backupStatus').textContent=valid.length+'項目を復元しました。古い周期の記録は対象外です。'}catch(e){$('backupStatus').textContent='復元できません。形式と内容を確認してください。'}};
 
-(async function(){
-const status=t=>$('cloudStatus').textContent=t;
-let client;try{const mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');client=mod.createClient('https://mzgghcqs rabkrrnauvjp.supabase.co'.replace(' ',''),'sb_publishable_o6YXl26CduU4pYTEE0VSpQ_fc96oUrQ',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'zzz-wiki-auth'}})}catch(e){status('同期ライブラリを読み込めません。ローカル利用可能');return}
-let user=null,busy=false,again=false,epoch=0;
-const pendingKey=()=> 'zzz-cloud-pending-'+user.id;
-function pending(){try{return JSON.parse(localStorage.getItem(pendingKey())||'{}')}catch{return {}}}
-function savePending(p){localStorage.setItem(pendingKey(),JSON.stringify(p))}
-const readLocal=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}};
-const keys=()=>syncKeys();
-const idFor=k=>k.startsWith('zzz-v2-daily')?'daily':k.startsWith('zzz-v2-weekly')?'weekly':k.slice(7);
-function setLocal(k,a){localStorage.setItem(k,JSON.stringify(a));}
-window.cloudChange=(k,i,v)=>{if(!user)return;try{const p=pending();p[k]??={};p[k][i]={v:!!v,t:Date.now()};savePending(p);sync()}catch(e){status('保存エラー・バックアップ推奨')}};
-async function sync(){if(!user)return;if(busy){again=true;return}busy=true;const u=user.id,gen=epoch;status('同期中…');try{
-const ks=keys();const {data,error}=await client.from('wiki_progress').select('progress_key,progress_data').eq('user_id',u).in('progress_key',ks);if(error)throw error;if(gen!==epoch)return;
-const remote=new Map(data.map(x=>[x.progress_key,x.progress_data]));
-for(const k of ks){if(gen!==epoch)return;const id=idFor(k),n=lists[id].length;let p=pending(),changes=p[k]||{},raw=remote.get(k),base=Array.isArray(raw)?raw:Array.isArray(raw?.checks)?raw.checks:null;
-let a=Array.from({length:n},(_,i)=>!!(base||readLocal(k))[i]);for(const [i,x] of Object.entries(changes)){if(+i<n)a[+i]=!!x.v}
-if(!base||Object.keys(changes).length){const {error:err}=await client.from('wiki_progress').upsert({user_id:u,progress_key:k,progress_data:{checks:a},updated_at:new Date().toISOString()},{onConflict:'user_id,progress_key'});if(err)throw err;if(gen!==epoch)return;
-p=pending();for(const [i,x] of Object.entries(changes)){if(p[k]?.[i]?.t===x.t&&p[k]?.[i]?.v===x.v)delete p[k][i]}if(p[k]&&!Object.keys(p[k]).length)delete p[k];savePending(p)}
-const latest=pending()[k]||{};for(const [i,x] of Object.entries(latest))if(+i<n)a[+i]=!!x.v;setLocal(k,a);
-}tasks();status('同期済み '+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}))
-}catch(e){if(gen===epoch)status('同期できません・端末に保存済み（再試行可能）')}finally{busy=false;if(again){again=false;sync()}}}
-function session(s){const next=s?.user||null;if(next?.id!==user?.id)epoch++;user=next;$('cloudLogin').hidden=!!user;$('cloudActions').hidden=!user;if(user)sync();else status('未ログイン・端末保存')}
-$('cloudLogin').onsubmit=async e=>{e.preventDefault();status('ログイン中…');try{const {data,error}=await client.auth.signInWithPassword({email:$('cloudEmail').value.trim(),password:$('cloudPassword').value});$('cloudPassword').value='';if(error){status('ログイン失敗：メール・パスワードまたは認証設定を確認');return}session(data.session)}catch(e){$('cloudPassword').value='';status('ログイン通信エラー')}};
-$('cloudLogout').onclick=async()=>{if(busy){status('同期中のため、完了後にログアウトしてください');return}if(Object.keys(pending()).length){status('未同期の変更があります。先に同期してください');return}const {error}=await client.auth.signOut();if(error){status('ログアウト失敗');return}session(null)};
-$('cloudRefresh').onclick=sync;window.addEventListener('online',sync);window.addEventListener('focus',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden)sync()},20000);
-client.auth.onAuthStateChange((event,s)=>{setTimeout(()=>session(s),0)});const {data}=await client.auth.getSession();session(data.session);
-})();
+
 
 const discArt={star:['#7897ff','✦'],wing:['#d26a83','翼'],snow:['#a7dfff','雪'],prison:['#8079ea','鎖'],cloud:['#ddd5bc','雲'],mountain:['#efae45','山']};
 function vectorDisc(key){const [color,glyph]=discArt[key];return '<svg class="disc-vector" viewBox="0 0 64 64" role="img" aria-label="セット識別用オリジナルアイコン"><rect x="2" y="2" width="60" height="60" rx="12" fill="#252a33" stroke="#bda35e"/><circle cx="32" cy="30" r="22" fill="#12151b" stroke="'+color+'" stroke-width="2"/><circle cx="32" cy="30" r="17" fill="none" stroke="'+color+'" stroke-opacity=".35"/><text x="32" y="38" text-anchor="middle" font-size="24" font-weight="bold" fill="'+color+'">'+glyph+'</text><path d="M13 55h38" stroke="#dfb957" stroke-width="3" stroke-linecap="round"/></svg>'}
@@ -357,7 +426,403 @@ function gameDisc(key){return '<img class="actual-disc" alt="" width="64" height
 const stageNames={star:'従者と私兵',wing:'従者と私兵',snow:'蛟竜と戦車',prison:'蛟竜と戦車',cloud:'口撃と剣戟',mountain:'口撃と剣戟'};
 document.querySelectorAll('#diskcards article').forEach((a,i)=>{const h=a.querySelector('h3');h.querySelector('.disc-vector')?.remove();h.insertAdjacentHTML('afterbegin',gameDisc(discThumbs[i]));const p=document.createElement('p');p.className='stage-label';p.textContent='区域防衛：'+stageNames[discThumbs[i]];h.after(p)});
 document.querySelectorAll('#matrix tr:first-child th:not(:first-child)').forEach((h,i)=>h.insertAdjacentHTML('afterbegin',gameDisc(discThumbs[i])));
-const judgeDisc=document.createElement('div');judgeDisc.className='disc-preview';$('purpose').closest('label').after(judgeDisc);
-function renderJudgeDisc(){const i=+$('purpose').value;judgeDisc.innerHTML=gameDisc(discThumbs[i])+'<span>'+stageNames[discThumbs[i]]+'</span>'}
-$('purpose').addEventListener('change',renderJudgeDisc);renderJudgeDisc();
+// S級ディスク。重みは stats 順の独自指標。セット適性とメイン適性は別に判定する。
+const judgeSets = [
+  {name:sets[0][0],art:'star',uses:[0]},
+  {name:sets[1][0],art:'wing',uses:[1,2]},
+  {name:sets[3][0],art:'snow',uses:[3]},
+  {name:sets[4][0],art:'prison',uses:[4,5]},
+  {name:sets[6][0],art:'cloud',uses:[6,7]},
+  {name:sets[8][0],art:'mountain',uses:[8]},
+  {name:'ショックスター・ディスコ',art:'shock',uses:[]},
+  {name:'ウッドペッカー・エレクトロ',art:'wood',uses:[]}
+];
+const judgeAgents={
+  sun:{kind:'sun',roles:['鋭撃・会心重視','防御力重視'],four:['star'],two:['wood','star'],
+    mains:[['会心率','防御力%','会心ダメージ'],['炎属性ダメージ','防御力%','貫通率'],['防御力%']],
+    weights:[[1,.7,1,.4,0,0,0,0,0,.4],[.85,.595,1,.55,0,0,0,0,0,.4]]},
+  robin:{kind:'hp',roles:['防御力バフ優先','シールド優先'],four:['snow'],two:['cloud','wing','snow'],
+    mains:[['HP%'],['HP%'],['HP%','エネルギー自動回復']],
+    weights:[[.25,.25,0,0,.3,.1,1,.8,0,0],[.15,.15,0,0,.15,.05,1,.85,0,0]]},
+  qingyi:{kind:'stun',roles:['鋭御支援','表でブレイク','自身の火力'],four:['wing','shock','mountain'],two:['shock','mountain','wood'],
+    mains:[['会心率','会心ダメージ'],['電気属性ダメージ','攻撃力%','貫通率'],['衝撃力','エネルギー自動回復']],
+    weights:[[.68,.65,0,0,.6,.25,0,0,.1,.3],[.72,.65,0,0,.65,.28,0,0,.1,.3],[1,1,0,0,.9,.4,0,0,.1,.5]]},
+  koleda:{kind:'stun',roles:['鋭御支援','短時間ブレイク','自身の火力'],four:['wing','shock','mountain'],two:['shock','mountain','wood'],
+    mains:[['会心率','会心ダメージ'],['炎属性ダメージ','攻撃力%','貫通率'],['衝撃力','エネルギー自動回復']],
+    weights:[[.55,.5,0,0,.5,.2,0,0,.15,.25],[.58,.55,0,0,.56,.25,0,0,.15,.25],[.95,.95,0,0,.9,.4,0,0,.1,.5]]}
+};
+const fmt=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:3});
+const mainFits=(s,slot,main)=>slot<3||s[slot-1].split(' / ').some(v=>v===main||v==='属性ダメージ'&&main.endsWith(v));
+
+function checkDisc({slot,lv,main,subs,rolls,start}){
+  const steps=Math.floor(lv/3),sum=rolls.reduce((a,b)=>a+b,0);
+  const present=subs.filter(Boolean);
+  const normalized=slot<3?main+'値':main;
+  if(new Set(present).size!==present.length)return 'サブの属性が重複しています。';
+  if(present.some(i=>stats[i-1]===normalized))return 'メインと同じ属性はサブに選べません。';
+  if(subs.some((v,i)=>!v&&rolls[i]))return '属性のない行の強化回数を＋0に戻してください。';
+  const initial=start==='auto'?(steps===0?present.length:sum===steps?4:3):Number(start);
+  if(!steps&&start==='auto'&&present.length<3)return 'S級のサブを3個または4個選んでください。';
+  const count=steps?4:initial;
+  if(present.length!==count)return 'Lv.'+lv+' ではサブを'+count+'個入力してください。';
+  const expected=steps-(steps&&initial===3?1:0);
+  if(sum!==expected){
+    const range=start==='auto'&&steps?(steps-1)+'回（初期3個）または'+steps+'回（初期4個）':expected+'回';
+    return 'Lv.'+lv+' の強化合計は'+range+'です。現在は'+sum+'回です。';
+  }
+  return {initial,remaining:5-steps,add:initial===3&&!steps?1:0};
+}
+function discScore(d,weights){
+  return d.subs.reduce((sum,v,i)=>sum+(v?weights[v-1]*(1+d.rolls[i]):0),0);
+}
+function genericDisc(d,use){
+  const s=sets[use];
+  return {weights:s[5],good:mainFits(s,d.slot,d.main),fit:true,
+    reason:s[0]+' ／ '+s[1]+'。キャラの現在値は使いません。'};
+}
+function characterDisc(d,id,p,set,pieces){
+  const agent=judgeAgents[id],role=Number(p.role||0),weights=[...agent.weights[role]];
+  const sun=agent.kind==='sun',hp=agent.kind==='hp',stun=agent.kind==='stun';
+  const wing=stun&&set.art==='wing'&&pieces===4;
+  const match=(pieces===4?agent.four:agent.two).includes(set.art);
+  const good=d.slot<3||agent.mains[d.slot-3].includes(d.main);
+  const roleMismatch=stun&&pieces===4&&((role===1&&set.art!=='shock')||(role===0&&set.art!=='wing'));
+  const fit=match&&!roleMismatch;
+  let reason=set.name+pieces+'枚 ｜ '+(fit?'推奨候補':match?'別の運用向き':'この運用の推奨外')+'。';
+  if(stun){
+    reason+=role===0?'鋭御支援は紅き翼4枚を優先。':role===1?'ブレイク重視ならショックスターと6番衝撃力を優先。':'自身のダメージを重視。';
+    reason+=id==='qingyi'?'青衣は表で通常攻撃を継続。':'クレタは強化特殊とパリィで短時間の撃破を狙います。';
+    if(!wing)reason+='紅き翼4枚の50%条件は適用外。';
+    if(id==='koleda')reason+=p.str==null?' STR未設定。支援効果は未算入。':
+      Number(p.str)>=2?' STR'+p.str+'。鋭御の暴傷ダメージ＋'+[4,6,8,10,12][p.str-2]+'%（支援効果の目安、点数には含めません）。':' STR'+p.str+'。STR2以降の追加支援は見込みません。';
+  }else reason+=sun?'防御力%を軸に、会心変換・防御力固定値・貫通値も評価。':'HP%とHP固定値を優先。会心・攻撃は副次評価。';
+  const target=hp?26000:sun?200:wing?50:100,unit=hp?'':'%';
+  const label=hp?'開幕HP':sun?'戦闘中会心率':wing?'紅き翼の発動時会心率':'自身の会心率';
+  const base=p['base'+(d.slot+1)],old=p['old'+(d.slot+1)];
+  const line=hp?'特殊Lv.12でHP16,000超過分の1,000ごとに防御力＋80、最大＋800。目標後もシールドに有効。':
+    sun?'追加暴傷の目安は200%。開幕会心ダメージ1%を会心率0.35%に換算。':
+    wing?'強化特殊か連携の発動時に50%以上で全員の鋭撃を支援。達成後も自身の火力に有効。':'自身の火力用。ブレイク値の増加とは別です。';
+  const count=i=>{const n=d.subs.indexOf(i+1);return n<0?0:d.rolls[n]+1};
+  const growth=1+d.lv/5;
+  let before=base,main=0,sub=0,missing='';
+  if(base==null)missing=(d.slot+1)+'番を外した'+label+'が未入力';
+  if(hp){
+    if((count(6)||d.main==='HP%')&&!p.hpBase)missing=missing||'HP%換算用の基礎HPが未入力';
+    main=d.slot===0?550*growth:d.main==='HP%'?.075*growth*(p.hpBase||0):0;
+    sub=112*count(7)+.03*count(6)*(p.hpBase||0);
+  }else{
+    const ratio=sun ? .35 : 0;
+    if(sun&&p.convert==='add'&&p['cd'+(d.slot+1)]==null)missing=missing||'変換前の開幕会心ダメージが未入力';
+    before=(base||0)+(p.extra||0)+(sun&&p.convert==='add'?ratio*(p['cd'+(d.slot+1)]||0):0);
+    main=growth*(d.main==='会心率'?6:d.main==='会心ダメージ'?12*ratio:0);
+    sub=2.4*count(0)+4.8*ratio*count(1);
+  }
+  let targetText,after=null,delta=null;
+  if(missing){
+    targetText='基礎適性のみ ｜ '+missing+'。目標 '+fmt(target)+unit+'。';
+    if(wing)weights[0]=1;
+  }else{
+    after=Number((before+main+sub).toFixed(5));
+    const proportion=sub?Math.min(1,Math.max(0,(target-before-main)/sub)):Number(before+main<target);
+    if(sun){weights[0]*=proportion;weights[1]*=proportion}
+    if(hp){const factor=role===1 ? .8 : .4;for(const i of [6,7])weights[i]*=factor+(1-factor)*proportion}
+    if(stun){
+      const own=sub?Math.min(1,Math.max(0,(100-before-main)/sub)):Number(before+main<100);
+      weights[0]=weights[0]*own+(wing?(1-weights[0])*proportion:0);
+    }
+    const gap=after-target;
+    targetText=label+' '+fmt(before)+unit+' → '+fmt(after)+unit+'。目標 '+fmt(target)+unit+
+      (gap<0?'まであと'+fmt(-gap)+unit:gap>0?'を'+fmt(gap)+unit+'超過':'に到達')+'。';
+    if(wing)targetText+=gap>=0?'発動ライン達成。':'発動ライン未達。';
+    if(sun&&before+main>=target&&main>0)targetText+='メインの会心分も上限にかかるため、防御力%と比較してください。';
+    if(old!=null){
+      delta=Number((after-old).toFixed(5));
+      targetText+='現装備比 '+(delta>0?'+':'')+fmt(delta)+unit+'（'+(delta>0?'上昇':delta<0?'低下':'変化なし')+'）。';
+      if(old>=target&&gap<0)targetText+='交換すると目標を下回ります。';
+    }
+  }
+  return {fit,good,weights,reason,line,targetText,after,delta,target,
+    unmet:wing&&role===0&&after!=null&&after<target,
+    below:old!=null&&old>=target&&after!=null&&after<target};
+}
+function discVerdict(d,r,score){
+  if(r.below)return '現装備を維持・目標割れ';
+  if(!r.fit||!r.good)return '別用途を確認';
+  if(r.unmet)return '条件未達・会心率を調整';
+  if(d.lv===15){
+    if(score>=5)return '優先装備';
+    if(score>=3)return '実用装備';
+    return score>=1.5?'更新候補':'分解候補（別用途も確認）';
+  }
+  if(score>=5)return 'ロック・優先装備';
+  return d.subs.filter(v=>v&&r.weights[v-1]>=.4).length>=2?'ロック・段階強化候補':'保留・別用途も確認';
+}
+
+// プロフィールはチェック配列と別の行。ゲストの値はログイン先に流用しない。
+const profileRow=id=>'zzz-profile-v1-'+id;
+let profileUser=null;
+const profileKey=id=>profileRow(id)+':'+(profileUser||'guest');
+const profileIds=Object.keys(judgeAgents);
+const drafts=new Map();
+function cleanProfile(id,p){
+  if(!p||typeof p!=='object'||Array.isArray(p))return null;
+  const out={};
+  for(const [key,v] of Object.entries(p)){
+    if(v==null||v==='')continue;
+    if(key==='engine'&&typeof v==='string'&&v.length<=60)out[key]=v;
+    else if(key==='convert'&&['included','add'].includes(v))out[key]=v;
+    else if(typeof v==='number'&&Number.isFinite(v)&&v>=0){
+      if(Number.isInteger(v)&&((key==='role'&&v<judgeAgents[id].roles.length)||
+        (['m','str'].includes(key)&&v<=6)||(key==='w'&&v>=1&&v<=5)))out[key]=v;
+      else if(/^(base[1-6]|old[1-6]|cd[1-6]|extra|hpBase)$/.test(key)&&v<=999999)out[key]=v;
+      else return null;
+    }else return null;
+  }
+  return out;
+}
+function localProfile(id){
+  try{
+    const record=JSON.parse(localStorage.getItem(profileKey(id)));
+    if(record?.version===1&&cleanProfile(id,record.profile))return record;
+  }catch{}
+  return {profile:{}};
+}
+function profileDirty(){return profileIds.some(id=>localProfile(id).pending)}
+function profileSession(uid){
+  if(uid===profileUser)return;
+  drafts.clear();
+  profileUser=uid;
+  $('jdForm').reset();
+  $('jdProfile').open=false;
+  drawProfile();
+  judge();
+}
+async function syncProfiles(client,remote,stillCurrent){
+  for(const id of profileIds){
+    if(!stillCurrent())return;
+    const record=localProfile(id),key=profileRow(id),data=remote.get(key);
+    const values=data?.version===1?cleanProfile(id,data.profile):null;
+    if(remote.has(key)&&!values)throw Error('Unknown profile format');
+    if(record.pending){
+      const {error}=await client.from('wiki_progress').upsert({
+        user_id:profileUser,progress_key:key,progress_data:{version:1,profile:record.profile},
+        updated_at:new Date().toISOString()
+      },{onConflict:'user_id,progress_key'});
+      if(error)throw error;
+      if(!stillCurrent())return;
+      if(localProfile(id).pending!==record.pending)continue;
+      delete record.pending;
+      localStorage.setItem(profileKey(id),JSON.stringify(record));
+    }else if(values){
+      if(JSON.stringify(values)===JSON.stringify(record.profile)&&record.version)continue;
+      localStorage.setItem(profileKey(id),JSON.stringify({version:1,profile:values}));
+    }else continue;
+    if($('jdAgent').value===id){
+      if(!drafts.has(id)){drawProfile();judge()}
+      else $('jdNotice').textContent='編集中の入力を保持しています。「編集を戻す」で同期値を表示できます。';
+    }
+  }
+}
+function currentProfile(id){return drafts.get(id)||localProfile(id).profile}
+const profileFields=()=>[$('jdRole'),...$('jdForm').querySelectorAll('[data-field]')];
+function profileInput(key,label,hint,wide=false){
+  return `<label class="${wide?'jd-wide':''}">${label}<input type="number" data-field="${key}" min="0" max="999999" step="any" inputmode="decimal" placeholder="${hint}"></label>`;
+}
+function drawProfile(){
+  const id=$('jdAgent').value,g=judgeAgents[id],p=currentProfile(id),slot=Number($('slot').value)+1;
+  const hp=g.kind==='hp',sun=g.kind==='sun';
+  $('jdRole').innerHTML=opts(g.roles);
+  $('jdStrLabel').hidden=id!=='koleda';
+  $('jdScope').textContent=(profileUser?'ログイン中のアカウントに保存・同期します。':'この端末のゲスト用です。ログイン後の設定とは別に保存します。')+' M・音動機・重ね段階は記録用です。';
+  const name=hp?'開幕HP':sun?'会心率（%）':'発動時会心率（%）';
+  $('jdBaseline').innerHTML=`<b>${slot}番の交換シミュレーション</b>
+    <p>下のディスクで部位を選び、その部位を外した値を入力してください。比較用の現装備値は加算しません。部位別に記録します。</p>
+    <div class="jd-line">
+    ${profileInput('base'+slot,'外した後の'+name,'未入力なら基礎評価',true)}
+    ${hp?profileInput('hpBase','基礎HP（全身共通）','HP%の換算用',true):profileInput('extra','未反映バフ合計（%・共通）','空欄は0',true)}
+    ${sun?`<label class="jd-wide">外した後の表示会心率<select data-field="convert"><option value="included">変換済みと仮定</option><option value="add">未変換・手動で加算</option></select></label>${profileInput('cd'+slot,'外した後の開幕会心ダメージ（%）','未変換時のみ',true)}`:''}
+    ${profileInput('old'+slot,hp?'現装備の開幕HP':'現装備の最終会心率（%）','任意・比較用',true)}
+    </div>
+    <p>${hp?'基礎HPは装備補正を除いた値。開幕HPとは異なります。':'音動機・セット・コア・味方のうち、表示に含まれない分だけ合計してください。'}${sun?' 開幕変換の表示反映は未確認。新しいディスクの会心ダメージ分は自動換算します。':''} セット効果の増減は手動調整です。</p>`;
+  for(const el of profileFields()){
+    el.value=p[el.dataset.field]??(el.dataset.field==='role'?0:el.dataset.field==='convert'?'included':'');
+  }
+  updateConvert();
+  $('jdSaved').textContent=drafts.has(id)?'未保存':localProfile(id).pending?'同期待ち':localProfile(id).version?'保存済み':'任意';
+  $('jdNotice').textContent='';
+}
+function updateConvert(){
+  const conv=$('jdForm').querySelector('[data-field=convert]');
+  if(conv) $('jdForm').querySelector('[data-field^=cd]').closest('label').hidden=conv.value!=='add';
+}
+function editProfile(){
+  updateConvert();
+  const id=$('jdAgent').value,p={...currentProfile(id)};
+  for(const el of profileFields()){
+    const key=el.dataset.field;
+    if(el.value==='')delete p[key];
+    else p[key]=['engine','convert'].includes(key)?el.value:Number(el.value);
+  }
+  drafts.set(id,p);
+  $('jdSaved').textContent='未保存';
+  $('jdNotice').textContent='入力を判定に反映中。変更を残すには保存してください。';
+  judge();
+}
+$('jdRole').dataset.field='role';
+for(const [el,key,prefix,min,max] of [['jdM','m','M',0,6],['jdW','w','W',1,5],['jdStr','str','STR',0,6]]){
+  $(el).dataset.field=key;
+  $(el).innerHTML='<option value="">未設定</option>';
+  for(let i=min;i<=max;i++)$(el).add(new Option(prefix+i,i));
+}
+$('jdEngine').dataset.field='engine';
+$('jdRole').onchange=()=>{$('jdProfile').open=true;editProfile()};
+$('jdForm').oninput=editProfile;
+$('jdUndo').onclick=()=>{drafts.delete($('jdAgent').value);drawProfile();judge()};
+$('jdForm').onsubmit=e=>{
+  e.preventDefault();
+  const id=$('jdAgent').value;
+  editProfile();
+  const profile=cleanProfile(id,drafts.get(id));
+  if(!profile){$('jdNotice').textContent='入力範囲を確認してください。';return}
+  const record={version:1,profile};
+  if(profileUser)record.pending=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+  try{localStorage.setItem(profileKey(id),JSON.stringify(record))}
+  catch{$('jdNotice').textContent='端末に保存できません。ブラウザの保存設定を確認してください。';return}
+  drafts.delete(id);drawProfile();judge();
+  $('jdNotice').textContent=profileUser?'端末に保存しました。同期を開始します。':'ゲスト用に端末に保存しました。';
+  if(profileUser)window.syncProgress?.();
+};
+
+let generic=false,lastSpecific=0;
+const agentName=id=>agentGuides.find(g=>g.id===id).name;
+$('jdAgent').replaceChildren(...profileIds.map(id=>new Option(agentName(id),id)));
+$('slot').innerHTML=opts([1,2,3,4,5,6].map(n=>n+'番'));
+$('level').innerHTML=opts(Array.from({length:16},(_,i)=>'Lv.'+i));
+$('subs').innerHTML=Array.from({length:4},(_,i)=>`<div>
+  <label>サブ${i+1}<select class="sub">${opts(['なし',...stats])}</select></label>
+  <label>強化回数<select class="roll">${opts(['＋0','＋1','＋2','＋3','＋4','＋5'])}</select></label>
+</div>`).join('');
+function changeMode(next){
+  const prev=Number($('purpose').value);
+  const oldSet=generic?judgeSets.find(s=>s.uses.includes(prev)):judgeSets[prev];
+  if(!generic)lastSpecific=prev;
+  else if(oldSet)$('jdPieces').value=sets[prev][1].includes('2セット')?'2':'4';
+  generic=next;
+  $('byAgent').setAttribute('aria-pressed',!generic);
+  $('bySet').setAttribute('aria-pressed',generic);
+  $('jdContext').hidden=$('jdPieceField').hidden=generic;
+  $('jdPurposeLabel').textContent=generic?'セット・用途':'ディスクセット';
+  $('purpose').innerHTML=opts(generic?sets.map(s=>s[0]+' / '+s[1]):judgeSets.map(s=>s.name));
+  const preferred=oldSet?.uses.find(j=>sets[j][1].includes($('jdPieces').value+'セット'));
+  $('purpose').value=generic?(preferred??oldSet?.uses[0]??0):oldSet?judgeSets.indexOf(oldSet):lastSpecific;
+  $('jdFallback').hidden=!(generic&&!oldSet?.uses.length);
+  if(!$('jdFallback').hidden){
+    $('purpose').add(new Option('用途を選択','-1'),0);
+    $('purpose').value='-1';
+    $('purpose').options[0].disabled=true;
+  }
+  judge();
+}
+function chooseMain(){
+  $('primary').innerHTML=opts(mainOptions[+$('slot').value]);
+  drawProfile();judge();
+}
+function judge(){
+  const id=$('jdAgent').value,i=+$('purpose').value,slot=+$('slot').value;
+  const set=generic?judgeSets.find(s=>s.uses.includes(i)):judgeSets[i];
+  if(!set){
+    $('jdIcon').replaceChildren();$('jdWhy').replaceChildren();
+    $('jdWho').textContent='汎用保存判定';
+    $('judgeresult').textContent='セット・用途を選んでください';
+    $('judgehelp').textContent='';
+    return;
+  }
+  const d={slot,main:mainOptions[slot][+$('primary').value],lv:+$('level').value,start:$('jdStart').value,
+    subs:[...document.querySelectorAll('#subs .sub')].map(e=>+e.value),
+    rolls:[...document.querySelectorAll('#subs .roll')].map(e=>+e.value)};
+  const profile=currentProfile(id),pieces=Number($('jdPieces').value);
+  $('jdIcon').innerHTML=gameDiscArt[set.art]?gameDisc(set.art)+'<span>'+stageNames[set.art]+'</span>':'';
+  $('jdWho').innerHTML=generic?'汎用保存判定':thumb(id)+agentName(id)+' ／ '+judgeAgents[id].roles[profile.role||0];
+  $('jdWhy').replaceChildren();
+  const info=checkDisc(d);
+  const inputError=!generic&&(!cleanProfile(id,profile)||!$('jdForm').checkValidity());
+  $('jdRolls').textContent='サブ強化の合計 ＋'+d.rolls.reduce((a,b)=>a+b,0)+' ／ Lv.3ごとに追加または強化';
+  if(typeof info==='string'||inputError){
+    $('judgeresult').textContent=inputError?'プロフィールを確認':d.subs.every(v=>!v)&&!d.rolls.some(Boolean)?'サブを選んで判定':'入力を確認してください';
+    $('judgehelp').textContent=inputError?'数値は0〜999,999で入力してください。':info;
+    return;
+  }
+  const r=generic?genericDisc(d,i):characterDisc(d,id,profile,set,pieces);
+  const score=discScore(d,r.weights);
+  const action=generic&&d.lv===15&&r.good?(score>=5?'優先保存':score>=3?'保存候補':'別用途を確認'):discVerdict(d,r,score);
+  $('judgeresult').textContent=action+' ｜ '+score.toFixed(1)+'点';
+  $('judgehelp').textContent='初期'+info.initial+'個 ・ '+(info.remaining?'残り '+(info.add?'追加1回 ＋ ':'')+'強化'+(info.remaining-info.add)+'回':'Lv.15 完成品 ・ 残り0回');
+  function explain(title,value,cls=''){
+    const div=document.createElement('div'),b=document.createElement('strong');
+    div.className=cls;b.textContent=title;div.append(b,value);$('jdWhy').append(div);
+  }
+  if(!generic){
+    explain(r.after==null?'仮定と目標':'候補を装備した場合',r.targetText,'jd-target');
+    explain('目標の根拠',r.line);
+  }
+  const aim=generic?sets[i][slot-1]:judgeAgents[id].mains[slot-3]?.join(' ／ ');
+  explain('メイン ・ セット適性',(slot<3?'固定メイン':r.good?d.main+'は適正':'推奨は'+aim)+'。'+r.reason);
+  const benefits=d.subs.flatMap((v,k)=>v&&r.weights[v-1]>0?[stats[v-1]+' '+(r.weights[v-1]*(1+d.rolls[k])).toFixed(2)]:[]);
+  explain('有効サブと加点',benefits.join(' ／ ')||'加点対象なし');
+  if(generic){
+    const others=set.uses.filter(j=>j!==i&&mainFits(sets[j],slot,d.main)).map(j=>sets[j][1]+' '+discScore(d,sets[j][5]).toFixed(1)+'点');
+    explain('ほかの用途',[suitable[i][0],...others].join(' ／ '));
+  }else if(!r.fit||!r.good)explain('保存の判断','分解前に汎用保存判定でも別の用途を確認してください。');
+}
+$('byAgent').onclick=()=>{if(generic)changeMode(false)};
+$('bySet').onclick=()=>{if(!generic)changeMode(true)};
+$('slot').onchange=chooseMain;
+$('jdAgent').onchange=()=>{drawProfile();judge()};
+$('purpose').onchange=()=>{$('jdFallback').hidden=true;judge()};
+document.querySelectorAll('.jd-board select').forEach(el=>{if(!el.onchange)el.onchange=judge});
+for(const id of profileIds){
+  const link=document.createElement('button');
+  link.type='button';link.className='jd-link';link.textContent='ディスク厳選へ';
+  link.onclick=()=>{
+    $('jdAgent').value=id;drawProfile();
+    if(generic)changeMode(false);
+    judge();
+    document.querySelector('nav a[href="#judge"]').click();
+    $('judge').scrollIntoView({block:'start'});
+  };
+  $('guide-'+id).querySelector('.agent-heading').append(link);
+}
+changeMode(false);
+chooseMain();
+(async function(){
+const status=t=>$('cloudStatus').textContent=t;
+let client;try{const mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');client=mod.createClient('https://mzgghcqs rabkrrnauvjp.supabase.co'.replace(' ',''),'sb_publishable_o6YXl26CduU4pYTEE0VSpQ_fc96oUrQ',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'zzz-wiki-auth'}})}catch(e){status('同期ライブラリを読み込めません。ローカル利用可能');return}
+let user=null,busy=false,again=false,epoch=0;
+const pendingKey=()=> 'zzz-cloud-pending-'+user.id;
+function pending(){try{return JSON.parse(localStorage.getItem(pendingKey())||'{}')}catch{return {}}}
+function savePending(p){localStorage.setItem(pendingKey(),JSON.stringify(p))}
+const readLocal=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}};
+const keys=()=>syncKeys();
+const idFor=k=>k.startsWith('zzz-v2-daily')?'daily':k.startsWith('zzz-v2-weekly')?'weekly':k.slice(7);
+function setLocal(k,a){localStorage.setItem(k,JSON.stringify(a));}
+window.cloudChange=(k,i,v)=>{if(!user)return;try{const p=pending();p[k]??={};p[k][i]={v:!!v,t:Date.now()};savePending(p);sync()}catch(e){status('保存エラー・バックアップ推奨')}};
+async function sync(){if(!user)return;if(busy){again=true;return}busy=true;const u=user.id,gen=epoch;status('同期中…');try{
+const ks=keys(),queryKeys=[...ks,...profileIds.map(profileRow)];const {data,error}=await client.from('wiki_progress').select('progress_key,progress_data').eq('user_id',u).in('progress_key',queryKeys);if(error)throw error;if(gen!==epoch)return;
+const remote=new Map(data.map(x=>[x.progress_key,x.progress_data]));
+for(const k of ks){if(gen!==epoch)return;const id=idFor(k),n=lists[id].length;let p=pending(),changes=p[k]||{},raw=remote.get(k),base=Array.isArray(raw)?raw:Array.isArray(raw?.checks)?raw.checks:null;
+let a=Array.from({length:n},(_,i)=>!!(base||readLocal(k))[i]);for(const [i,x] of Object.entries(changes)){if(+i<n)a[+i]=!!x.v}
+if(!base||Object.keys(changes).length){const {error:err}=await client.from('wiki_progress').upsert({user_id:u,progress_key:k,progress_data:{checks:a},updated_at:new Date().toISOString()},{onConflict:'user_id,progress_key'});if(err)throw err;if(gen!==epoch)return;
+p=pending();for(const [i,x] of Object.entries(changes)){if(p[k]?.[i]?.t===x.t&&p[k]?.[i]?.v===x.v)delete p[k][i]}if(p[k]&&!Object.keys(p[k]).length)delete p[k];savePending(p)}
+const latest=pending()[k]||{};for(const [i,x] of Object.entries(latest))if(+i<n)a[+i]=!!x.v;setLocal(k,a);
+}tasks();
+await syncProfiles(client,remote,()=>gen===epoch&&user?.id===u);
+if(gen!==epoch)return;
+status('同期済み '+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}))
+}catch(e){if(gen===epoch)status('同期できません・端末に保存済み（再試行可能）')}finally{busy=false;if(again){again=false;sync()}}}
+function session(s){const next=s?.user||null;if(next?.id!==user?.id)epoch++;user=next;profileSession(user?.id||null);$('cloudLogin').hidden=!!user;$('cloudActions').hidden=!user;if(user)sync();else status('未ログイン・端末保存')}
+$('cloudLogin').onsubmit=async e=>{e.preventDefault();status('ログイン中…');try{const {data,error}=await client.auth.signInWithPassword({email:$('cloudEmail').value.trim(),password:$('cloudPassword').value});$('cloudPassword').value='';if(error){status('ログイン失敗：メール・パスワードまたは認証設定を確認');return}session(data.session)}catch(e){$('cloudPassword').value='';status('ログイン通信エラー')}};
+$('cloudLogout').onclick=async()=>{if(busy){status('同期中のため、完了後にログアウトしてください');return}if(Object.keys(pending()).length||profileDirty()){status('未同期の変更があります。先に同期してください');return}const {error}=await client.auth.signOut();if(error){status('ログアウト失敗');return}session(null)};
+window.syncProgress=sync;$('cloudRefresh').onclick=sync;window.addEventListener('online',sync);window.addEventListener('focus',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden)sync()},20000);
+client.auth.onAuthStateChange((event,s)=>{setTimeout(()=>session(s),0)});const {data}=await client.auth.getSession();session(data.session);
+})();
 </script></html>
