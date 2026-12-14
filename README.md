@@ -1,2 +1,38 @@
-# zzz-wiki
-Personal ZZZ Wiki
+# ZZZ / Personal Archive
+
+ゼンレスゾーンゼロ（ZZZ）の非公式・日本語攻略 Wiki と育成管理ツール。PC と iPhone から同じ URL で閲覧し、ログインすると個人の育成進捗・日課・週課を同期できる。
+
+- 公開サイト: https://chillitsuki.github.io/zzz-wiki/
+- リポジトリ: https://github.com/chillitsuki/zzz-wiki
+- 引き継ぎ時点: **v2.10 / 2026-12-14**（アプリ基準コミット `a510d98cab1a2985103b6da2f7b4cc17b19d8d22`）
+
+## 開発を再開する（Codex）
+このリポジトリをローカルに clone するか、対応する Codex のクラウド環境で開き、AGENTS.md と関連資料を読む。既存サイトを新規作成する必要はない。
+
+```sh
+git clone https://github.com/chillitsuki/zzz-wiki.git
+cd zzz-wiki
+python -m http.server 8000
+```
+
+ブラウザで http://localhost:8000/ を開く。ビルド手順・npm インストールは現行構成では不要。Python がない場合は任意の静的 HTTP サーバーを使う。認証・同期の本番データを使ったテストは明示的な承認の下で行う。
+
+## 現行機能
+- 日課・週課、4キャラ（サンブリンガー、ロビン、青衣、クレタ）の育成チェック。
+- 6種類のディスク（複数用途）、適正キャラ、周回先、評価・厳選判定。
+- 会心率・防御力バフ計算機、日中対照用語辞典、コンテンツガイド。
+- PC 一覧表示・モバイルタブ、ゲーム画面由来の切り抜き画像。
+- Supabase 認証・同期、JSON バックアップ。閲覧自体はログイン不要。
+
+## 構成
+- `index.html`: UI / CSS / JavaScript / 攻略データ / 埋め込み画像
+- `icon.svg`: オリジナル favicon
+- [AGENTS.md](AGENTS.md): 開発ルール
+- [docs/architecture.md](docs/architecture.md): アーキテクチャ、同期とデータ互換性
+- [CHANGELOG.md](CHANGELOG.md): 変更履歴
+- [ROADMAP.md](ROADMAP.md): 次の改善候補
+
+GitHub Pages は main ブランチの root を公開する設定。変更が本番に反映されたかは Actions とサイトの表示で確認する。
+
+## 注意
+公開 Wiki は非公式ファン資料。攻略数値の一部は過去の整理に基づく暫定値で、厳選判定は厳密な DPS シミュレーターではない。PDF 原本の完全移行は未完了。個人データ・認証秘密は公開リポジトリに保存しない。
