@@ -41,16 +41,55 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
 #agentPicker progress::-webkit-progress-value{background:var(--accent);border-radius:5px}
 #agentPicker progress::-moz-progress-bar{background:var(--accent)}
 #agents :focus-visible{outline:3px solid #91ceff;outline-offset:3px}
-#agentViews{display:none}
+#agentViews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#24282b;border-radius:10px;padding:4px;margin-bottom:12px}
+#agentViews button{position:relative;min-height:44px;font-size:16px;border:0;background:none;color:#cbd1d5}
+#agentViews button:hover{background:#353a3e}
+#agentViews button[aria-selected=true]{background:var(--accent);color:#111}
+#agentViews button.search-hit::after{content:"";position:absolute;height:3px;bottom:3px;left:36%;right:36%;background:currentColor}
+#agents [role=tabpanel]:focus-visible{outline-offset:-4px}
 #agents .agent-panel{padding:0;overflow:hidden}
-.agent-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 24px 0}
+.agent-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 24px}
 .agent-heading h3{font-size:24px;margin:0;line-height:1.4}
 .agent-heading small{font-weight:500;font-size:16px;color:#c6cdd3}
 .agent-heading span{font-size:13px;color:var(--accent);border:1px solid #50593e;border-radius:5px;padding:2px 8px}
-.agent-goal{color:#d0d5da;margin:6px 24px 18px}
-.agent-columns{display:grid;grid-template-columns:1.25fr 1fr;border-top:1px solid #373c40}
-.agent-columns>div{min-width:0;padding:20px 24px}
-.agent-checks{background:#181b1e;border-left:1px solid #373c40}
+.agent-goal,.combat-flow{background:#23292a;color:#e4ebef;margin:0;padding:12px 24px;border-left:4px solid var(--accent)}
+.agent-columns{display:grid;grid-template-columns:1fr 1fr}
+.agent-columns>div,.agent-notes,.agent-checks{min-width:0;padding:20px 24px}
+.agent-checks{background:#181b1e;border-top:1px solid #373c40}
+.agent-combat{padding:0 24px 16px}
+.combat-flow{margin:0 -24px 5px;font-weight:600;text-wrap:balance}
+.agent-combat details{border-bottom:1px solid #383e43}
+.agent-combat summary,.agent-notes summary{cursor:pointer;display:grid;align-items:center;grid-template-columns:9em 1fr 12px;gap:12px;list-style:none;padding:16px 6px}
+.agent-combat summary::-webkit-details-marker,.agent-notes summary::-webkit-details-marker{display:none}
+.agent-combat summary::after,.agent-notes summary::after{content:"";border:solid #bfc9ce;border-width:0 2px 2px 0;width:8px;height:8px;transform:rotate(45deg);margin-bottom:4px}
+#agents [open] summary::after{transform:rotate(225deg);margin:4px 0 0}
+#agents summary:hover,#agents [open] summary{background:#24292d}
+.agent-combat summary strong,.agent-combat dt,.agent-notes summary{color:var(--accent)}
+.agent-combat dl{display:grid;grid-template-columns:11em minmax(0,1fr);gap:14px 20px;margin:16px 6px 22px}
+.agent-combat dt{font-weight:600;font-size:15px}
+.agent-combat dd{margin:0;color:#dce0e4;line-height:1.85;max-width:48em}
+.agent-combat .agent-refs{margin:16px 0 4px}
+.combat-refs{display:flex;flex-wrap:wrap;column-gap:20px}
+.combat-refs a{padding:7px 0;font-size:14px}
+.agent-notes summary{grid-template-columns:1fr 12px}
+.agent-notes details{margin:8px 0}
+.team-members>div{display:grid;gap:5px;grid-template-rows:1fr auto}
+.team-members a.team-combat{justify-content:center;min-height:44px;color:var(--accent);font-size:14px;background:transparent;padding:4px;gap:6px}
+.team-combat::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+@media(max-width:760px){
+  #agentViews{gap:2px;margin-bottom:10px}
+  #agentViews button{padding:7px 1px;font-size:clamp(13px,3.7vw,15px)}
+  .agent-combat{padding:0 14px 10px}
+  .agent-notes,.agent-checks{padding:14px}
+  .combat-flow{margin:0 -14px 4px;font-size:15px}
+  .agent-goal,.combat-flow{padding:10px 12px}
+  .agent-combat summary{grid-template-columns:1fr 12px;gap:3px 8px;padding:12px 3px}
+  .agent-combat summary::after{grid-column:2;grid-row:1}
+  .agent-combat summary span{grid-column:1/-1;font-size:14px;color:#d4dae0}
+  .agent-combat dl{display:block;margin:12px 3px 18px}
+  .agent-combat dd{margin:3px 0 15px;font-size:15px}
+  .team-members a.team-combat{flex-direction:row;font-size:clamp(12px,3.3vw,14px);gap:3px;padding:2px}
+}
 .agent-panel h4{display:flex;align-items:center;justify-content:space-between;color:var(--accent);font-size:17px;margin:0 0 8px}
 .agent-panel h4:not(:first-child){margin-top:22px}
 .agent-panel h4 span{font-size:14px;font-weight:500;color:#d4d8da}
@@ -76,14 +115,11 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
   #agentPicker button{gap:8px;padding:9px;border-radius:9px}
   #agentPicker .game-thumb{width:32%;max-width:72px}
   .agent-count{font-size:13px;margin:3px 0 5px}
-  #agentViews{display:flex;gap:4px;background:#24282b;border-radius:9px;padding:4px;margin-bottom:10px}
-  #agentViews button{flex:1;font-size:15px;border:0;background:none;color:#cbd1d5}
-  #agentViews button[aria-pressed=true]{background:var(--accent);color:#111}
-  body.searching #agentViews,body:not(.searching) #agentPanels[data-view=checks] :is(.agent-guide,.agent-notes),body:not(.searching) #agentPanels[data-view=guide] .agent-checks{display:none}
-  .agent-heading{padding:14px 14px 0;gap:8px}
+
+  .agent-heading{padding:14px;gap:8px}
   .agent-heading h3{font-size:20px}
   .agent-heading small{font-size:13px}
-  .agent-goal{margin:6px 14px 12px;font-size:15px}
+  .agent-goal{font-size:15px}
   .agent-columns{display:block}
   .agent-columns>div{padding:14px;border-left:none}
   .agent-guide dl{grid-template-columns:5em 1fr}
@@ -210,13 +246,14 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
   #team dd{margin-top:3px}
   .team-sources div{display:grid;gap:2px}
 }
-</style><header><small>PERSONAL ARCHIVE / V2.13.3</small><h1>ZENLESS ZONE ZERO</h1><div>攻略・育成・厳選ダッシュボード</div></header><nav><a href="#tasks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></svg><span>日課・週課</span></a><a href="#agents"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/></svg><span>育成</span></a><a href="#team"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1M5 5a3 3 0 0 0 0 6m14-6a3 3 0 0 1 0 6M4 14q-3 1-3 5m19-5q3 1 3 5"/></svg><span>チーム</span></a><a href="#disks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="m5.6 5.6 3 3m6.8 6.8 3 3"/></svg><span>ディスク</span></a><a href="#judge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 2 2 4-4m-6 11 2 2 4-4M13 6h8m-8 9h8m-8 5h8"/></svg><span>厳選判定</span></a><a href="#calc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m6 0h1m-8 4h1m6 0h1"/></svg><span>計算機</span></a><a href="#terms"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2zm0 0v15"/></svg><span>用語辞典</span></a><a href="#content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M7 10v5m-2-2.5h5m5-1h.1m3 3h.1"/></svg><span>コンテンツ</span></a><a href="#updates"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 7m-3-7V5m0 7h7m2-5v5l4 2"/></svg><span>更新履歴</span></a></nav><main><div id="cloudPanel" class="panel" style="margin:12px 0"><strong>クラウド同期</strong> <span id="cloudStatus" role="status" aria-live="polite">未ログイン</span><form id="cloudLogin" class="row"><label>メール<input id="cloudEmail" type="email" autocomplete="username" required></label><label>パスワード<input id="cloudPassword" type="password" autocomplete="current-password" required></label><button type="submit">ログイン</button></form><div id="cloudActions" hidden><button id="cloudRefresh" type="button">今すぐ同期</button> <button id="cloudLogout" type="button">ログアウト</button></div><p class="muted">初回ログイン時、クラウドに記録がある場合はそちらを優先します。端末の未同期データは別途バックアップ可能です。</p></div><input id="search" placeholder="攻略を検索（例：願火、HP、会心率）" type="search"><section id="tasks"><h2>日課・週課</h2><div class="grid"><article><h3>DAILY / 日課</h3><div id="daily"></div></article><article><h3>WEEKLY / 週課</h3><div id="weekly"></div></article></div><p class="muted">日本時間05:00更新（週課は月曜日）。未ログイン時は端末に保存し、ログイン中は同期します。式輿・危局などはゲーム内の個別期限を確認。</p></section>
+</style><header><small>PERSONAL ARCHIVE / V2.14</small><h1>ZENLESS ZONE ZERO</h1><div>攻略・育成・厳選ダッシュボード</div></header><nav><a href="#tasks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></svg><span>日課・週課</span></a><a href="#agents"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/></svg><span>育成</span></a><a href="#team"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1M5 5a3 3 0 0 0 0 6m14-6a3 3 0 0 1 0 6M4 14q-3 1-3 5m19-5q3 1 3 5"/></svg><span>チーム</span></a><a href="#disks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="m5.6 5.6 3 3m6.8 6.8 3 3"/></svg><span>ディスク</span></a><a href="#judge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 2 2 4-4m-6 11 2 2 4-4M13 6h8m-8 9h8m-8 5h8"/></svg><span>厳選判定</span></a><a href="#calc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m6 0h1m-8 4h1m6 0h1"/></svg><span>計算機</span></a><a href="#terms"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2zm0 0v15"/></svg><span>用語辞典</span></a><a href="#content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M7 10v5m-2-2.5h5m5-1h.1m3 3h.1"/></svg><span>コンテンツ</span></a><a href="#updates"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 7m-3-7V5m0 7h7m2-5v5l4 2"/></svg><span>更新履歴</span></a></nav><main><div id="cloudPanel" class="panel" style="margin:12px 0"><strong>クラウド同期</strong> <span id="cloudStatus" role="status" aria-live="polite">未ログイン</span><form id="cloudLogin" class="row"><label>メール<input id="cloudEmail" type="email" autocomplete="username" required></label><label>パスワード<input id="cloudPassword" type="password" autocomplete="current-password" required></label><button type="submit">ログイン</button></form><div id="cloudActions" hidden><button id="cloudRefresh" type="button">今すぐ同期</button> <button id="cloudLogout" type="button">ログアウト</button></div><p class="muted">初回ログイン時、クラウドに記録がある場合はそちらを優先します。端末の未同期データは別途バックアップ可能です。</p></div><input id="search" placeholder="攻略を検索（例：願火、HP、会心率）" type="search"><section id="tasks"><h2>日課・週課</h2><div class="grid"><article><h3>DAILY / 日課</h3><div id="daily"></div></article><article><h3>WEEKLY / 週課</h3><div id="weekly"></div></article></div><p class="muted">日本時間05:00更新（週課は月曜日）。未ログイン時は端末に保存し、ログイン中は同期します。式輿・危局などはゲーム内の個別期限を確認。</p></section>
 <section id="agents">
   <h2>エージェント育成</h2>
   <div id="agentPicker" role="group" aria-label="エージェントを選択"></div>
-  <div id="agentViews" role="group" aria-label="表示内容">
-    <button type="button" data-view="guide" aria-pressed="true">育成ガイド</button>
-    <button type="button" data-view="checks" aria-pressed="false">チェックリスト</button>
+  <div id="agentViews" role="tablist" aria-label="エージェント情報">
+    <button type="button" id="view-guide" role="tab" data-view="guide">育成ガイド</button>
+    <button type="button" id="view-combat" role="tab" data-view="combat">戦闘ガイド</button>
+    <button type="button" id="view-checks" role="tab" data-view="checks">育成チェック</button>
   </div>
   <div id="agentPanels" data-view="guide"></div>
   <article id="agentAdvice"><h3>撃破枠の選び方</h3><p>育成済みの高凸青衣はすぐ使える。クレタはSTR解放後の鋭御支援と短い出場時間が魅力。敵の耐性・育成状況・ブレイク周期によって選択し、同条件の実戦で比較する。紅き翼4セットの鋭撃バフは重複しない。</p><p class="muted">育成優先順位はサンブリンガー＋ロビン編成を想定した提案。スキル目標は実用目安でDPS実測ではない。<a href="https://gamewith.jp/zenless/590095">紅き翼の効果</a></p></article></section>
@@ -274,7 +311,7 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
   </article>
 </div>
 </section>
-<section id="calc"><h2>ステータス計算機</h2><div class="grid"><article><h3>サンブリンガー 会心率</h3><label>表示会心率 <input id="crit" type="number" value="100" min="0" step="0.1"></label><br><label>不夜 <input id="night" type="number" value="40"></label><br><label>未反映の音動機・セット・外部バフ合計 <input id="extra" type="number" value="32"></label><p class="result" id="critout"></p><p class="muted">表示に含まれるバフは重複加算しない。従来の128%目標は表示仕様未検証。</p></article><article><h3>ロビン 防御力バフ</h3><label>開幕HP <input id="hp" type="number" value="26000" min="0"></label><p class="result" id="hpout"></p><p class="muted">特殊Lv.12の従来整理値による試算。ゲーム内説明を優先。</p></article></div></section><section id="terms"><h2>専門用語辞典 / 日中対照</h2><div class="termfilters"><label for="termgroup">分類</label><select id="termgroup"></select><label for="termquery">辞典内検索</label><input id="termquery" type="search" placeholder="読み方・中国語・スキル名"></div><p id="termcount" class="muted" aria-live="polite"></p><div class="grid" id="termcards"></div><p class="muted">過去の解説を再構成。造語の読み・中国語訳・一部名称は推定または未再検証。ゲーム内表記を優先。</p></section><section id="content"><h2>コンテンツガイド</h2><div class="grid"><article><h3>周期征討・コード・スクエア</h3><p>懸賞ポイント8000/8000、2倍報酬、特派補給を確認。通常作戦と共有される報酬は重複周回不要。初回報酬・図鑑は後回し。</p></article><article><h3>復帰勢の進行</h3><p>期限付き報酬を優先し、メインストーリーは実装順に。先行解放は必要時のみ。研究の道筋・ボンプラネットは恒常進行を基本とする。</p></article><article><h3>コア素材・資源</h3><p>要警戒狩り無料3回を優先。未加工マスターテープは恒常変調用。予備バッテリーは上限2400、通常バッテリーに変換。</p></article></div></section><section id="updates"><h2>更新履歴・進捗共有</h2><article><h3>v2.13.3 サンブリンガー実戦メモ</h3><p>重傷の発動手段、願火と燼滅の循環、終結の締め方、M1・M2の効果と計算例をチーム攻略に追加。</p></article><article><h3>v2.13.2 チーム攻略の更新</h3><p>ブレイク前の支援準備、2段階終結の発動順、自己連携を使った発展コンボと連携回数の注意を整理。</p></article><article><h3>v2.13.1 クレタの育成素材</h3><p>実用目標と全最大の素材総額、燃獄ギア・ディスク・STRの費用、素材入手先を育成ガイドに追記。</p></article><article><h3>v2.13 チーム</h3><p>ロビン・サンブリンガー・青衣の立ち回りを7項目に整理。ボスと精鋭の連携配分を確認でき、メンバーから育成ガイドに移動できます。</p></article><article><h3>v2.12 キャラ別ディスク厳選</h3><p>育成画面から4人の適性を判定。汎用保存判定、初期サブ数とLv.15の完成品評価に対応。プロフィールはログイン先ごとに同期し、従来のチェック用JSONには含めません。</p></article><article><h3>v2.11 育成画面の統一</h3><p>4人の育成進捗を一覧で確認し、選んだエージェントのガイドとチェックリストを表示。スマホではタブで切り替えられます。</p></article><article><h3>v2.10 エージェント画像追加</h3><p>青衣・クレタのゲーム内ポートレートを育成カードと適正エージェント欄に追加。既存のチェックリスト・同期設定は維持。</p></article><article><h3>v2.9 撃破エージェント育成</h3><p>青衣・クレタの育成ガイド、スキル優先度、鋭御編成用装備、ポテンシャル解放とクラウド同期対応チェックリストを追加。既存の進捗キーは維持。</p></article><article><h3>v2.8 ディスク画像・周回先</h3><p>区域防衛のゲーム画面から6セットの円形画像を採用。カード・比較表・厳選判定に表示し、周回先の名称を追加。</p></article><article><h3>v2.7 キャラクター画像改善</h3><p>ゲーム内のチーム編成画面からサンブリンガー・ロビンのポートレートを切り出し、横長表示と適正エージェント欄の画像に採用。</p></article><article><h3>v2.6 表示改善</h3><p>ディスク識別用のオリジナルSVG、適正キャラのタグ表示、比較表の色分け、同期パネルの縮小。公式高解像度画像は未導入。</p></article><article><h3>端末間の進捗移行</h3><p>ログイン中はクラウド同期を利用できます。ここでは育成・日課・週課のチェックのみをJSONで移行します。厳選プロフィールは対象外です。データは公開リポジトリに送信されません。</p><div class="backup-actions"><button id="makeBackup">書き出し</button><button id="copyBackup">コピー</button><button id="saveBackup">JSON保存</button></div><textarea id="backupText" rows="5" placeholder="ここにバックアップを貼り付け"></textarea><label>JSONファイルから読み込み<input id="backupFile" type="file" accept=".json,application/json"></label><button id="restoreBackup">進捗を復元</button><p id="backupStatus" role="status"></p><p class="muted">復元は該当する記録を上書きします。現在の日課・週課と育成チェックのみ対応。</p></article><article>v2.4 — キャラ・ディスクの小画像、手動進捗共有（JSON／コピー）を追加。<br>v2.3 — 用語辞典 166件・分類検索・ナビゲーションSVGアイコンを追加。<br>v2.2 — 全6セットの適正エージェント候補と用途を追加（過去の攻略整理に基づく候補、最適装備の保証ではない）。<br>v2.1 — モバイル用タブ・タップ領域・セット別早見表を追加。<br>v2.0 初版 — ネイティブWeb記事、6セット厳選、育成チェック、日課週課、計算機。<p class="muted">非公式ファン資料。過去の会話を基にした暫定攻略で、数値・仕様の再検証は未実施。PDF原本の移行および端末間同期は未実装。</p></article></section></main><footer>UNOFFICIAL FAN GUIDE • ZZZ / Personal Archive</footer><script>
+<section id="calc"><h2>ステータス計算機</h2><div class="grid"><article><h3>サンブリンガー 会心率</h3><label>表示会心率 <input id="crit" type="number" value="100" min="0" step="0.1"></label><br><label>不夜 <input id="night" type="number" value="40"></label><br><label>未反映の音動機・セット・外部バフ合計 <input id="extra" type="number" value="32"></label><p class="result" id="critout"></p><p class="muted">表示に含まれるバフは重複加算しない。従来の128%目標は表示仕様未検証。</p></article><article><h3>ロビン 防御力バフ</h3><label>開幕HP <input id="hp" type="number" value="26000" min="0"></label><p class="result" id="hpout"></p><p class="muted">特殊Lv.12の従来整理値による試算。ゲーム内説明を優先。</p></article></div></section><section id="terms"><h2>専門用語辞典 / 日中対照</h2><div class="termfilters"><label for="termgroup">分類</label><select id="termgroup"></select><label for="termquery">辞典内検索</label><input id="termquery" type="search" placeholder="読み方・中国語・スキル名"></div><p id="termcount" class="muted" aria-live="polite"></p><div class="grid" id="termcards"></div><p class="muted">過去の解説を再構成。造語の読み・中国語訳・一部名称は推定または未再検証。ゲーム内表記を優先。</p></section><section id="content"><h2>コンテンツガイド</h2><div class="grid"><article><h3>周期征討・コード・スクエア</h3><p>懸賞ポイント8000/8000、2倍報酬、特派補給を確認。通常作戦と共有される報酬は重複周回不要。初回報酬・図鑑は後回し。</p></article><article><h3>復帰勢の進行</h3><p>期限付き報酬を優先し、メインストーリーは実装順に。先行解放は必要時のみ。研究の道筋・ボンプラネットは恒常進行を基本とする。</p></article><article><h3>コア素材・資源</h3><p>要警戒狩り無料3回を優先。未加工マスターテープは恒常変調用。予備バッテリーは上限2400、通常バッテリーに変換。</p></article></div></section><section id="updates"><h2>更新履歴・進捗共有</h2><article><h3>v2.14 エージェント別の戦闘ガイド</h3><p>育成・戦闘・チェックを3タブで切り替え。チームから個別の操作や心象映画を確認できます。全体検索は折りたたんだ説明も対象です。</p></article><article><h3>v2.13.3 サンブリンガー実戦メモ</h3><p>重傷の発動手段、願火と燼滅の循環、終結の締め方、M1・M2の効果と計算例をチーム攻略に追加。</p></article><article><h3>v2.13.2 チーム攻略の更新</h3><p>ブレイク前の支援準備、2段階終結の発動順、自己連携を使った発展コンボと連携回数の注意を整理。</p></article><article><h3>v2.13.1 クレタの育成素材</h3><p>実用目標と全最大の素材総額、燃獄ギア・ディスク・STRの費用、素材入手先を育成ガイドに追記。</p></article><article><h3>v2.13 チーム</h3><p>ロビン・サンブリンガー・青衣の立ち回りを7項目に整理。ボスと精鋭の連携配分を確認でき、メンバーから育成ガイドに移動できます。</p></article><article><h3>v2.12 キャラ別ディスク厳選</h3><p>育成画面から4人の適性を判定。汎用保存判定、初期サブ数とLv.15の完成品評価に対応。プロフィールはログイン先ごとに同期し、従来のチェック用JSONには含めません。</p></article><article><h3>v2.11 育成画面の統一</h3><p>4人の育成進捗を一覧で確認し、選んだエージェントのガイドとチェックリストを表示。スマホではタブで切り替えられます。</p></article><article><h3>v2.10 エージェント画像追加</h3><p>青衣・クレタのゲーム内ポートレートを育成カードと適正エージェント欄に追加。既存のチェックリスト・同期設定は維持。</p></article><article><h3>v2.9 撃破エージェント育成</h3><p>青衣・クレタの育成ガイド、スキル優先度、鋭御編成用装備、ポテンシャル解放とクラウド同期対応チェックリストを追加。既存の進捗キーは維持。</p></article><article><h3>v2.8 ディスク画像・周回先</h3><p>区域防衛のゲーム画面から6セットの円形画像を採用。カード・比較表・厳選判定に表示し、周回先の名称を追加。</p></article><article><h3>v2.7 キャラクター画像改善</h3><p>ゲーム内のチーム編成画面からサンブリンガー・ロビンのポートレートを切り出し、横長表示と適正エージェント欄の画像に採用。</p></article><article><h3>v2.6 表示改善</h3><p>ディスク識別用のオリジナルSVG、適正キャラのタグ表示、比較表の色分け、同期パネルの縮小。公式高解像度画像は未導入。</p></article><article><h3>端末間の進捗移行</h3><p>ログイン中はクラウド同期を利用できます。ここでは育成・日課・週課のチェックのみをJSONで移行します。厳選プロフィールは対象外です。データは公開リポジトリに送信されません。</p><div class="backup-actions"><button id="makeBackup">書き出し</button><button id="copyBackup">コピー</button><button id="saveBackup">JSON保存</button></div><textarea id="backupText" rows="5" placeholder="ここにバックアップを貼り付け"></textarea><label>JSONファイルから読み込み<input id="backupFile" type="file" accept=".json,application/json"></label><button id="restoreBackup">進捗を復元</button><p id="backupStatus" role="status"></p><p class="muted">復元は該当する記録を上書きします。現在の日課・週課と育成チェックのみ対応。</p></article><article>v2.4 — キャラ・ディスクの小画像、手動進捗共有（JSON／コピー）を追加。<br>v2.3 — 用語辞典 166件・分類検索・ナビゲーションSVGアイコンを追加。<br>v2.2 — 全6セットの適正エージェント候補と用途を追加（過去の攻略整理に基づく候補、最適装備の保証ではない）。<br>v2.1 — モバイル用タブ・タップ領域・セット別早見表を追加。<br>v2.0 初版 — ネイティブWeb記事、6セット厳選、育成チェック、日課週課、計算機。<p class="muted">非公式ファン資料。過去の会話を基にした暫定攻略で、数値・仕様の再検証は未実施。PDF原本の移行および端末間同期は未実装。</p></article></section></main><footer>UNOFFICIAL FAN GUIDE • ZZZ / Personal Archive</footer><script>
 const $=id=>document.getElementById(id);
 const stats=['会心率','会心ダメージ','防御力%','防御力固定値','攻撃力%','攻撃力固定値','HP%','HP固定値','異常マスタリー','貫通値'];
 const sets=[
@@ -331,7 +368,99 @@ document.querySelectorAll('#diskcards article').forEach((a,i)=>a.querySelector('
 // 育成ガイドの順序と保存済みのチェック項目の順序は独立させる。
 const agentGuides = [
   {
-    id:'sun', name:'サンブリンガー', type:'炎 / 鋭御',
+    id:'sun',
+    materials:[ '鋭御', 'アーマラー', '太陽を奪う凶刃', '朽ちた夢のベール', '着火' ], materialRef:'560579',
+    combat:{
+      flow: '重傷で願火を回収 → 120Ptで集刃 → 旗槍の強化特殊か第2終結で燼滅',
+      topics: [
+        [
+          '残痕から願火へ。満タンまで待たない',
+          [
+            [ '残痕 → 重傷', '残痕がある敵に、消費効果のある重撃を当てる。基本条件はサンブリンガーを操作中で願火が上限の160Pt未満。残痕は最大3重で、1重につき重傷1回と願火40Pt。' ],
+            [
+              '願火 → 集刃',
+              '輪刃の星・旗槍の星・願う心をすべて使い切っていれば、通常長押しで願火120Ptを使う。ブレイク間近なら集刃を温存。味方の重傷からのクイック支援では自動で集刃が出る場合がある。 集刃でエルダが出場し、輪刃の星と旗槍の星を1つずつ得る。毎回残痕3重や願火160Ptまで待つ必要はない。'
+            ],
+            [ '星の使い分け', '輪刃の星で強化特殊を使うとリンドヴェルヌへ、旗槍の星で使うとエルダへ交代。後者で燼滅が起きる。終結が使えるなら旗槍の星を残して第1終結で願う心に変換する。' ]
+          ]
+        ],
+        [
+          'どの攻撃で重傷が起きる？',
+          [
+            [
+              '通常攻撃',
+              '両形態とも通常4段目の最後の重撃で残痕を最大3重消費。リンドヴェルヌの通常4段目は連打で持続斬撃を延長できるが、残痕消費は最後の重撃。コンボの途中で切り替えず最終打撃まで確認する。長く連打するほど重傷の回収が遅れるので、願火を回す場面では適度に切り上げる（DPS・最適連打回数は未測定）。'
+            ],
+            [ '強化特殊（EX）・連携', 'シャープネスを使う「暁の芽生え」「闇の果て」（各改を含む）と、両形態の連携の重撃も対象。残痕がある敵を倒したときにも消費される。' ],
+            [ 'ドラキナの支援', '封殺スキルの被弾直前に交代し、競り合いを狙う。カウンター支援後に通常を押すと支援突撃で残痕を1重付与。次の自動攻撃の重撃で残痕を消費できる。' ],
+            [ '重傷と燼滅は別', '集刃、終結、回避反撃自体に残痕消費の記載はない。輪刃・旗槍の星を使うEXにも個別の消費記載はないため、直接の重傷は未実測。星EX後に通常を押すと4段目へ派生し、確実な重傷ルートになる。' ],
+            [
+              '短縮ルート',
+              '回避反撃から通常を押すとリンドヴェルヌは3段目、エルダは4段目。両形態の星EXは通常4段目に直結する。シャープネスが十分なら回避反撃・通常最終段・連携・対応終結などに続けて特殊を押し、改版のEXへつなぐ。'
+            ],
+            [
+              '形態切替',
+              '回避長押しでエルダ → リンドヴェルヌ → ドラキナ → エルダ。開幕にリンドヴェルヌを選ぶのも候補だが、敵の攻撃に応じて回避反撃・支援を使い、短時間で4段目へ届く経路を選ぶ。通常DPS・残痕/秒には実測が必要。'
+            ]
+          ]
+        ],
+        [
+          '第1終結は早めに。第2終結は締めに',
+          [
+            [ '終結をつなぐ', '集刃 → 第1終結 → 輪刃の強化特殊 → 通常4段目 → 第2終結。願う心があれば再びデシベルを3,000Pt貯めずに第2終結を優先発動できる。' ],
+            [ '旗槍の星がない場合', '第1終結をブレイク中の敵に命中させると布石を獲得できる。次の旗槍の星を願う心に変換する（重複不可）。' ],
+            [ '第2終結の入力', '発動時にブレイクを1秒延長する。同じブレイクでは1回だけで、同種効果は重ならない。攻略資料には初撃でタイマーが1秒止まるとの説明もある。演出全体が止まるかは未検証で、延長と停止を加算しない。' ],
+            [ '練習の目安 · 未実測', '灰色ゲージ残り5〜10%は暫定の目安。硬直や入力遅延があるので、0直前まで待たない。短いブレイク、撃破直前、次の星の循環を急ぐときは早めに撃つ。' ],
+            [
+              '精算が遅れた場合',
+              'ブレイク後に燼滅しても既に記録されたHP減少量は同じ。一方、第2終結そのもののダメージとその攻撃で新たに増える燼痕は、ブレイク中に当てるほうが有利。演出全体の秒数を逆算して早撃ちしすぎず、残り時間内に入力が受理されることを優先する。'
+            ]
+          ]
+        ],
+        [
+          '燼痕をためる攻撃と、燼滅で精算する攻撃',
+          [
+            [
+              '燼痕と燼滅',
+              '無凸の基準：集刃・星を消費する強化特殊・両終結の実ダメージの60%、重傷の実ダメージの40%を蓄積。通常・連携などは重傷を通じて回収に寄与する（心象映画2で対象拡大）。例えば輪刃の攻撃で30万なら18万分を追加蓄積する。燼滅は蓄積分だけHPを直接減らし、精算時にブレイク弱体倍率を二重に掛けない。'
+            ],
+            [ '燼滅の手段', '通常の精算は旗槍の星を消費する強化特殊（永遠の篝火）と第2終結の最終打撃。別に、燼痕が残りHP以上なら通常・精鋭への攻撃、ボスへの対応する強化特殊・連携・第1終結の重撃で瞬殺する効果がある。' ],
+            [
+              'ブレイク外での燼滅',
+              '蓄積済みの燼痕は精算時のブレイク倍率に左右されない。ブレイクが遠いなら星を使い切って次の集刃へ。願火160Ptで止まるのは避ける。ブレイク直前なら星・終結を残し、元の攻撃ダメージと新規の蓄積をブレイク中に稼ぐ。'
+            ]
+          ]
+        ],
+        [
+          'M1の初動とM2の蓄積率を比較',
+          [
+            [
+              'M1（1凸）',
+              '戦闘入場時に願火120Ptを得られるため、星を持っていなければ初手で集刃可能。最初のブレイクに星を合わせやすくなる。探査では180秒に1回、敵撃破で願火80Pt回復（60秒に1回）。残痕蓄積効率+10%、スキルダメージに炎耐性15%無視。特殊だけを指す表記ではなく、スキル全般の直接ダメージと読むのが自然。重傷への適用範囲は未実測。耐性無視は一律15%の最終ダメージ増加ではない。'
+            ],
+            [
+              'M2（2凸）',
+              '集刃後にデシベル値+200Pt、上限+1,000Pt。その他の鋭撃にも実ダメージの30%分の燼痕を記録。蓄積量は追加で+35%。重傷と自身の蓄積の条件を同時に満たしても、二重加算される根拠はない。'
+            ],
+            [ '乗算の仮説 · 未検証', 'Icy Veins は「+35%」を蓄積量×1.35と解釈。35ポイント加算との違いはゲーム内で未実測。次の試算は乗算を仮定している。' ],
+            [
+              '蓄積率の比較（M2を乗算とした場合）',
+              '重傷：40% → 54%。集刃・星EX・両終結：60% → 81%。その他の鋭撃：0% → 40.5%。元のダメージが各10万なら精算込みで14万 → 15.4万、16万 → 18.1万、10万 → 14.05万。M1・デシベル増加・頻度の変化は含まない。総合DPSの上昇率とは異なる。'
+            ]
+          ]
+        ]
+      ],
+      sources: [
+        [ 'サンブリンガーのスキル', 'https://zzz.gachabase.net/agents/1601/sunbringer/release?lang=ja' ],
+        [ 'サンブリンガーの運用', 'https://gamewith.jp/zenless/560579' ],
+        [ '爆発コンボ・M2の解釈（Icy Veins）', 'https://www.icy-veins.com/zenless-zone-zero/sunbringer-guide-best-builds' ],
+        [ '第2終結のタイミング・心象映画（Prydwen）', 'https://www.prydwen.gg/zenless/characters/sunbringer' ],
+        [ '現行スキルと実戦手順（米游社）', 'https://www.miyoushe.com/dby/article/79924381' ],
+        [ '手動連携・爆発の実戦攻略（米游社）', 'https://www.miyoushe.com/planet/article/79908448' ],
+        [ '第2終結を締めにする動画投稿者の解説（Bilibili）', 'https://www.bilibili.com/video/BV1Y5CwzXEMk?p=2' ]
+      ]
+    },
+    name:'サンブリンガー', type:'炎 / 鋭御',
     goal:'防御力を伸ばし、戦闘中の会心率は200%を上限の目安にする。',
     skills:'コア → 特殊 → 連携 → 通常 → 支援 → 回避',
     levels:'特殊12・連携12・通常11以上',
@@ -339,7 +468,51 @@ const agentGuides = [
     main:['会心率','炎属性ダメージ','防御力%']
   },
   {
-    id:'robin', name:'ロビン', type:'エーテル / 防護',
+    id:'robin',
+    materials:[ '防護', 'ガードナー', '太陽を奪う凶刃', '朽ちた夢のベール', 'エーテル' ], materialRef:'582696',
+    combat:{
+      flow: '終結か特殊 → クイック支援で控えへ → シャイン120Ptで再入場',
+      topics: [
+        [
+          'シャインは再入場、アクセントは次の協奏に使う',
+          [
+            [ 'シャイン', '「影の協奏」中に味方の攻撃が当たると、ロビンが最大10秒に1回、追加攻撃でシャインを20Pt獲得。上限160Pt。0からなら6回で再入場できる。' ],
+            [ 'アクセント', '上限1Pt。入場スキル、終結、カウンター支援、連携パリィで獲得。次の協奏に入る際に消費し、「守護のアリア」の防御力上昇量と上限を25%引き上げる。' ]
+          ]
+        ],
+        [
+          '開幕と再入場の操作を使い分ける',
+          [
+            [ '終結が使えるとき', 'ロビンは鋭御か撃破の味方がいると追加能力が発動。フィールド入場時にデシベル値を3,000Pt獲得する。探査モードでは600秒に1回まで。終結が使えなければ特殊スキルから交代する。' ],
+            [ '入場スキル', 'シャインが120Pt以上なら、接敵中に通常交代でロビンを出すか、操作中に通常を長押し。「スターが輝くとき」が120Ptを使い、影の協奏を解除する。' ],
+            [ '再び控えに戻す', '入場後は即交代せず終結を挟んでもよい。クイック支援で次の味方に渡すと、ロビンが自動で特殊を使い協奏を再開。次に出したい味方を編成順でロビンの直後に置く。' ]
+          ]
+        ],
+        [
+          '防御力と与ダメージの更新条件',
+          [
+            [ '守護のアリア', '特殊で控えに回ると影の協奏が80秒続く。防御力アップは協奏中と終了後15秒間。ブレイク前に残り時間を確認し、必要なら再入場して更新する。' ],
+            [ '激情のアリア', '追加攻撃などで「合奏の盾」を得るたび、与ダメージ上昇（最大+20%）の継続時間が20秒に戻る。敵に攻撃を当てられない時間が長いと更新が遅れる。' ]
+          ]
+        ],
+        [
+          '交代できないときと連携の違い',
+          [
+            [ '通常交代の制限', '協奏中、シャインが120Pt未満だと通常交代では出せない。ゲージと次の追加攻撃を確認する。' ],
+            [ '連携と連携パリィ', '連携スキルから控えに戻れば協奏に入れる。連携スキルだけではアクセントは増えない。連携パリィなら獲得できる。' ]
+          ]
+        ],
+        [
+          'M1は盾、M2は味方の耐性無視',
+          [
+            [ 'M1（1凸）', '入場スキルでアンサンブルを2重獲得。盾を付与するときに1重を消費し、シールドを超えるダメージを1回相殺できる特殊な盾を付ける。' ],
+            [ 'M2（2凸）', '追加攻撃で味方全員が敵の全属性ダメージ耐性を15%無視。20秒間持続し、再発動で更新する。' ]
+          ]
+        ]
+      ],
+      sources: [ [ 'ロビンのスキル', 'https://wikiwiki.jp/zenless/ロビン' ], [ 'ロビンの支援', 'https://gamewith.jp/zenless/582696' ] ]
+    },
+    name:'ロビン', type:'エーテル / 防護',
     goal:'開幕HP26,000を目安に、必要に応じてエネルギー回復を補う。',
     skills:'コア → 特殊 → 支援 → 連携 → 通常 → 回避',
     levels:'特殊12・支援9・連携9',
@@ -347,7 +520,48 @@ const agentGuides = [
     main:['HP%','HP%','HP% ／ エネルギー回復']
   },
   {
-    id:'qingyi', name:'青衣', reading:'チンイー', type:'電気 / 撃破',
+    id:'qingyi',
+    materials:[ '撃破', 'ブレイカー', '活性ドライブ', '追襲の骸影', '感電' ], materialRef:'456216',
+    combat:{
+      flow: '通常連打で閃絡電圧を蓄積 → 長押しで突進 → とどめで征服を付与',
+      topics: [
+        [
+          '閃絡電圧75%以上で長押しを開始',
+          [
+            [ '閃絡電圧', '通常3段目を連打してゲージをためる。75%未満の長押しは単発の「酔花雲」。75%以上で長押しすると「酔花月雲転」に変わる。' ],
+            [ '征服', '「酔花月雲転」のとどめで征服5重に突進の回数分を加算。通常・精鋭への付与は2倍。上限20重を目指す。ブレイク復帰でリセットされる。' ]
+          ]
+        ],
+        [
+          '押し続けるか、離してとどめを出すか',
+          [
+            [ '突進を続ける', '長押しを維持して最大5回突進し、とどめを当てる。ボスなら5重＋5重で計10重。突進だけで交代せず、最終撃の命中を確認する。' ],
+            [ '途中で離す', '突進中にボタンを離すとすぐにとどめへ。敵の攻撃に合わせて極限回避に成功すると征服10重。突進分をさらに10重に足して数えない。' ]
+          ]
+        ],
+        [
+          'ブレイク前に主力へ渡す準備',
+          [
+            [ '目標は20重', 'ボスでは最大突進からのとどめを2回、通常・精鋭なら1回が目安。敵が先に崩れそうなら、残り時間と主力の準備を見て交代する。' ],
+            [ '弱体倍率', '無凸・コアFで征服1重につきブレイク弱体倍率+4ポイント、20重で+80ポイント。敵のブレイク復帰後は改めて付与する。' ]
+          ]
+        ],
+        [
+          '追加能力が発動しない編成',
+          [ [ '陽関三畳', '強攻か同陣営の味方がいると発動し、通常攻撃のブレイク値が20%上がる。サンブリンガーとロビンを組ませた場合は条件外。コアパッシブの征服は付与できる。' ] ]
+        ],
+        [
+          'M1・M2・M6の条件と効果',
+          [
+            [ 'M1（1凸）', '閃絡電圧が最大のときに「酔花月雲転」を発動し、命中した敵の防御力を15秒間15%低下。75%で長押しを始めてもこの条件は満たせない。' ],
+            [ 'M2（2凸）', '征服の倍率上昇量が本来の135%になり、コアF・20重なら+108ポイント。征服が上限の敵に青衣が与えるブレイク値も15%上がる。' ],
+            [ 'M6（6凸）', '「酔花月雲転」が命中した敵の全属性ダメージ耐性を15秒間20%低下。主力の攻撃がこの時間に入るよう交代する。' ]
+          ]
+        ]
+      ],
+      sources: [ [ '青衣のコアと心象映画', 'https://gamewith.jp/zenless/456216' ], [ '青衣の操作と派生', 'https://wikiwiki.jp/zenless/青衣' ] ]
+    },
+    name:'青衣', reading:'チンイー', type:'電気 / 撃破',
     goal:'長めに出場し、ブレイク弱体倍率を伸ばす。育成済みなら鋭御編成の暫定撃破役にも。',
     skills:'コア → 通常・回避 → 特殊・支援 → 連携',
     levels:'通常12・回避11〜12・特殊11・支援9〜11・連携9（凸加算前）。ケージは通常を優先。',
@@ -355,12 +569,55 @@ const agentGuides = [
     alt:'大山4 ＋ ショックスター2も候補',
     main:['会心率 ／ 会心ダメージ','電気属性ダメージ ／ 攻撃力%','衝撃力'],
     sub:'会心率・会心ダメージ・攻撃力%。紅き翼は発動時会心率50%以上。',
-    noteTitle:'サンブリンガー編成での注意',
-    notes:['コアFの征服20重でブレイク弱体倍率が80ポイント上昇（無凸基準）。M6では強化通常命中時に全属性耐性が15秒間、20%低下する。','追加能力の条件は強攻または同陣営。サンブリンガー＋ロビンの編成では通常発動しない。'],
-    refs:['456216','623185']
+
+    game8:'623185'
   },
   {
-    id:'koleda', name:'クレタ', type:'炎 / 撃破',
+    id:'koleda',
+    materials:[ '撃破', 'ブレイカー', '活性ドライブ', '鋼鉄の悪意', '着火' ], materialRef:'455332',
+    combat:{
+      flow: 'パリィ支援 → 支援突撃・強化特殊 → 強化通常で崩して主力へ',
+      topics: [
+        [
+          '溶炉昇温を取って強化通常に使う',
+          [
+            [ '獲得', '強化特殊・連携・終結で「溶炉昇温」を得る。ポテンシャル解放後は回避反撃や支援突撃からの獲得も活用する。' ],
+            [ '消費', '溶炉昇温を持った状態で通常2段目の後に通常を続け、強化通常攻撃へ。強化特殊と溶炉昇温を使う強化通常にはコアパッシブのブレイク値上昇が乗る。' ]
+          ]
+        ],
+        [
+          '短い出場でブレイク値を稼ぐ',
+          [
+            [ '敵が攻撃してくるとき', 'パリィ支援から通常を押して支援突撃へ。エネルギーが十分なら強化特殊も使い、ブレイクしたら主力へ渡す。' ],
+            [ '自分から崩すとき', '通常2段目・4段目や強化通常の直後に特殊を押すと、素早く起爆できる。強化特殊に必要なエネルギーがないときは回避反撃も使う。' ]
+          ]
+        ],
+        [
+          'ポテンシャル解放後の支援と交代',
+          [
+            [ '強化通常の2段目', '解放後は溶炉昇温を最大2重まで所持。強化通常1段目から通常を押して2段目へ。1段目で交代してもクレタが場に残って2段目を自動発動する。' ],
+            [ '全員への支援', '溶炉昇温の消費で味方全員の与ダメージが40秒間上昇。再発動で時間を更新する。ブレイク前に強化通常を当てて主力の攻撃に合わせる。' ],
+            [ '発破作業', 'STR2〜6では鋭御の暴傷ダメージが順に+4／6／8／10／12%。鋭御以外は会心ダメージが+11／17／23／29／35%。' ]
+          ]
+        ],
+        [
+          '追加能力とベンの協力攻撃',
+          [
+            [ '編成条件', '同属性・同陣営・命破の味方がいると追加能力が発動。ポテンシャル解放後は鋭御も対象。強化特殊の爆発を当てた敵には、ブレイク中に連携スキルの与ダメージが上がる。最大2重で、ブレイク終了時にリセット。' ],
+            [ 'ベンを入れる場合', '同時出撃中は強化通常直後の特殊や終結で協力攻撃が可能。ベンがいなくても溶炉昇温や強化通常は使える。' ]
+          ]
+        ],
+        [
+          'M1は派生、M2はエネルギー回復',
+          [
+            [ 'M1（1凸）', '通常2段目・4段目または強化通常から素早く特殊か強化特殊につなぐと、そのブレイク値が15%上がる。' ],
+            [ 'M2（2凸）', '強化特殊の命中時にエネルギーを60Pt回復。45秒に1回までなので、毎回の連発を前提にしない。' ]
+          ]
+        ]
+      ],
+      sources: [ [ 'クレタのスキルと心象映画', 'https://gamewith.jp/zenless/455332' ], [ 'クレタのポテンシャル', 'https://wikiwiki.jp/zenless/クレタ' ] ]
+    },
+    name:'クレタ', type:'炎 / 撃破',
     goal:'短い出場時間でブレイクを稼ぐ。ポテンシャル解放後は鋭御の火力も支援できる。',
     skills:'コア → 特殊・通常・支援 → 連携 → 回避',
     levels:'特殊12・通常11〜12・支援11・連携9〜11・回避7〜9（凸加算前）。ケージは特殊を優先。',
@@ -368,47 +625,82 @@ const agentGuides = [
     alt:'大山4も候補',
     main:['会心率 ／ 会心ダメージ','炎属性ダメージ ／ 攻撃力%','衝撃力'],
     sub:'会心率・会心ダメージ・攻撃力%。紅き翼は発動時会心率50%以上。',
-    noteTitle:'ポテンシャルと立ち回り',
-    notes:["素材を集めながらSTR1・2を優先。解放後は溶炉昇温を消費する強化通常攻撃で味方を支援する。STR2〜6で鋭御への暴傷ダメージバフは4／6／8／10／12%。","パリィ支援・強化特殊を軸に短時間でブレイクし、主力に交代。強化通常も適宜挟む。","<strong>必要素材合計（Lv.1から育成・Ver.3.4／2026-12-15確認）</strong><br>実用目標：本体2,647,500ディニー／音動機・ディスク込み3,479,500ディニー。全スキル最大：本体3,705,000／装備込み4,537,000ディニー。いずれも所持素材・育成済み分を差し引く前の値。","<strong>キャラLv.60・コアF（共通）</strong><br>800,000ディニー＋405,000ディニー。ベテラン調査員の記録300（経験値900,000）、初級撃破認証バッジ4・高級32・ブレイカー30、高次元データ：鋼鉄の悪意60、活性ドライブ9。","<strong>戦闘スキル（凸加算前）</strong><br>実用目標：特殊12・通常11・支援11・連携9・回避7。1,442,500ディニー、基礎着火チップ25・上級75・特化133、ハムスターケージ1。<br>全5スキルLv.12：2,500,000ディニー、基礎25・上級75・特化250、ケージ5。実用目標から全最大への追加は1,057,500ディニー・特化117・ケージ4。","<strong>燃獄ギア（S級／Lv.1→60）</strong><br>400,000ディニー、撃破キット4・強化型32・特化型30、音動機用エネルギーモジュール200相当（経験値600,000）。","<strong>S級ディスク6枚（Lv.0→15）</strong><br>432,000ディニー、経験値288,000（エーテル助剤144相当）。1枚あたり72,000ディニー・エーテル助剤24相当。厳選や追加候補の強化は別。","<strong>ポテンシャル解放（STR）</strong><br>STR2までスナップ・クレタ2、STR6まで6。ポテンシャルアルバムの交換単価は日常スコア1,000（累計2,000／6,000）。獲得済みのスナップは差し引く。","<strong>周回先</strong><br>活性ドライブ：要警戒狩り「未確認複合侵蝕体」（無料枠を優先）。鋼鉄の悪意：エキスパート挑戦「ハンス・蓄エネ型」。撃破バッジ・着火チップ・撃破キット・経験値・ディニーは模擬実戦で不足分を補う。","素材の数値根拠：<a href=\"https://wikiwiki.jp/zenless/エージェント育成\">育成費用一覧</a>・<a href=\"https://gamewith.jp/zenless/455394\">燃獄ギア</a>・<a href=\"https://wikiwiki.jp/zenless/音動機\">音動機経験値</a>・<a href=\"https://zenless-zone-zero.fandom.com/wiki/Drive_Disc\">ディスク強化費用</a>・<a href=\"https://wikiwiki.jp/zenless/我が家の日課\">スナップ交換</a>。"],
-    refs:['455332','607803']
+    notes:[
+      "素材を集めながらSTR1・2を優先。解放後の操作と支援効果は戦闘ガイドを参照。",
+      "<strong>必要素材合計（Lv.1から育成・Ver.3.4／2026-12-15確認）</strong><br>実用目標：本体2,647,500ディニー／音動機・ディスク込み3,479,500ディニー。全スキル最大：本体3,705,000／装備込み4,537,000ディニー。いずれも所持素材・育成済み分を差し引く前の値。",
+      "<strong>キャラLv.60・コアF（共通）</strong><br>800,000ディニー＋405,000ディニー。ベテラン調査員の記録300（経験値900,000）、初級撃破認証バッジ4・高級32・ブレイカー30、高次元データ：鋼鉄の悪意60、活性ドライブ9。",
+      "<strong>戦闘スキル（凸加算前）</strong><br>実用目標：特殊12・通常11・支援11・連携9・回避7。1,442,500ディニー、基礎着火チップ25・上級75・特化133、ハムスターケージ1。<br>全5スキルLv.12：2,500,000ディニー、基礎25・上級75・特化250、ケージ5。実用目標から全最大への追加は1,057,500ディニー・特化117・ケージ4。",
+      "<strong>燃獄ギア（S級／Lv.1→60）</strong><br>400,000ディニー、撃破キット4・強化型32・特化型30、音動機用エネルギーモジュール200相当（経験値600,000）。",
+      "<strong>S級ディスク6枚（Lv.0→15）</strong><br>432,000ディニー、経験値288,000（エーテル助剤144相当）。1枚あたり72,000ディニー・エーテル助剤24相当。厳選や追加候補の強化は別。",
+      "<strong>ポテンシャル解放（STR）</strong><br>STR2までスナップ・クレタ2、STR6まで6。ポテンシャルアルバムの交換単価は日常スコア1,000（累計2,000／6,000）。獲得済みのスナップは差し引く。",
+      "<strong>周回先</strong><br>活性ドライブ：要警戒狩り「未確認複合侵蝕体」（無料枠を優先）。鋼鉄の悪意：エキスパート挑戦「ハンス・蓄エネ型」。撃破バッジ・着火チップ・撃破キット・経験値・ディニーは模擬実戦で不足分を補う。",
+      "素材の数値根拠：<a href=\"https://wikiwiki.jp/zenless/エージェント育成\">育成費用一覧</a>・<a href=\"https://gamewith.jp/zenless/455394\">燃獄ギア</a>・<a href=\"https://wikiwiki.jp/zenless/音動機\">音動機経験値</a>・<a href=\"https://zenless-zone-zero.fandom.com/wiki/Drive_Disc\">ディスク強化費用</a>・<a href=\"https://wikiwiki.jp/zenless/我が家の日課\">スナップ交換</a>。"
+    ],
+    game8:'607803'
   }
 ];
+
+const combatLabels=['固有リソース','操作と派生','実戦のコツ','注意点','心象映画'];
+function combatGuide(c){
+  return `<p class="combat-flow">${c.flow}</p>
+    ${c.topics.map(([title,notes],i)=>`
+      <details>
+        <summary><strong>${combatLabels[i]}</strong><span>${title}</span></summary>
+        <dl>${notes.map(([label,text])=>`<dt>${label}</dt><dd>${text}</dd>`).join('')}</dl>
+      </details>`).join('')}
+    <p class="agent-refs">参考資料 · 2026-12-15 確認</p>
+    <div class="combat-refs">${c.sources.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('')}</div>`;
+}
 
 function agentPanel(g){
   const row=(title,value)=>value ? `<dt>${title}</dt><dd>${value}</dd>` : '';
   const order=value=>value.split(' → ').map(step=>'<span class="agent-step">'+step+'</span>').join(' → ');
+  const [type,top,boss,data,chip]=g.materials;
   return `<article class="agent-panel" id="guide-${g.id}" aria-labelledby="name-${g.id}" hidden>
     <div class="agent-heading">
       <h3 id="name-${g.id}">${g.name}${g.reading ? '<small>（'+g.reading+'）</small>' : ''}</h3>
       <span>${g.type}</span>
     </div>
-    <p class="agent-goal">${g.goal}</p>
-    <div class="agent-columns">
-      <div class="agent-guide">
-        <h4>育成の優先順位</h4>
-        <dl>
-          ${row('育成順',order('キャラ・音動機Lv.60 → コアF → 適正ディスク → スキル'))}
-          ${row('スキル',order(g.skills))}
-          ${row('Lv.目安',g.levels)}
-        </dl>
-        <h4>推奨装備</h4>
-        <dl>
-          ${row('音動機',g.engine)}
-          ${row(g.alt?'鋭御編成':'ディスク',g.discs)}
-          ${row('会心編成',g.alt)}
-          ${g.main.map((stat,i)=>row((i+4)+'番',stat.split(' ／ ').map(x=>'<span class="agent-step">'+x+'</span>').join(' ／ '))).join('')}
-          ${row('サブ',g.sub)}
-        </dl>
+    <div class="agent-guide" role="tabpanel" tabindex="0" id="build-${g.id}" aria-labelledby="view-guide">
+      <p class="agent-goal">${g.goal}</p>
+      <div class="agent-columns">
+        <div>
+          <h4>育成の優先順位</h4>
+          <dl>
+            ${row('育成順',order('キャラ・音動機Lv.60 → コアF → 適正ディスク → スキル'))}
+            ${row('スキル',order(g.skills))}
+            ${row('Lv.目安',g.levels)}
+          </dl>
+        </div>
+        <div>
+          <h4>推奨装備</h4>
+          <dl>
+            ${row('音動機',g.engine)}
+            ${row(g.alt?'鋭御編成':'ディスク',g.discs)}
+            ${row('会心編成',g.alt)}
+            ${g.main.map((stat,i)=>row((i+4)+'番',stat.split(' ／ ').map(x=>'<span class="agent-step">'+x+'</span>').join(' ／ '))).join('')}
+            ${row('サブ',g.sub)}
+          </dl>
+        </div>
       </div>
-      <div class="agent-checks">
-        <h4>育成チェック<span id="left-${g.id}"></span></h4>
-        <div id="${g.id}"></div>
+      <div class="agent-notes">
+        <h4>育成素材 <span>Lv.1からの累計</span></h4>
+        <dl>
+          ${row('昇格',type+'認証バッジ（初級4・高級32）／'+top+'認証バッジ30')}
+          ${row('コアF',boss+' 9 ／ 高次元データ・'+data+' 60')}
+          ${row('全技Lv.12',chip+'チップ（基礎25・上級75・特化250）／ ハムスターケージ5')}
+        </dl>
+        ${g.notes ? `<details><summary>${g.name}の費用・周回先とSTR素材</summary>
+          ${g.notes.map(t=>'<p>'+t+'</p>').join('')}</details>` : ''}
+        <p class="agent-refs">参考　<a href="https://gamewith.jp/zenless/${g.materialRef}">GameWith</a> · ${g.game8 ? `<a href="https://game8.jp/zenless/${g.game8}">Game8</a> · ` : ''}<a href="https://wikiwiki.jp/zenless/${g.name}">攻略Wiki</a></p>
       </div>
-      ${g.notes ? `<div class="agent-notes">
-        <h4>${g.noteTitle}</h4>
-        ${g.notes.map(t=>'<p>'+t+'</p>').join('')}
-        ${g.refs ? `<p class="agent-refs">参考　<a href="https://gamewith.jp/zenless/${g.refs[0]}">GameWith</a> · <a href="https://game8.jp/zenless/${g.refs[1]}">Game8</a> · <a href="https://wikiwiki.jp/zenless/${g.name}">攻略Wiki</a></p>` : ''}
-      </div>` : ''}
+    </div>
+    <div class="agent-combat" role="tabpanel" tabindex="0" id="battle-${g.id}" aria-labelledby="view-combat" hidden>
+      ${combatGuide(g.combat)}
+    </div>
+    <div class="agent-checks" role="tabpanel" tabindex="0" id="check-${g.id}" aria-labelledby="view-checks" hidden>
+      <h4>育成チェック<span id="left-${g.id}"></span></h4>
+      <div id="${g.id}"></div>
     </div>
   </article>`;
 }
@@ -432,31 +724,75 @@ function updateAgentProgress(id,done,total){
 }
 
 const agentButtons=[...$('agentPicker').querySelectorAll('button')];
+const viewButtons=[...$('agentViews').querySelectorAll('button')];
 let selectedAgent=agentButtons[0].dataset.agent;
-function showAgent(id){
+let beforeAgentSearch=null;
+function showAgent(id,view){
   selectedAgent=id;
   for(const b of agentButtons){
     const active=b.dataset.agent===id;
     b.setAttribute('aria-pressed',String(active));
     $('guide-'+b.dataset.agent).hidden=!active;
   }
+  const panelFor=b=>$('guide-'+id).querySelector('[aria-labelledby="'+b.id+'"]');
+  // 検索中は一致したタブへ移動。複数に一致した場合は現在のタブを優先する。
+  if(!view){
+    const current=$('agentPanels').dataset.view;
+    const hits=viewButtons.filter(b=>panelFor(b).dataset.hit==='true');
+    view=hits.length&&!hits.some(b=>b.dataset.view===current)?hits[0].dataset.view:current;
+  }
+  $('agentPanels').dataset.view=view;
+  for(const b of viewButtons){
+    const panel=panelFor(b);
+    const active=b.dataset.view===view;
+    b.tabIndex=active?0:-1;
+    b.setAttribute('aria-selected',String(active));
+    b.setAttribute('aria-controls',panel.id);
+    b.classList.toggle('search-hit',panel.dataset.hit==='true');
+    panel.hidden=!active;
+  }
 }
 agentButtons.forEach(b=>b.onclick=()=>showAgent(b.dataset.agent));
-const viewButtons=[...$('agentViews').querySelectorAll('button')];
-for(const b of viewButtons)b.onclick=()=>{
-  $('agentPanels').dataset.view=b.dataset.view;
-  viewButtons.forEach(v=>v.setAttribute('aria-pressed',String(v===b)));
-};
+viewButtons.forEach((b,i)=>{
+  b.onclick=()=>showAgent(selectedAgent,b.dataset.view);
+  b.onkeydown=e=>{
+    const n=viewButtons.length;
+    const next={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key];
+    if(next===undefined)return;
+    e.preventDefault();
+    viewButtons[next].click();
+    viewButtons[next].focus();
+  };
+});
+function searchDetails(root,q){
+  for(const detail of root.querySelectorAll('details')){
+    if(q){
+      detail.dataset.beforeSearch??=String(detail.open);
+      detail.open=detail.textContent.toLowerCase().includes(q);
+    }else if(detail.dataset.beforeSearch!==undefined){
+      detail.open=detail.dataset.beforeSearch==='true';
+      delete detail.dataset.beforeSearch;
+    }
+  }
+}
 function filterAgents(q){
+  if(q)beforeAgentSearch??={id:selectedAgent,view:$('agentPanels').dataset.view};
   for(const b of agentButtons){
     const panel=$('guide-'+b.dataset.agent);
     b.hidden=!!q&&!panel.textContent.toLowerCase().includes(q);
+    for(const page of panel.querySelectorAll('[role=tabpanel]')){
+      page.dataset.hit=String(!!q&&page.textContent.toLowerCase().includes(q));
+    }
+    searchDetails(panel,q);
   }
   const visible=agentButtons.filter(b=>!b.hidden);
   $('agentPicker').hidden=$('agentViews').hidden=!visible.length;
   $('agentAdvice').hidden=!!q&&!$('agentAdvice').textContent.toLowerCase().includes(q);
   $('agents').hidden=!visible.length&&$('agentAdvice').hidden;
-  if(visible.length)showAgent((visible.find(b=>b.dataset.agent===selectedAgent)||visible[0]).dataset.agent);
+  if(!q&&beforeAgentSearch){
+    showAgent(beforeAgentSearch.id,beforeAgentSearch.view);
+    beforeAgentSearch=null;
+  }else if(visible.length)showAgent((visible.find(b=>b.dataset.agent===selectedAgent)||visible[0]).dataset.agent);
   else agentButtons.forEach(b=>$('guide-'+b.dataset.agent).hidden=true);
 }
 showAgent(selectedAgent);
@@ -470,36 +806,21 @@ const teamGuides = [{
     ['基本方針','支援と願火の準備 → ブレイク → 第1終結 → 攻撃 → 第2終結',[
       ['編成順','ロビンの次をサンブリンガーにしてクイック支援で出場。青衣で敵を崩す前にバフとリソースを整え、ブレイク中は原則サンブリンガーの火力に集中。第1終結は早め、第2終結は締めに使う。終結がない周期は旗槍の星の強化特殊で精算する。']
     ]],
-    ['開幕','ロビン終結 → クイック支援で交代',[
-      ['終結が使えるとき','ロビンは鋭御か撃破の味方がいると追加能力が発動。フィールド入場時にデシベル値を3,000Pt獲得する。探査モードでは600秒に1回まで。終結が使えなければ特殊スキルから交代する。'],
-      ['支援の更新','ロビンが特殊スキルを使って控えに回ると「影の協奏」（80秒）に入る。防御力を上げる「守護のアリア」は協奏中と終了後15秒間有効。10秒に1回の追加攻撃で盾を付与し、与ダメージ+20%（20秒）も更新できる。終結・入場・カウンター支援・連携パリィで得るアクセントは次の協奏を強化する。'],
-      ['再出場','シャイン120Pt以上なら接敵中の通常交代で入場スキルを発動。必要に応じ終結を使ってからクイック支援で再び控えへ（入場後の交代は強制ではない）。更新はブレイク前に済ませる。連携から退く場合も協奏には入れるが、連携だけでアクセントは得られない。']
+    ['開幕','ロビン終結 → クイック支援でサンブリンガーへ',[
+      ['支援の開始','鋭御・撃破の味方がいるのでロビンの追加能力が有効。終結が使えない場合は特殊から交代し、影の協奏を開始する。'],
+      ['支援の更新','シャイン120Pt以上でロビンが入場。必要に応じ終結も使い、クイック支援でサンブリンガーへ戻す。ブレイク前に防御力と与ダメージの強化を更新する。']
     ]],
-    ['非ブレイク','重撃で願火を回収 → 120Ptで集刃',[
-      ['残痕を回す','敵の残痕（最大3重）を重撃で消費すると重傷が発生し、1重につき願火40Ptを得る。サンブリンガー操作中かつ願火160Pt未満が基本条件。毎回3重や160Ptまで待たず、120Ptに達し星を持っていなければ集刃で循環させる。'],
-      ['反撃からの派生','極限回避後に通常で回避反撃。さらに通常を押すとリンドヴェルヌは3段目、エルダは4段目につながる。封殺スキルには被弾直前の交代でドラキナの競り合いを狙う。'],
-      ['集刃の条件','輪刃の星・旗槍の星・願う心をすべて使い切っていれば、通常長押しで願火120Ptを使う。ブレイク間近なら集刃を温存。味方の重傷からのクイック支援では自動で集刃が出る場合がある。'],
-      ['非ブレイクでの燼滅','蓄積済みの燼痕は精算時のブレイク倍率に左右されない。ブレイクが遠いなら星を使い切って次の集刃へ。願火160Ptで止まるのは避ける。ブレイク直前なら星・終結を残し、元の攻撃ダメージと新規の蓄積をブレイク中に稼ぐ。']
+    ['非ブレイク','願火を回収 → ブレイクが遠ければ集刃で星を使う',[
+      ['回収と交代','サンブリンガーの通常4段目や強化特殊で残痕を消費。願火120Ptが目安。ブレイクが遠ければ星を使い切り、近ければ集刃や星を温存して青衣に渡す。']
     ]],
-    ['サンブリンガーの重傷・操作','通常4段目の終撃・シャープネス消費EX・連携を活用',[
-      ['重傷が明記される攻撃','サンブリンガーが場にいて願火160Pt未満、敵に残痕がある時、両攻撃形態の通常4段目最後の重撃、シャープネス消費EX（暁の芽生え・闇の果て、各改を含む）、両形態の連携で最大3重を消費する。ドラキナのカウンター支援後の支援突撃も、残痕1重を追加し自動派生の重撃で消費できる。残痕のある敵を倒した時にも消費される。'],
-      ['重傷と燼滅は別','集刃、終結、回避反撃自体に残痕消費の記載はない。輪刃・旗槍の星を使うEXにも個別の消費記載はないため、直接の重傷は未実測。星EX後に通常を押すと4段目へ派生し、確実な重傷ルートになる。'],
-      ['通常の最終段','リンドヴェルヌの通常4段目は連打で持続斬撃を延長できるが、残痕消費は最後の重撃。コンボの途中で切り替えず最終打撃まで確認する。長く連打するほど重傷の回収が遅れるので、願火を回す場面では適度に切り上げる（DPS・最適連打回数は未測定）。'],
-      ['短縮ルート','回避反撃から通常を押すとリンドヴェルヌは3段目、エルダは4段目。両形態の星EXは通常4段目に直結する。シャープネスが十分なら回避反撃・通常最終段・連携・対応終結などに続けて特殊を押し、改版のEXへつなぐ。'],
-      ['形態切替','回避長押しでエルダ → リンドヴェルヌ → ドラキナ → エルダ。開幕にリンドヴェルヌを選ぶのも候補だが、敵の攻撃に応じて回避反撃・支援を使い、短時間で4段目へ届く経路を選ぶ。通常DPS・残痕/秒には実測が必要。']
-    ]],
-    ['ブレイク直前','ロビンの支援 → 願火120Pt以上・終結準備 → 青衣で仕上げ',[
+    ['ブレイク直前','支援と願火を確認 → 青衣の征服を付けて崩す',[
       ['事前チェック','影の協奏とバフが有効か、願火120Pt以上（または対応する星を所持）、サンブリンガーのデシベルとシャープネスを確認。必要な支援の更新はブレイク前に実施。終結や星を待つために過剰にブレイクを遅らせない。'],
-      ['青衣で準備','「酔花月雲転」のとどめで征服5重に突進の回数分を加算。通常・精鋭への付与は2倍。上限20重を目指す。ブレイク復帰でリセットされる。'],
-      ['無凸の目安','コアFなら1重あたりブレイク弱体倍率が4ポイント上昇し、20重で合計+80ポイント。強攻も青衣と同陣営の味方もいないため、青衣の追加能力は発動しない。征服はコアパッシブで付与できる。'],
-      ['心象映画の条件','1凸は閃絡電圧最大で「酔花月雲転」を発動し、命中した敵の防御力を15秒間15%低下。2凸は征服の倍率上昇量が本来の135%（コアF・20重で+108ポイント）。6凸は同技の命中で敵の全属性ダメージ耐性を15秒間20%低下。']
+      ['青衣で仕上げ','長押し通常のとどめで征服20重を目指す。強攻も同陣営もいないため青衣の追加能力は発動しないが、征服は有効。主力が攻撃できるタイミングでブレイクさせる。']
     ]],
     ['ブレイク中','集刃 → 第1終結 → 連携・強化特殊・重傷 → 第2終結',[
       ['基本・終結あり','青衣からサンブリンガーに交代。集刃で星を獲得し、旗槍の星は第1終結（デシベル3,000Pt）まで残す。願う心に変換した後、輪刃の星・強化特殊・通常4段目の重傷などを残り時間内に挟み、第2終結で精算する。願う心があれば再度3,000Ptを貯める必要はない。輪刃の星は操作形態に応じて第1終結の前に使ってもよい。'],
-      ['第2終結のタイミング','第1終結は早め、第2終結は終盤。発動時にブレイクを1秒延長（同一ブレイク1回・同種効果重複不可）。攻略資料では第2終結中はブレイクタイマーが止まり、攻撃が弱体期間に入るとされる。灰色ゲージ残り5〜10%を練習の目安にし、硬直・入力遅延を考えて0直前までは待たない（割合は実測最適値ではない）。短いブレイク、撃破直前、次の星の循環を再開したいときは早めに精算してよい。願う心所持中は第2終結が優先。'],
-      ['精算が遅れた場合','ブレイク後に燼滅しても既に記録されたHP減少量は同じ。一方、第2終結そのもののダメージとその攻撃で新たに増える燼痕は、ブレイク中に当てるほうが有利。演出全体の秒数を逆算して早撃ちしすぎず、残り時間内に入力が受理されることを優先する。'],
+      ['締めの判断','時間が短ければ途中の手数を減らし、第2終結をブレイク中に入力する。ゲージの目安や燼滅が遅れた場合の扱いはサンブリンガーの戦闘ガイドを参照。'],
       ['終結がない周期','集刃 → 輪刃の星で強化特殊（リンドヴェルヌ） → 旗槍の星で強化特殊（エルダ） → 燼滅。既に星があるときは対応する攻撃から開始し、無理に終結を待たない。'],
-      ['旗槍の星がない場合','第1終結をブレイク中の敵に命中させると布石を獲得できる。次の旗槍の星を願う心に変換する（重複不可）。'],
       ['発展コンボ例・手動連携','連携枠が十分あり、サンブリンガーで選択画面を誘発できる場合：集刃 → 第1終結 → リンドヴェルヌ自己連携 → 次をキャンセル → エルダ側の強化特殊（再誘発） → エルダ自己連携 → 輪刃の星の強化特殊 → 通常4段目 → 第2終結。この順は攻略資料に掲載された一例。青衣が既に連携を誘発した場合や精鋭では残り枠に応じて省略する。']
     ]],
     ['連携回数の配分','ボス3回・精鋭2回。1回発動 → 次をキャンセルで残りはボス1回・精鋭0回',[
@@ -511,14 +832,7 @@ const teamGuides = [{
       ['自分を選べる条件','青衣で選択画面を出したら表示された控えから選ぶ。リンドヴェルヌかエルダが自ら選択画面を出した場合は、その本人を選べる。連携後は選んだ形態が場に残る。'],
       ['発展 · 連携枠の確認','攻略例ではリンドヴェルヌとエルダの自己連携を組み合わせる。青衣の誘発から始めた場合なども必ず両形態を使えるとは限らない。残り枠・表示候補が不足していたら強化特殊・通常4段目へ切り替え、第2終結を優先。']
     ]],
-    ['心象映画の判断','M1は始動・耐性無視、M2は燼痕蓄積を拡大',[
-      ['M1（1凸）','戦闘入場時に願火120Ptを得られるため、星を持っていなければ初手で集刃可能。最初のブレイクに星を合わせやすくなる。探査では180秒に1回、敵撃破で願火80Pt回復（60秒に1回）。残痕蓄積効率+10%、スキルダメージに炎耐性15%無視。特殊だけを指す表記ではなく、スキル全般の直接ダメージと読むのが自然。重傷への適用範囲は未実測。耐性無視は一律15%の最終ダメージ増加ではない。'],
-      ['M2（2凸）','集刃後のデシベル獲得+200Pt、上限+1,000Pt。その他の鋭撃にも実ダメージの30%の燼痕を記録し、既存の蓄積量も35%増える。攻略資料は蓄積量×1.35と解釈（+35ポイントではない）。重傷とサンブリンガー自身の蓄積が重なる場合に二重加算される根拠はない。現行文言だけでは曖昧なので実測待ち。'],
-      ['蓄積率の比較（M2を乗算とした場合）','重傷：40% → 54%。集刃・星EX・両終結：60% → 81%。その他の鋭撃：0% → 40.5%。元のダメージが各10万なら精算込みで14万 → 15.4万、16万 → 18.1万、10万 → 14.05万。M1・デシベル増加・頻度の変化は含まない。総合DPSの上昇率とは異なる。']
-    ]],
     ['注意点','大技が間に合わないときは連携を省く',[
-      ['燼痕と燼滅','無凸の基準：集刃・星を消費する強化特殊・両終結の実ダメージの60%、重傷の実ダメージの40%を蓄積。通常・連携などは重傷を通じて回収に寄与する（心象映画2で対象拡大）。例えば輪刃の攻撃で30万なら18万分を追加蓄積する。燼滅は蓄積分だけHPを直接減らし、精算時にブレイク弱体倍率を二重に掛けない。'],
-      ['燼滅の手段','通常の精算は旗槍の星を消費する強化特殊（永遠の篝火）と第2終結の最終打撃。別に、燼痕が残りHP以上なら通常・精鋭への攻撃、ボスへの対応する強化特殊・連携・第1終結の重撃で瞬殺する効果がある。'],
       ['未実測','攻略資料の手順と動画解説を照合したが、本編成の残り連携枠、演出中のゲージ進行、敵別の最適手順、残痕効率、凸の総合DPSは実機未検証。同条件のスコア比較で調整し、撃ち切れる手順を選ぶ。']
     ]]
   ],
@@ -541,10 +855,11 @@ const teamGuides = [{
 function teamCard(team){
   const members=team.members.map(([id,role])=>{
     const {name}=agentGuides.find(g=>g.id===id);
-    return `<a href="#agents" data-member="${id}" aria-label="${name}（${role}）の育成ガイド">
+    return `<div><a href="#agents" data-member="${id}" aria-label="${name}（${role}）の育成ガイド">
       <span class="team-art" aria-hidden="true">${name[0]}${thumbs[id]?thumb(id):''}</span>
       <span><small>${role}</small><strong>${name}</strong></span>
-    </a>`;
+    </a>
+    <a class="team-combat" href="#agents" data-member="${id}" data-view="combat" aria-label="${name}の戦闘ガイド">戦闘ガイド</a></div>`;
   }).join('');
   const steps=team.steps.map(([title,flow,notes],i)=>`
     <details>
@@ -570,9 +885,8 @@ for(const link of $('teamCards').querySelectorAll('[data-member]')){
     e.preventDefault();
     $('search').value='';
     $('search').dispatchEvent(new Event('input'));
-    showAgent(link.dataset.member);
-    viewButtons.find(b=>b.dataset.view==='guide').click();
     document.querySelector('nav a[href="#agents"]').click();
+    showAgent(link.dataset.member,link.dataset.view||'guide');
     $('agents').scrollIntoView();
     agentButtons.find(b=>b.dataset.agent===link.dataset.member).focus({preventScroll:true});
   };
@@ -580,20 +894,12 @@ for(const link of $('teamCards').querySelectorAll('[data-member]')){
 function filterTeams(q){
   for(const card of $('teamCards').children){
     card.hidden=!!q&&!card.textContent.toLowerCase().includes(q);
-    for(const detail of card.querySelectorAll('details')){
-      if(q){
-        detail.dataset.beforeSearch??=String(detail.open);
-        detail.open=detail.textContent.toLowerCase().includes(q);
-      }else if(detail.dataset.beforeSearch!==undefined){
-        detail.open=detail.dataset.beforeSearch==='true';
-        delete detail.dataset.beforeSearch;
-      }
-    }
+    searchDetails(card,q);
   }
   $('team').hidden=!$('teamCards').querySelector('article:not([hidden])');
 }
-document.querySelector('nav a[href="#team"]').addEventListener('click',()=>{
-  if($('team').hidden){
+for(const id of ['agents','team'])document.querySelector('nav a[href="#'+id+'"]').addEventListener('click',()=>{
+  if($(id).hidden){
     $('search').value='';
     $('search').dispatchEvent(new Event('input'));
   }
