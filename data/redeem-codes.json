@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-16",
+  "sources": {
+    "feed": {
+      "name": "GachaFeed",
+      "type": "guide",
+      "url": "https://gachafeed.moe/ja/zzz/codes/"
+    },
+    "kits": {
+      "name": "GachaKits",
+      "type": "guide",
+      "url": "https://gachakits.com/zzz/codes"
+    },
+    "dude": {
+      "name": "MMODude",
+      "type": "guide",
+      "url": "https://www.mmodude.com/codes/zenless-zone-zero/"
+    },
+    "lab": {
+      "name": "HoYoLAB 12/4",
+      "type": "community",
+      "url": "https://www.hoyolab.com/article/47656691?reply=1"
+    },
+    "jp": {
+      "name": "HoYoLAB 終了報告",
+      "type": "community",
+      "url": "https://www.hoyolab.com/article/47622343"
+    },
+    "wiki": {
+      "name": "攻略Wiki",
+      "type": "community",
+      "url": "https://wikiwiki.jp/zenless/イベント"
+    },
+    "icy": {
+      "name": "Icy Veins",
+      "type": "guide",
+      "url": "https://www.icy-veins.com/zenless-zone-zero/redemption-codes"
+    }
+  },
+  "codes": [
+    {
+      "id": "return2zzz",
+      "code": "RETURN2ZZZ",
+      "region": "global",
+      "status": "reported",
+      "firstSeen": "2026-12-04",
+      "checked": "2026-12-16",
+      "expires": null,
+      "poly": 60,
+      "denny": 6666,
+      "items": [],
+      "group": "sunbringer34",
+      "note": "同じ報酬枠とのユーザー報告あり。片方のみ合計に含めます。",
+      "sources": [
+        "feed",
+        "kits",
+        "lab",
+        "dude"
+      ]
+    },
+    {
+      "id": "zzz34sunbringer",
+      "code": "ZZZ34SUNBRINGER",
+      "region": "global",
+      "status": "reported",
+      "firstSeen": "2026-11-20",
+      "checked": "2026-12-16",
+      "expires": null,
+      "poly": 60,
+      "denny": 6666,
+      "items": [],
+      "group": "sunbringer34",
+      "note": "同じ報酬枠とのユーザー報告あり。片方のみ合計に含めます。",
+      "sources": [
+        "feed",
+        "kits",
+        "lab",
+        "dude"
+      ]
+    },
+    {
+      "id": "hollowrun34",
+      "code": "HOLLOWRUN34",
+      "region": "global",
+      "status": "reported",
+      "firstSeen": "2026-11-21",
+      "checked": "2026-12-16",
+      "expires": null,
+      "poly": 20,
+      "denny": 2222,
+      "items": [],
+      "group": null,
+      "note": "",
+      "sources": [
+        "feed",
+        "kits",
+        "lab",
+        "dude"
+      ]
+    },
+    {
+      "id": "inkshift34",
+      "code": "INKSHIFT34",
+      "region": "global",
+      "status": "reported",
+      "firstSeen": "2026-11-21",
+      "checked": "2026-12-16",
+      "expires": null,
+      "poly": 20,
+      "denny": 2222,
+      "items": [],
+      "group": null,
+      "note": "",
+      "sources": [
+        "feed",
+        "kits",
+        "lab",
+        "dude"
+      ]
+    },
+    {
+      "id": "levelup34",
+      "code": "LEVELUP34",
+      "region": "global",
+      "status": "reported",
+      "firstSeen": "2026-11-21",
+      "checked": "2026-12-16",
+      "expires": null,
+      "poly": 20,
+      "denny": 2222,
+      "items": [],
+      "group": null,
+      "note": "",
+      "sources": [
+        "feed",
+        "kits",
+        "lab",
+        "dude"
+      ]
+    },
+    {
+      "id": "zzzhsrcollab",
+      "code": "ZZZHSRCOLLAB",
+      "region": "global",
+      "status": "reported",
+      "firstSeen": "2026-11-20",
+      "checked": "2026-12-16",
+      "expires": null,
+      "poly": 50,
+      "denny": 0,
+      "items": [],
+      "group": null,
+      "note": "",
+      "sources": [
+        "feed",
+        "kits",
+        "lab",
+        "dude"
+      ]
+    },
+    {
+      "id": "zenlessgift",
+      "code": "ZENLESSGIFT",
+      "region": "global",
+      "status": "reported",
+      "firstSeen": null,
+      "checked": "2026-12-16",
+      "expires": null,
+      "poly": 50,
+      "denny": 0,
+      "items": [
+        "正式調査員の記録 ×2",
+        "周波数変換型音動機電源 ×3",
+        "ボンプ用アルゴリズムモジュール ×1"
+      ],
+      "group": null,
+      "note": "",
+      "sources": [
+        "feed",
+        "kits",
+        "lab",
+        "wiki",
+        "dude"
+      ]
+    },
+    {
+      "id": "3bringer1202",
+      "code": "3BRINGER1202",
+      "region": "Asia",
+      "status": "conflict",
+      "firstSeen": "2026-12-01",
+      "checked": "2026-12-16",
+      "expires": null,
+      "poly": 120,
+      "denny": 0,
+      "items": [],
+      "group": null,
+      "note": "12月3日 00:59:59（JST）で終了との投稿がある一方、Icy Veins は有効一覧に掲載。期限切れの可能性が高く、合計対象外です。",
+      "sources": [
+        "jp",
+        "feed",
+        "kits",
+        "icy",
+        "dude"
+      ]
+    },
+    {
+      "id": "sunbringercombat34",
+      "code": "SUNBRINGERCOMBAT34",
+      "region": "America",
+      "status": "unverified",
+      "firstSeen": null,
+      "checked": "2026-12-16",
+      "expires": null,
+      "poly": 50,
+      "denny": 0,
+      "items": [],
+      "group": null,
+      "note": "対象サーバーは攻略サイトの報告に基づきます。Asiaの集計対象外です。",
+      "sources": [
+        "dude",
+        "icy"
+      ]
+    },
+    {
+      "id": "agentvrelease34",
+      "code": "AGENTVRELEASE34",
+      "region": "Europe",
+      "status": "unverified",
+      "firstSeen": null,
+      "checked": "2026-12-16",
+      "expires": null,
+      "poly": 30,
+      "denny": 0,
+      "items": [],
+      "group": null,
+      "note": "対象サーバーは攻略サイトの報告に基づきます。Asiaの集計対象外です。",
+      "sources": [
+        "dude",
+        "icy"
+      ]
+    },
+    {
+      "id": "hollowrun33",
+      "code": "HOLLOWRUN33",
+      "region": "global",
+      "status": "expired",
+      "firstSeen": "2026-10-23",
+      "checked": "2026-12-16",
+      "expires": null,
+      "poly": 20,
+      "denny": 2222,
+      "items": [],
+      "group": null,
+      "note": "",
+      "sources": [
+        "feed",
+        "dude"
+      ]
+    },
+    {
+      "id": "inkshift33",
+      "code": "INKSHIFT33",
+      "region": "global",
+      "status": "expired",
+      "firstSeen": "2026-10-25",
+      "checked": "2026-12-16",
+      "expires": null,
+      "poly": 20,
+      "denny": 2222,
+      "items": [],
+      "group": null,
+      "note": "",
+      "sources": [
+        "feed",
+        "dude"
+      ]
+    },
+    {
+      "id": "levelup33",
+      "code": "LEVELUP33",
+      "region": "global",
+      "status": "expired",
+      "firstSeen": "2026-10-25",
+      "checked": "2026-12-16",
+      "expires": null,
+      "poly": 20,
+      "denny": 2222,
+      "items": [],
+      "group": null,
+      "note": "",
+      "sources": [
+        "feed",
+        "dude"
+      ]
+    }
+  ]
+}

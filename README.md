@@ -18,6 +18,7 @@ python -m http.server 8000
 ブラウザで http://localhost:8000/ を開く。ビルド手順・npm インストールは現行構成では不要。Python がない場合は任意の静的 HTTP サーバーを使う。認証・同期の本番データを使ったテストは明示的な承認の下で行う。
 
 ## 現行機能
+- [交換コード](https://chillitsuki.github.io/zzz-wiki/#codes) で Asia・全地域共通の報酬、出典と期限を確認。コピーまたは公式サイトで手動交換し、「交換済み」にチェックする。ログイン中は端末間で同期し、ゲストの記録は端末内に保存する。
 - [育成](https://chillitsuki.github.io/zzz-wiki/#agents) でキャラを選び、育成ガイド・戦闘ガイド・育成チェックを切り替える。全体検索で折りたたんだ記事の中も検索できる。
 - [チーム](https://chillitsuki.github.io/zzz-wiki/#team) で編成順、立ち回り、連携回数の配分を確認。画像から育成ガイド、画像下のボタンから戦闘ガイドに移動。
 - 日課・週課、4キャラ（サンブリンガー、ロビン、青衣、クレタ）の育成チェック。
@@ -27,6 +28,7 @@ python -m http.server 8000
 - Supabase 認証・同期、JSON バックアップ。閲覧自体はログイン不要。
 
 ## 構成
+- [data/redeem-codes.json](data/redeem-codes.json) と [日次更新手順](docs/redeem-codes.md)。ローカルでも HTTP 経由で開く。検証は `node tests/codes.cjs`。
 - `index.html`: UI / CSS / JavaScript / 攻略データ / 埋め込み画像
 - `icon.svg`: オリジナル favicon
 - [AGENTS.md](AGENTS.md): 開発ルール

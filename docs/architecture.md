@@ -1,9 +1,9 @@
-# アーキテクチャ — v2.14
+# アーキテクチャ — v2.15
 
 ## 配信と構成
 GitHub Pages の main/root にある静的 HTML。ビルド工程なし。UI、CSS、JS、攻略データ、画像の大半が index.html 内にある。favicon は icon.svg。サーバー側の個人データ保存には Supabase を使用。
 
-- DOM: tasks / agents / team / disks / judge / calc / terms / content / updates
+- DOM: tasks / agents / team / disks / judge / calc / terms / content / codes / updates
 - `agentGuides` の各項目に育成素材と `combat` を持つ。戦闘ガイドは短い手順、`combatLabels` と同順の5項目（要約・見出し付きの補足）、出典から描画する。チームの画像は育成、戦闘ガイドのリンクは戦闘を選択する。
 - `agentViews` はPC・モバイル共通。左右キーと Home / End でタブを選択。全体検索は一致したタブに下線を付け、該当の詳細を展開する。検索解除で以前のキャラ・タブ・開閉状態を復元する。チェック欄のDOMを切替時に作り直さず、選択状態は同期やバックアップの対象にしない。
 - `node tests/guides.cjs` で構文、ガイドの構造とチームからのリンクをオフライン確認できる。
@@ -61,6 +61,12 @@ RLS: authenticated の SELECT / INSERT / UPDATE / DELETE を auth.uid() = user_i
 - ログイン時は既存 wiki_progress の `zzz-profile-v1-<キャラID>` に `{version:1,profile:{…}}` を保存。新規テーブル・権限変更なし。変更なしで行を作らない。端末の保留識別子が送信時と一致する場合のみ保留を解除する。異なる端末で同じキャラを同時保存すると後の書き込みが優先される。
 - 既存のチェック6キーとバックアップ形式は維持。プロフィールは進捗JSONの対象外。判定テストはリポジトリ直下で `node tests/judge.cjs`。
 - 照合資料（2026-12-14） [ディスク数値](https://wikiwiki.jp/zenless/ドライバディスク)・[サンブリンガー](https://gamewith.jp/zenless/560579)・[ロビンの特殊スキル](https://wikiwiki.jp/zenless/ロビン)・[紅き翼](https://gamewith.jp/zenless/590095)・[クレタの覚醒](https://zzz.gachabase.net/agents/1101/koleda/release/3.2.0/18761130?lang=ja)・[支援の段階](https://pity.gg/zenless-zone-zero/characters/koleda-belobog/guide)。
+
+## 交換コード（v2.15）
+
+- [公開一覧と日次更新](redeem-codes.md) は独立した JSON。起動・再読込・オンライン復帰時に取得。検証に成功した一覧だけを `zzz-code-catalog-v1` に保存する。取得失敗時は前回分を明示して維持する。ページ本体のオフライン起動は保証しない。
+- 個人の交換記録は `zzz-code-claims-v1:<uid>`、ゲストは末尾が `guest`。コードIDごとに claimed と送信保留中のみ pending を持つ。ログイン・ログアウト時に記録を切り替え、ゲスト分の自動移行はしない。従来の進捗 JSON（6キー）の対象外。
+- 同期は既存処理の末尾で wiki_progress をユーザーと `zzz-code-v1-<id>` で取得（最大50件ずつ）。変更した行だけを `{"version":1,"claimed":true}` または false の形で upsert。解除も同期する。認証セッションの世代と操作トークンを確認して保留を解除する。保留中のログアウトは抑止し、復帰後に再送する。同一IDの競合は最後に書き込まれた値が残る。DB・RLS の変更なし。
 
 ## 検証済み / 未検証
 - v2.5 時点でユーザーが PC/iPhone の双方向同期を確認。v2.9/2.10 の追加項目について同じ範囲の実機テストは未確認。
