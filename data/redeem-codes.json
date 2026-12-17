@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "sources": {
     "feed": {
       "name": "GachaFeed",
@@ -36,6 +36,16 @@
       "name": "Icy Veins",
       "type": "guide",
       "url": "https://www.icy-veins.com/zenless-zone-zero/redemption-codes"
+    },
+    "official-34-recap": {
+      "name": "公式：Ver.3.4 Highlights Recap（11/29）",
+      "type": "official",
+      "url": "https://zenless.hoyoverse.com/m/en-us/news/167509"
+    },
+    "official-34-lab": {
+      "name": "公式 HoYoLAB：Ver.3.4 Highlights Recap",
+      "type": "official",
+      "url": "https://www.hoyolab.com/article/47600285"
     }
   },
   "codes": [
@@ -145,18 +155,20 @@
       "region": "global",
       "status": "reported",
       "firstSeen": "2026-11-20",
-      "checked": "2026-12-16",
+      "checked": "2026-12-17",
       "expires": null,
       "poly": 50,
       "denny": 0,
       "items": [],
       "group": null,
-      "note": "",
+      "note": "11月29日の公式Ver.3.4紹介でコードの掲載を確認。50ポリクロームは攻略資料・ユーザー報告に基づく。期限は公式発表では未公表。",
       "sources": [
         "feed",
         "kits",
         "lab",
-        "dude"
+        "dude",
+        "official-34-recap",
+        "official-34-lab"
       ]
     },
     {
