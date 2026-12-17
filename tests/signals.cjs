@@ -128,6 +128,56 @@ for(let i=0;i<off.length;i++){
 }
 assert.deepEqual(estimate(base,100),estimate(base,100));
 
+// カスタム変調。候補の表示順や選択順ではなく、キャラのIDに所持数を対応させる。
+const {rankS,rankA,standard,pool}=model;
+const ids=list=>list.map(([id])=>id);
+assert.deepEqual(rankS.map(x=>x[1]),['猫又','「11号」','クレタ','ライカン','グレース','リナ','月城柳','シーザー','朱鳶']);
+assert.deepEqual(rankA.map(x=>x[1]).sort(),['アンビー','ニコ','ビリー','カリン','アンドー','ベン','蒼角','ルーシー','パイパー','セス','プルクラ','潘引壺','狛野真斗'].sort());
+const allIds=ids([...rankS,...rankA]);
+const owned=new Map(allIds.map((id,i)=>[id,i%8]));
+assert.equal(owned.size,22);
+const normal=ids(standard),aPU=['nicole','lucy'];
+const custom=['caesar','yanagi','zhuyuan',...normal.slice(3)];
+const select=(s,a=aPU,name='')=>pool(name,s,a,owned);
+assert.throws(()=>select(normal.slice(1)),/6名/);
+assert.throws(()=>select([...normal,'caesar']),/6名/);
+assert.throws(()=>select(normal,[]),/2名/);
+assert.throws(()=>select(normal,[...aPU,'anton']),/2名/);
+assert.throws(()=>select([...normal.slice(1),'rina']),/重複/);
+assert.throws(()=>select(normal,['ben','ben']),/重複/);
+assert.throws(()=>select([...normal.slice(1),'anby']),/候補/);
+assert.throws(()=>select(normal,['caesar','ben']),/候補/);
+assert.throws(()=>select(custom,aPU,'シーザー'),/重複/);
+assert.throws(()=>select(custom,aPU,'月城 柳'),/重複/);
+assert.throws(()=>select(normal,aPU,'１１号'),/重複/);
+assert.throws(()=>select(normal,aPU,'狛野真斗'),/A級/);
+assert.deepEqual(select(custom),select([...custom].reverse(),[...aPU].reverse()));
+assert.deepEqual(select(normal,aPU,'シーザー').others.slice(0,6),normal.map(id=>owned.get(id)));
+for(const first of ids(rankA))for(const second of ids(rankA)){
+  if(first===second)continue;
+  const result=select(custom,[first,second]);
+  const expected=ids(rankA).filter(id=>id===first||id===second);
+  const remaining=ids(rankA).filter(id=>!expected.includes(id));
+  assert.deepEqual(ids(result.selectedA),expected);
+  assert.deepEqual(result.others.slice(6),[...expected,...remaining].map(id=>owned.get(id)));
+}
+const maxed=new Map(allIds.map(id=>[id,['yanagi','zhuyuan','caesar','manato','seth'].includes(id)?7:0]));
+function simulate(s,a,exchange){
+  const {others}=pool('',s,a,maxed);
+  return estimate({...base,others,useInitial:exchange,recycle:exchange},3000).at(-1);
+}
+const swapped=['seth','manato'];
+const low=simulate(normal,aPU,true),highS=simulate(custom,aPU,true),highA=simulate(normal,swapped,true);
+for(const high of [highS,highA]){
+  assert.deepEqual(low.gross,high.gross);
+  assert.ok(high.earned>low.earned);
+  const typical=r=>model.forecast(r,funds(20,41))[0];
+  assert.ok(typical(high).net<typical(low).net&&typical(high).poly<typical(low).poly);
+}
+assert.deepEqual(simulate(normal,aPU,false).net,simulate(custom,swapped,false).net);
+assert.deepEqual(simulate(normal,aPU,true),low);
+console.log('Candidate IDs, exclusions, ownership, PU swaps and refund forecasts OK');
+
 // 必要総量は余波反映済み。テープとポリの端数を不足分からだけ引く。
 const sample={gross:[225],net:[200]};
 for(const v of model.forecast(sample,funds(20,4050))){

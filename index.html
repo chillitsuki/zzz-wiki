@@ -334,12 +334,36 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
 #planner summary{padding:11px 0;color:#e5e9ec}
 #planner details{border-top:1px solid #3b4245}
 #planner details[open]{padding-bottom:10px}
-#planDetails>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+#planDetails>.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 #planDetails .plan-wide{grid-column:auto}
-#planDetails>div>label:not(.plan-wide){grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap}
-#planDetails>div>label:not(.plan-wide) select{max-width:11em}
-#planDetails>div>div:not(.plan-pair){display:contents}
-.plan-pair{display:grid;grid-template-columns:minmax(0,1fr) 7em;align-items:center;gap:8px;font-size:14px}
+#planCounts,.plan-pool-head span{color:var(--accent);white-space:nowrap}
+.plan-pool{margin-top:18px;padding:12px 0;border-top:1px solid #42494d}
+.plan-pool-head,.plan-bulk{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#planner .plan-pool-head h4{margin:0}
+.plan-pool-head button{background:#252b30;color:#dfe4e7;font-size:14px}
+.plan-pool h5{font-size:14px;color:#c6cdd3;margin:14px 0 6px}
+.plan-bulk{justify-content:flex-start}
+#planner .plan-bulk label{width:min(12em,calc(50% - 4px))}
+.plan-candidates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.plan-candidate{display:grid;grid-template-columns:minmax(0,1fr) 6.5em;align-items:center;background:#202528;border:1px solid #41494f;border-radius:9px;padding:5px;gap:4px}
+.plan-candidate:has([aria-pressed="true"]){background:#293323;border-color:#859e3e}
+#planner .plan-candidate button{border:0;background:none;color:#e2e7ea;font-size:15px;padding:4px;display:flex;align-items:center;gap:6px;line-height:1.3}
+.plan-candidate button:before{content:"";width:16px;height:16px;flex:none;border:1px solid #8c969d;border-radius:4px}
+#planner .plan-candidate [aria-pressed="true"]{color:var(--accent)}
+.plan-candidate [aria-pressed="true"]:before{content:"✓";color:#111;background:var(--accent);border-color:var(--accent);line-height:16px}
+.plan-candidate button:disabled{cursor:default}
+.plan-candidate button:disabled:before{border-color:#525c62;background:#16191b}
+.plan-candidate:has(select:disabled){opacity:.75}
+.plan-candidate:has(select:disabled)::after{content:"対象PU";display:grid;place-items:center;min-height:44px;font-size:14px;color:#ffda98}
+#planner .plan-candidate select{padding-inline:5px}
+@media(max-width:900px){
+  .plan-candidate{grid-template-columns:1fr;gap:0}
+  #planner .plan-candidate button{justify-content:center;font-size:14px}
+}
+@media(max-width:379px){
+  .plan-candidates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #planner .plan-candidate button{font-size:13px;gap:4px;padding:2px}
+}
 #planSummary,#planOutput h4,#planLevels strong{color:var(--accent)}
 #planSummary{font-weight:600}
 .plan-run{gap:8px;margin:12px 0 16px}
@@ -381,7 +405,7 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
   #planner .plan-head{gap:4px}
   .plan-grid,#planStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   #planner label{font-size:13px}
-  #planner #planDetails>div{grid-template-columns:1fr}
+  #planner #planDetails>.plan-grid{grid-template-columns:1fr}
   #planner :is(td,th){padding:8px 2px;font-size:13px}
   #planStats>div{padding:9px}
   #planCosts{grid-template-columns:1fr;gap:8px}
@@ -390,9 +414,8 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
   #planner #planOutput[data-view="cost"] :is(th,td):first-child{width:13%}
   #planner :is(input,select){padding-inline:5px}
   #planLevels small{font-size:13px}
-  .plan-pair{grid-template-columns:minmax(0,1fr) 6em}
 }
-</style><header><small>PERSONAL ARCHIVE / V2.18</small><h1>ZENLESS ZONE ZERO</h1><div>攻略・育成・厳選ダッシュボード</div></header><nav><a href="#tasks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></svg><span>日課・週課</span></a><a href="#agents"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/></svg><span>育成</span></a><a href="#team"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1M5 5a3 3 0 0 0 0 6m14-6a3 3 0 0 1 0 6M4 14q-3 1-3 5m19-5q3 1 3 5"/></svg><span>チーム</span></a><a href="#disks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="m5.6 5.6 3 3m6.8 6.8 3 3"/></svg><span>ディスク</span></a><a href="#judge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 2 2 4-4m-6 11 2 2 4-4M13 6h8m-8 9h8m-8 5h8"/></svg><span>厳選判定</span></a><a href="#calc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m6 0h1m-8 4h1m6 0h1"/></svg><span>計算機</span></a><a href="#terms"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2zm0 0v15"/></svg><span>用語辞典</span></a><a href="#content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M7 10v5m-2-2.5h5m5-1h.1m3 3h.1"/></svg><span>コンテンツ</span></a><a href="#codes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8C1 8 6-3 12 8c6-11 11 0 0 0Z"/></svg><span>交換コード</span></a><a href="#updates"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 7m-3-7V5m0 7h7m2-5v5l4 2"/></svg><span>更新履歴</span></a></nav><main><div id="cloudPanel" class="panel" style="margin:12px 0"><strong>クラウド同期</strong> <span id="cloudStatus" role="status" aria-live="polite">未ログイン</span><form id="cloudLogin" class="row"><label>メール<input id="cloudEmail" type="email" autocomplete="username" required></label><label>パスワード<input id="cloudPassword" type="password" autocomplete="current-password" required></label><button type="submit">ログイン</button></form><div id="cloudActions" hidden><button id="cloudRefresh" type="button">今すぐ同期</button> <button id="cloudLogout" type="button">ログアウト</button></div><p class="muted">初回ログイン時、クラウドに記録がある場合はそちらを優先します。端末の未同期データは別途バックアップ可能です。</p></div><input id="search" placeholder="攻略を検索（例：願火、HP、会心率）" type="search"><section id="tasks"><h2>日課・週課</h2><div class="grid"><article><h3>DAILY / 日課</h3><div id="daily"></div></article><article><h3>WEEKLY / 週課</h3><div id="weekly"></div></article></div><p class="muted">日本時間05:00更新（週課は月曜日）。未ログイン時は端末に保存し、ログイン中は同期します。式輿・危局などはゲーム内の個別期限を確認。</p></section>
+</style><header><small>PERSONAL ARCHIVE / V2.19</small><h1>ZENLESS ZONE ZERO</h1><div>攻略・育成・厳選ダッシュボード</div></header><nav><a href="#tasks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></svg><span>日課・週課</span></a><a href="#agents"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/></svg><span>育成</span></a><a href="#team"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1M5 5a3 3 0 0 0 0 6m14-6a3 3 0 0 1 0 6M4 14q-3 1-3 5m19-5q3 1 3 5"/></svg><span>チーム</span></a><a href="#disks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="m5.6 5.6 3 3m6.8 6.8 3 3"/></svg><span>ディスク</span></a><a href="#judge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 2 2 4-4m-6 11 2 2 4-4M13 6h8m-8 9h8m-8 5h8"/></svg><span>厳選判定</span></a><a href="#calc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m6 0h1m-8 4h1m6 0h1"/></svg><span>計算機</span></a><a href="#terms"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2zm0 0v15"/></svg><span>用語辞典</span></a><a href="#content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M7 10v5m-2-2.5h5m5-1h.1m3 3h.1"/></svg><span>コンテンツ</span></a><a href="#codes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8C1 8 6-3 12 8c6-11 11 0 0 0Z"/></svg><span>交換コード</span></a><a href="#updates"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 7m-3-7V5m0 7h7m2-5v5l4 2"/></svg><span>更新履歴</span></a></nav><main><div id="cloudPanel" class="panel" style="margin:12px 0"><strong>クラウド同期</strong> <span id="cloudStatus" role="status" aria-live="polite">未ログイン</span><form id="cloudLogin" class="row"><label>メール<input id="cloudEmail" type="email" autocomplete="username" required></label><label>パスワード<input id="cloudPassword" type="password" autocomplete="current-password" required></label><button type="submit">ログイン</button></form><div id="cloudActions" hidden><button id="cloudRefresh" type="button">今すぐ同期</button> <button id="cloudLogout" type="button">ログアウト</button></div><p class="muted">初回ログイン時、クラウドに記録がある場合はそちらを優先します。端末の未同期データは別途バックアップ可能です。</p></div><input id="search" placeholder="攻略を検索（例：願火、HP、会心率）" type="search"><section id="tasks"><h2>日課・週課</h2><div class="grid"><article><h3>DAILY / 日課</h3><div id="daily"></div></article><article><h3>WEEKLY / 週課</h3><div id="weekly"></div></article></div><p class="muted">日本時間05:00更新（週課は月曜日）。未ログイン時は端末に保存し、ログイン中は同期します。式輿・危局などはゲーム内の個別期限を確認。</p></section>
 <section id="agents">
   <h2>エージェント育成</h2>
   <div id="agentPicker" role="group" aria-label="エージェントを選択"></div>
@@ -479,19 +502,37 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
     </div>
     <p id="planSummary"></p>
     <details id="planDetails">
-      <summary>詳細設定 · A級保証と重複時の余波</summary>
+      <summary>詳細設定 · シグナル指定と所持状況　<span id="planCounts"></span></summary>
       <div class="plan-grid">
         <label class="plan-wide">A級以上が出ていない連続回数（0〜9）<input id="planAPity" inputmode="numeric" value="0"></label>
         <label class="plan-wide">次のA級<select id="planASure"><option value="0">PU確定なし</option><option value="1">PU確定</option></select></label>
       </div>
-      <p class="plan-muted">ゲームの変調詳細で確認した指定枠・今期のデフォルトに合わせてください。初期の名前は入力例です。実際の指定可否はゲーム内で確認してください。</p>
-      <h4>S級シグナル指定 · 6名</h4>
-      <datalist id="planSNames"></datalist>
-      <div id="planS"></div>
-      <h4>A級受信確率アップ · 2名</h4>
-      <div id="planA"></div>
-      <h4>その他のA級エージェント</h4>
-      <div id="planOther"></div>
+      <p class="plan-muted">Ver.3.4の候補です。初期選択は入力例です。ゲーム内の指定に合わせて名前を押し、各キャラの所持状況を下の欄で選んでください。指定を外しても凸数は残ります。</p>
+      <div class="plan-pool">
+        <div class="plan-pool-head">
+          <h4>S級シグナル指定 <span id="planCountS"></span></h4>
+          <button type="button" id="planClearS">S級の選択をクリア</button>
+        </div>
+        <p id="planHintS" role="status"></p>
+        <div class="plan-bulk"><label>指定S級の所持<select id="planBulkS"></select></label></div>
+        <h5>限定S級</h5>
+        <div id="planLimited" class="plan-candidates"></div>
+        <h5>恒常S級</h5>
+        <div id="planStandard" class="plan-candidates"></div>
+      </div>
+      <div class="plan-pool">
+        <div class="plan-pool-head">
+          <h4>A級受信確率アップ <span id="planCountA"></span></h4>
+          <button type="button" id="planClearA">A級の選択をクリア</button>
+        </div>
+        <p id="planHintA" role="status"></p>
+        <div class="plan-bulk">
+          <label>PU対象の所持<select id="planBulkA"></select></label>
+          <label>非PUの所持<select id="planBulkOther"></select></label>
+        </div>
+        <p>選択していないA級も、非PU枠から出る可能性があります。</p>
+        <div id="planA" class="plan-candidates"></div>
+      </div>
     </details>
     <p class="plan-muted" id="planAssume"></p>
     <div id="planViews" role="group" aria-label="計算結果の表示">
@@ -523,12 +564,12 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
   <details id="planNotes">
     <summary>確率・余波の仕組みと出典</summary>
     <h4>公開仕様 · 2026-12-17 確認</h4>
-    <p>S級は基礎0.6%、総合1.6%、90連以内。S級を引くと天井をリセット。PUは50%、外れた次のS級はPU確定です。S級音動機は出ません。Ver.3.1以降はS級指定6名・A級PU2名に対応します。</p>
-    <p>A級は基礎9.4%、総合14.4%。10連以内にA級以上。A級の内訳はPU50%、その他のエージェント25%、音動機25%として扱い、非PUの次のA級はPU確定です。</p>
+    <p>S級は基礎0.6%、総合1.6%、90連以内。S級を引くと天井をリセット。PUは50%、外れた次のS級はPU確定です。S級音動機は出ません。すり抜け時は指定したS級6名のうち1名が出ます。A級の受信確率アップは2名を選びます。</p>
+    <p>A級は基礎9.4%、総合14.4%。10連以内にA級以上。非PUの次のA級はPU確定です。</p>
     <p>ポリクローム160個または余波20個で暗号化テープ1枚。エージェント初回の余波は0、2〜7体目はS級40・A級8、8体目以降はS級100・A級20。A級音動機は8、B級は0。未加工テープ、残響シグナル、S級8体目以降の特別招待状は加算しません。</p>
     <h4>推定モデル · 公式の抽選式は未公表</h4>
     <p>74連目からS級確率を毎回6ポイントずつ上げ、90連目で100%と仮定。平均間隔は約62.30連、長期比率は約1.605%で公表値1.6%に近い推定です。S級を優先し、S以外のときはA級を9.4÷99.4の確率で抽選、残りはB級。10連保証時はS以外をすべてA級とします。S級でA級以上のカウントもリセットし、A級PU確定は維持する仮定です。A級の追加補正は入れていないため総合率に差が出ます。</p>
-    <p>S級指定6名・A級PU2名・それ以外のA級は各グループ内で均等と仮定。A級は公開一覧の13名を使う簡易推定で、開催ごとの全排出枠は未確認です。指定外のキャラや別の開催をまたぐ所持状況の変化は扱いません。</p>
+    <p>A級は通常時にPU50%、非PUエージェント25%、音動機25%と推定。指定S級6名、PUのA級2名、非PUのA級11名は、グループ内でそれぞれ均等に出ると仮定しています。候補はVer.3.4のゲーム内画面で2026-12-18に確認した範囲です。開催ごとの指定可否はゲーム内で確認してください。</p>
     <p>固定シード20261217・30,000試行。毎回所持数を初期化し、1連ずつ重複を反映。交換可能な余波を先に使い、選択した範囲の端数を繰り越します。目標を引いた瞬間に停止し、その時得た余波は今回の節約に含めません。各百分位は推定分布から個別に算出します。</p>
     <div class="plan-refs">
       <a href="https://zenless.hoyoverse.com/ja-jp/news/167503">公式 Ver.3.4</a>
@@ -538,6 +579,7 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
       <a href="https://wikiwiki.jp/zenless/ストア">余波交換</a>
       <a href="https://www.icy-veins.com/zenless-zone-zero/exclusive-channel">Icy Veins 確率</a>
       <a href="https://gamewith.jp/zenless/455260">GameWith A級一覧</a>
+      <a href="https://zzz.gachabase.net/agents/release/3.4.0/20966653?lang=ja">Gachabase Ver.3.4</a>
       <a href="https://signalsearch.moe/guides/pity-model/">SignalSearch 推定式</a>
       <a href="https://endgame.moe/?view=signal">endgame.moe 還元モデル</a>
     </div>
@@ -579,7 +621,7 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
   <p id="codeMessage" role="status"></p>
   <div id="codeCards"></div>
 </section>
-<section id="updates"><h2>更新履歴・進捗共有</h2><article><h3>v2.18 必要資源予測</h3><p>目標の凸数までに必要なポリクローム総量と、手持ちを引いた追加分を表示。余波の交換設定を反映し、同じ試行結果で到達率も確認できます。</p></article><article><h3>v2.17 凸計画・変調シミュレーター</h3><p>限定S級の各目標までに必要な変調回数・手持ちでの到達率を推定。余波の再交換と温存を同じ排出列で比較できます。入力は保存されません。</p></article><article><h3>v2.16 猫又軸の3編成</h3><p>猫又とシーザーにルーシー・リナ・ニコを合わせた3チームの立ち回りと、5人の育成・戦闘ガイド、育成チェックを追加。従来の進捗JSONも復元できます。ディスク厳選の専用判定は従来の4人が対象です。</p></article><article><h3>v2.15.1 交換コードの再読込</h3><p>一覧を再読込すると、確認中・更新あり・変更なし・取得失敗が表示されます。データ更新日と、この端末で最後に読み込めた時刻を分けました。</p></article><article><h3>v2.15 交換コード</h3><p>報酬・期限・地域と出典を確認し、コードをコピーして公式サイトへ。交換済みの印はログイン時に端末間で同期します。ゲストの記録は端末内のみで、進捗JSONには含まれません。</p></article><article><h3>v2.14.6 クレタの場面別立ち回り</h3><p>開幕・エネルギー別の操作・強化通常1段目で交代・40秒／25秒バフ管理・ブレイク前後・連携2回の条件付き試算を追加。強化通常2段目の重撃判定に注意。</p></article><article><h3>v2.14.5 クレタの用語辞典</h3><p>クレタの戦闘・スキル・心象映画・ポテンシャル・音動機の用語34件を日中対照で追加。読みが未確認の造語は推定として表示。</p></article><article><h3>v2.14.4 パリィの使い分け・クレタ育成</h3><p>前方交代と逆交代によるパリィの使い分けを両編成に追記。クレタのスキル優先順位、ブレイク・支援突撃の倍率比較、実用目標の素材費用を更新。既存チェックは維持。</p></article><article><h3>v2.14.3 クレタ編成攻略</h3><p>サンブリンガー・ロビン・クレタ編成を追加。STRのバフ、短時間出場、ブレイク前の準備、連携と2段階終結、育成・凸の優先順位、青衣との使い分けを整理。</p></article><article><h3>v2.14.2 チームの凸優先順位</h3><p>チーム総DPSの外部比較試算をもとに、サンブリンガーとロビンの凸の進み順と青衣の条件付き比較を追加。</p></article><article><h3>v2.14.1 心象映画の強化幅</h3><p>4人の戦闘ガイドにM0〜M6の強化幅、優先度、比較条件と参考資料を追加。外部チームDPS試算と、条件付きのダメージ・ブレイク・支援効果の計算例を区別しました。</p></article><article><h3>v2.13.3 サンブリンガー実戦メモ</h3><p>重傷の発動手段、願火と燼滅の循環、終結の締め方、M1・M2の効果と計算例をチーム攻略に追加。</p></article><article><h3>v2.13.2 チーム攻略の更新</h3><p>ブレイク前の支援準備、2段階終結の発動順、自己連携を使った発展コンボと連携回数の注意を整理。</p></article><article><h3>v2.13.1 クレタの育成素材</h3><p>実用目標と全最大の素材総額、燃獄ギア・ディスク・STRの費用、素材入手先を育成ガイドに追記。</p></article><article><h3>v2.13 チーム</h3><p>ロビン・サンブリンガー・青衣の立ち回りを7項目に整理。ボスと精鋭の連携配分を確認でき、メンバーから育成ガイドに移動できます。</p></article><article><h3>v2.12 キャラ別ディスク厳選</h3><p>育成画面から4人の適性を判定。汎用保存判定、初期サブ数とLv.15の完成品評価に対応。プロフィールはログイン先ごとに同期し、従来のチェック用JSONには含めません。</p></article><article><h3>v2.11 育成画面の統一</h3><p>4人の育成進捗を一覧で確認し、選んだエージェントのガイドとチェックリストを表示。スマホではタブで切り替えられます。</p></article><article><h3>v2.10 エージェント画像追加</h3><p>青衣・クレタのゲーム内ポートレートを育成カードと適正エージェント欄に追加。既存のチェックリスト・同期設定は維持。</p></article><article><h3>v2.9 撃破エージェント育成</h3><p>青衣・クレタの育成ガイド、スキル優先度、鋭御編成用装備、ポテンシャル解放とクラウド同期対応チェックリストを追加。既存の進捗キーは維持。</p></article><article><h3>v2.8 ディスク画像・周回先</h3><p>区域防衛のゲーム画面から6セットの円形画像を採用。カード・比較表・厳選判定に表示し、周回先の名称を追加。</p></article><article><h3>v2.7 キャラクター画像改善</h3><p>ゲーム内のチーム編成画面からサンブリンガー・ロビンのポートレートを切り出し、横長表示と適正エージェント欄の画像に採用。</p></article><article><h3>v2.6 表示改善</h3><p>ディスク識別用のオリジナルSVG、適正キャラのタグ表示、比較表の色分け、同期パネルの縮小。公式高解像度画像は未導入。</p></article><article><h3>端末間の進捗移行</h3><p>ログイン中はクラウド同期を利用できます。ここでは育成・日課・週課のチェックのみをJSONで移行します。以前のJSONに含まれないキャラの進捗は維持されます。厳選プロフィール・交換履歴は対象外です。データは公開リポジトリに送信されません。</p><div class="backup-actions"><button id="makeBackup">書き出し</button><button id="copyBackup">コピー</button><button id="saveBackup">JSON保存</button></div><textarea id="backupText" rows="5" placeholder="ここにバックアップを貼り付け"></textarea><label>JSONファイルから読み込み<input id="backupFile" type="file" accept=".json,application/json"></label><button id="restoreBackup">進捗を復元</button><p id="backupStatus" role="status"></p><p class="muted">復元は該当する記録を上書きします。現在の日課・週課と育成チェックのみ対応。</p></article><article>v2.4 — キャラ・ディスクの小画像、手動進捗共有（JSON／コピー）を追加。<br>v2.3 — 用語辞典 166件・分類検索・ナビゲーションSVGアイコンを追加。<br>v2.2 — 全6セットの適正エージェント候補と用途を追加（過去の攻略整理に基づく候補、最適装備の保証ではない）。<br>v2.1 — モバイル用タブ・タップ領域・セット別早見表を追加。<br>v2.0 初版 — ネイティブWeb記事、6セット厳選、育成チェック、日課週課、計算機。<p class="muted">非公式ファン資料。過去の会話を基にした暫定攻略で、数値・仕様の再検証は未実施。PDF原本の移行および端末間同期は未実装。</p></article></section></main><footer>UNOFFICIAL FAN GUIDE • ZZZ / Personal Archive</footer><script>
+<section id="updates"><h2>更新履歴・進捗共有</h2><article><h3>v2.19 凸計画のシグナル指定</h3><p>S級9名から6名、A級13名から2名を一覧で選べるようになりました。指定を入れ替えても、ページを開いている間は各キャラの凸数が残ります。</p></article><article><h3>v2.18 必要資源予測</h3><p>目標の凸数までに必要なポリクローム総量と、手持ちを引いた追加分を表示。余波の交換設定を反映し、同じ試行結果で到達率も確認できます。</p></article><article><h3>v2.17 凸計画・変調シミュレーター</h3><p>限定S級の各目標までに必要な変調回数・手持ちでの到達率を推定。余波の再交換と温存を同じ排出列で比較できます。入力は保存されません。</p></article><article><h3>v2.16 猫又軸の3編成</h3><p>猫又とシーザーにルーシー・リナ・ニコを合わせた3チームの立ち回りと、5人の育成・戦闘ガイド、育成チェックを追加。従来の進捗JSONも復元できます。ディスク厳選の専用判定は従来の4人が対象です。</p></article><article><h3>v2.15.1 交換コードの再読込</h3><p>一覧を再読込すると、確認中・更新あり・変更なし・取得失敗が表示されます。データ更新日と、この端末で最後に読み込めた時刻を分けました。</p></article><article><h3>v2.15 交換コード</h3><p>報酬・期限・地域と出典を確認し、コードをコピーして公式サイトへ。交換済みの印はログイン時に端末間で同期します。ゲストの記録は端末内のみで、進捗JSONには含まれません。</p></article><article><h3>v2.14.6 クレタの場面別立ち回り</h3><p>開幕・エネルギー別の操作・強化通常1段目で交代・40秒／25秒バフ管理・ブレイク前後・連携2回の条件付き試算を追加。強化通常2段目の重撃判定に注意。</p></article><article><h3>v2.14.5 クレタの用語辞典</h3><p>クレタの戦闘・スキル・心象映画・ポテンシャル・音動機の用語34件を日中対照で追加。読みが未確認の造語は推定として表示。</p></article><article><h3>v2.14.4 パリィの使い分け・クレタ育成</h3><p>前方交代と逆交代によるパリィの使い分けを両編成に追記。クレタのスキル優先順位、ブレイク・支援突撃の倍率比較、実用目標の素材費用を更新。既存チェックは維持。</p></article><article><h3>v2.14.3 クレタ編成攻略</h3><p>サンブリンガー・ロビン・クレタ編成を追加。STRのバフ、短時間出場、ブレイク前の準備、連携と2段階終結、育成・凸の優先順位、青衣との使い分けを整理。</p></article><article><h3>v2.14.2 チームの凸優先順位</h3><p>チーム総DPSの外部比較試算をもとに、サンブリンガーとロビンの凸の進み順と青衣の条件付き比較を追加。</p></article><article><h3>v2.14.1 心象映画の強化幅</h3><p>4人の戦闘ガイドにM0〜M6の強化幅、優先度、比較条件と参考資料を追加。外部チームDPS試算と、条件付きのダメージ・ブレイク・支援効果の計算例を区別しました。</p></article><article><h3>v2.13.3 サンブリンガー実戦メモ</h3><p>重傷の発動手段、願火と燼滅の循環、終結の締め方、M1・M2の効果と計算例をチーム攻略に追加。</p></article><article><h3>v2.13.2 チーム攻略の更新</h3><p>ブレイク前の支援準備、2段階終結の発動順、自己連携を使った発展コンボと連携回数の注意を整理。</p></article><article><h3>v2.13.1 クレタの育成素材</h3><p>実用目標と全最大の素材総額、燃獄ギア・ディスク・STRの費用、素材入手先を育成ガイドに追記。</p></article><article><h3>v2.13 チーム</h3><p>ロビン・サンブリンガー・青衣の立ち回りを7項目に整理。ボスと精鋭の連携配分を確認でき、メンバーから育成ガイドに移動できます。</p></article><article><h3>v2.12 キャラ別ディスク厳選</h3><p>育成画面から4人の適性を判定。汎用保存判定、初期サブ数とLv.15の完成品評価に対応。プロフィールはログイン先ごとに同期し、従来のチェック用JSONには含めません。</p></article><article><h3>v2.11 育成画面の統一</h3><p>4人の育成進捗を一覧で確認し、選んだエージェントのガイドとチェックリストを表示。スマホではタブで切り替えられます。</p></article><article><h3>v2.10 エージェント画像追加</h3><p>青衣・クレタのゲーム内ポートレートを育成カードと適正エージェント欄に追加。既存のチェックリスト・同期設定は維持。</p></article><article><h3>v2.9 撃破エージェント育成</h3><p>青衣・クレタの育成ガイド、スキル優先度、鋭御編成用装備、ポテンシャル解放とクラウド同期対応チェックリストを追加。既存の進捗キーは維持。</p></article><article><h3>v2.8 ディスク画像・周回先</h3><p>区域防衛のゲーム画面から6セットの円形画像を採用。カード・比較表・厳選判定に表示し、周回先の名称を追加。</p></article><article><h3>v2.7 キャラクター画像改善</h3><p>ゲーム内のチーム編成画面からサンブリンガー・ロビンのポートレートを切り出し、横長表示と適正エージェント欄の画像に採用。</p></article><article><h3>v2.6 表示改善</h3><p>ディスク識別用のオリジナルSVG、適正キャラのタグ表示、比較表の色分け、同期パネルの縮小。公式高解像度画像は未導入。</p></article><article><h3>端末間の進捗移行</h3><p>ログイン中はクラウド同期を利用できます。ここでは育成・日課・週課のチェックのみをJSONで移行します。以前のJSONに含まれないキャラの進捗は維持されます。厳選プロフィール・交換履歴は対象外です。データは公開リポジトリに送信されません。</p><div class="backup-actions"><button id="makeBackup">書き出し</button><button id="copyBackup">コピー</button><button id="saveBackup">JSON保存</button></div><textarea id="backupText" rows="5" placeholder="ここにバックアップを貼り付け"></textarea><label>JSONファイルから読み込み<input id="backupFile" type="file" accept=".json,application/json"></label><button id="restoreBackup">進捗を復元</button><p id="backupStatus" role="status"></p><p class="muted">復元は該当する記録を上書きします。現在の日課・週課と育成チェックのみ対応。</p></article><article>v2.4 — キャラ・ディスクの小画像、手動進捗共有（JSON／コピー）を追加。<br>v2.3 — 用語辞典 166件・分類検索・ナビゲーションSVGアイコンを追加。<br>v2.2 — 全6セットの適正エージェント候補と用途を追加（過去の攻略整理に基づく候補、最適装備の保証ではない）。<br>v2.1 — モバイル用タブ・タップ領域・セット別早見表を追加。<br>v2.0 初版 — ネイティブWeb記事、6セット厳選、育成チェック、日課週課、計算機。<p class="muted">非公式ファン資料。過去の会話を基にした暫定攻略で、数値・仕様の再検証は未実施。PDF原本の移行および端末間同期は未実装。</p></article></section></main><footer>UNOFFICIAL FAN GUIDE • ZZZ / Personal Archive</footer><script>
 const $=id=>document.getElementById(id);
 const stats=['会心率','会心ダメージ','防御力%','防御力固定値','攻撃力%','攻撃力固定値','HP%','HP固定値','異常マスタリー','貫通値'];
 const sets=[
@@ -2409,6 +2451,41 @@ chooseMain();
 
 // 凸計画。ストレージ・認証・DOMから独立した単発モデル。
 function signalModel(){
+  // Ver.3.4のカスタム変調。表示位置と独立したIDに所持数を結び付ける。
+  const standard=[['neko','猫又','猫宮又奈'],['soldier11','「11号」'],['koleda','クレタ','クレタ・ベロボーグ'],
+    ['lycaon','ライカン','フォン・ライカン'],['grace','グレース','グレース・ハワード'],['rina','リナ','アレクサンドリナ・セバスチャン']];
+  const limited=[['yanagi','月城柳','柳'],['caesar','シーザー','シーザー・キング'],['zhuyuan','朱鳶']];
+  const rankS=[...standard,...limited];
+  const rankA=[['anby','アンビー','アンビー・デマラ'],['billy','ビリー','ビリー・キッド'],['corin','カリン','カリン・ウィクス'],
+    ['nicole','ニコ','ニコ・デマラ'],['soukaku','蒼角'],['ben','ベン','ベン・ビガー'],['anton','アンドー','アンドー・イワノフ'],
+    ['lucy','ルーシー'],['piper','パイパー','パイパー・ウィール'],['seth','セス','セス・ローウェル'],
+    ['pulchra','プルクラ'],['pan','潘引壺'],['manato','狛野真斗','真斗']];
+  const key=name=>name.normalize('NFKC').replace(/[\s「」・]/g,'').toLowerCase();
+  function matchesTarget([id,label,...aliases],name){
+    const target=key(name);
+    return [label,...aliases].some(alias=>key(alias)===target);
+  }
+  function pool(name,s,a,owned){
+    if(rankA.some(item=>matchesTarget(item,name)))throw Error('対象キャラには限定S級を入力してください。A級は指定できません。');
+    function check(rank,list,ids,count){
+      if(new Set(ids).size!==ids.length)throw Error(rank+'級の指定が重複しています。');
+      if(ids.some(id=>!list.some(item=>item[0]===id)))throw Error(rank+'級の候補にない指定があります。');
+      if(ids.length!==count)throw Error('詳細設定で'+rank+'級を'+count+'名選んでください（現在'+ids.length+'名）。');
+    }
+    check('S',rankS,s,6);
+    check('A',rankA,a,2);
+    const selectedS=rankS.filter(item=>s.includes(item[0]));
+    if(selectedS.some(item=>matchesTarget(item,name)))throw Error('対象PUとS級の指定が重複しています。');
+    const selectedA=rankA.filter(item=>a.includes(item[0]));
+    const rest=rankA.filter(item=>!a.includes(item[0]));
+    // モデルの先頭は対象PU。以降の順序はクリック順によらず一定にする。
+    const others=[...selectedS,...selectedA,...rest].map(([id])=>{
+      const copies=owned.get(id);
+      if(!Number.isInteger(copies)||copies<0||copies>7)throw Error('各候補の所持状況を確認してください。');
+      return copies;
+    });
+    return {others,selectedS,selectedA};
+  }
   const trials=30000;
   const seed=20261217;
   const sRate=n=>n>=90?1:0.006+0.06*Math.max(0,n-73);
@@ -2519,7 +2596,7 @@ function signalModel(){
       return {label:p?p+'%':'平均',gross:stat(row.gross),net,pulls,total:pulls*160,...shortage(pulls,c)};
     });
   }
-  return {trials,seed,sRate,ceiling,refund,funds,shortage,forecast,spend,roll,trial,create,quantile,chance};
+  return {standard,limited,rankS,rankA,matchesTarget,pool,trials,seed,sRate,ceiling,refund,funds,shortage,forecast,spend,roll,trial,create,quantile,chance};
 }
 
 function setupSignalPlan(){
@@ -2533,99 +2610,98 @@ function setupSignalPlan(){
   const states=Array.from({length:8},(_,i)=>[grade(i),i]);
   choices(el('Now'),states,0);
   choices(el('Goal'),states.slice(1),1);
-  const sNames=['猫又','11号','クレタ','ライカン','グレース','リナ'];
-  const aNames=['アンビー','ビリー','カリン','ニコ','蒼角','ベン','アンドー','ルーシー','パイパー','セス','プルクラ','潘引壺','真斗'];
-  const suggested=[...sNames,'月城柳','シーザー','朱鳶'];
-  el('SNames').replaceChildren(...suggested.map(n=>new Option(n,n)));
-  function preset(root,group,name){
-    const label=document.createElement('label'),select=document.createElement('select');
-    label.textContent=name+'の所持を一括設定';
-    choices(select,[['選択して反映',''],...states],'');
+  const {standard,limited,rankS,rankA}=model;
+  const fields=new Map();
+  const picked=id=>fields.get(id).button.getAttribute('aria-pressed')==='true';
+  const chosen=list=>list.map(([id])=>id).filter(picked);
+  function candidates(root,list,examples){
+    for(const [id,name] of list){
+      const card=document.createElement('div'),button=document.createElement('button'),owned=document.createElement('select');
+      card.className='plan-candidate';
+      card.dataset.id=id;
+      button.type='button';
+      button.textContent=name;
+      button.setAttribute('aria-pressed',String(examples.includes(id)));
+      button.onclick=()=>{
+        button.setAttribute('aria-pressed',String(!picked(id)));
+        update();
+      };
+      owned.setAttribute('aria-label',name+'の所持');
+      choices(owned,states,0);
+      fields.set(id,{button,owned});
+      card.append(button,owned);
+      root.append(card);
+    }
+  }
+  candidates(el('Limited'),limited,[]);
+  candidates(el('Standard'),standard,standard.map(([id])=>id));
+  candidates(el('A'),rankA,['nicole','lucy']);
+  function bulk(id,list,selected){
+    const select=el(id);
+    choices(select,[['一括設定',''],...states],'');
     select.onchange=()=>{
       if(select.value==='')return;
-      for(const field of group())field.value=select.value;
+      for(const [key] of list)if(picked(key)===selected)fields.get(key).owned.value=select.value;
       select.value='';
       update();
     };
-    label.append(select);
-    root.append(label);
   }
-  function owner(label){
-    const field=document.createElement('select');
-    field.setAttribute('aria-label',label+'の所持');
-    choices(field,states,0);
-    return field;
+  bulk('BulkS',rankS,true);
+  bulk('BulkA',rankA,true);
+  bulk('BulkOther',rankA,false);
+  function clear(id,list){
+    el(id).onclick=()=>{
+      for(const [key] of list)fields.get(key).button.setAttribute('aria-pressed','false');
+      update();
+    };
   }
-  function line(root,name,field){
-    const row=document.createElement('div');
-    row.className='plan-pair';
-    row.append(name,field);
-    root.append(row);
-  }
-  const sFields=[],aFields=[],aOwned=aNames.map(owner);
-  preset(el('S'),()=>sFields.map(x=>x.owned),'指定S級');
-  sNames.forEach((n,i)=>{
-    const input=document.createElement('input');
-    input.value=n;
-    input.maxLength=40;
-    input.setAttribute('aria-label','S級指定枠'+(i+1));
-    input.setAttribute('list','planSNames');
-    const owned=owner('S級指定枠'+(i+1));
-    input.oninput=()=>{owned.value='0'};
-    line(el('S'),input,owned);
-    sFields.push({input,owned});
-  });
-  const selectedA=()=>aFields.map(field=>+field.value);
-  const remainingA=()=>aNames.map((_,i)=>i).filter(i=>!selectedA().includes(i));
-  preset(el('A'),()=>selectedA().map(i=>aOwned[i]),'PUのA級');
-  const slots=document.createElement('div');
-  el('A').append(slots);
-  const other=document.createElement('div');
-  preset(el('Other'),()=>remainingA().map(i=>aOwned[i]),'その他A級');
-  el('Other').append(other);
-  function arrangeA(){
-    const selected=selectedA();
-    for(const [j,field] of aFields.entries()){
-      for(const opt of field.options)opt.disabled=+opt.value===selected[1-j];
-      field.parentElement.querySelector('.plan-owner').replaceChildren(aOwned[selected[j]]);
+  clear('ClearS',rankS);
+  clear('ClearA',rankA);
+  function refreshSelection(name){
+    const excluded=rankS.find(item=>model.matchesTarget(item,name));
+    if(excluded)fields.get(excluded[0]).button.setAttribute('aria-pressed','false');
+    function refresh(rank,list,max){
+      const ids=chosen(list);
+      const count=ids.length;
+      el('Count'+rank).textContent=count+'/'+max;
+      el('Bulk'+rank).disabled=count===0;
+      for(const [id] of list){
+        const {button,owned}=fields.get(id);
+        const blocked=excluded?.[0]===id;
+        button.disabled=blocked||(!picked(id)&&count>=max);
+        owned.hidden=owned.disabled=blocked;
+        if(blocked)button.setAttribute('aria-description','対象PUのため指定不可');
+        else button.removeAttribute('aria-description');
+      }
+      const note=rank==='S'&&excluded?excluded[1]+'は対象PUのため候補から除外。':'';
+      el('Hint'+rank).textContent=note+(count<max?'あと'+(max-count)+'名選んでください。':'入れ替えるには、チェックの付いた名前を押して解除してください。');
+      return ids;
     }
-    other.replaceChildren();
-    for(const i of remainingA())line(other,aNames[i],aOwned[i]);
+    const s=refresh('S',rankS,6),a=refresh('A',rankA,2);
+    el('Counts').textContent='S '+s.length+'/6　A '+a.length+'/2';
+    return {s,a};
   }
-  [3,7].forEach((index,j)=>{
-    const field=document.createElement('select');
-    field.setAttribute('aria-label','A級PU枠'+(j+1));
-    choices(field,aNames.map((n,i)=>[n,i]),index);
-    aFields.push(field);
-    const box=document.createElement('div');
-    box.className='plan-owner';
-    line(slots,field,box);
-    field.onchange=()=>{arrangeA();update()};
-  });
-  arrangeA();
   function integer(id,label,max=1000000000){
     const raw=el(id).value.trim();
     if(!/^\d+$/.test(raw)||Number(raw)>max)throw Error(label+'は0〜'+max.toLocaleString('ja-JP')+'の整数で入力してください。');
     return Number(raw);
   }
-  const key=name=>name.normalize('NFKC').replace(/[\s「」]/g,'').toLowerCase();
-  function config(){
+  function config({s,a}){
     const name=el('Name').value.trim(),current=+el('Now').value,target=+el('Goal').value;
     if(target<current)throw Error('目標は現在の心象映画以上にしてください。');
     const left=el('Mode').value==='left';
     const value=integer('Pity','S級の回数',left?90:89);
     if(left&&!value)throw Error('「あと何回」は1〜90で入力してください。');
-    const names=sFields.map(x=>key(x.input.value));
-    if(names.includes('')||new Set(names).size!==6||new Set(selectedA()).size!==2||
-       names.includes(key(name))||aNames.some(n=>names.includes(key(n))||key(n)===key(name)))
-      throw Error('詳細設定で対象・S級指定6名・A級PU2名の重複、空欄、レア度を確認してください。');
+    const owned=new Map();
+    for(const [id,field] of fields)owned.set(id,Number(field.owned.value));
+    const {others,selectedS,selectedA}=model.pool(name,s,a,owned);
     const mode=el('Use').value;
     return {name,current,target,pity:left?90-value:value,sure:!!+el('Sure').value,
       aPity:integer('APity','A級以上の未排出回数',9),aSure:!!+el('ASure').value,
       initial:integer('Residual','余波シグナル'),useInitial:mode==='both'||mode==='start',
       recycle:mode==='both'||mode==='earned',mode,
       ...model.funds(integer('Tapes','暗号化マスターテープ'),integer('Poly','ポリクローム')),
-      others:[...sFields.map(x=>+x.owned.value),...[...selectedA(),...remainingA()].map(i=>+aOwned[i].value)]};
+      others,selectedS,selectedA};
   }
   let running=0,active=null;
   let pityMode='done';
@@ -2649,12 +2725,14 @@ function setupSignalPlan(){
       el('PityLabel').textContent=left?'残り回数（1〜90）':'前のS級から（0〜89）';
     }
     try{
-      const c=config(),need=c.target-c.current;
+      const selection=refreshSelection(el('Name').value.trim());
+      const c=config(selection),need=c.target-c.current;
       const exchange=c.useInitial?Math.floor(c.initial/20):0;
       el('Summary').textContent='必要PU '+need+'体　·　手持ち '+c.budget+'連（ポリクローム残り'+c.rest+'）'+
         '　·　初期余波で最大'+exchange+'連（残り'+(c.initial-exchange*20)+'個）';
       el('Assume').textContent='簡易推定 · A級以上の未排出 '+c.aPity+'回、次のA級PU確定'+(c.aSure?'あり':'なし')+
-        '。対象以外の所持は'+(c.others.some(Boolean)?'詳細設定を使用':'全員未所持と仮定')+'。A級13名の仮定は詳細で確認できます。';
+        '。対象以外の所持は'+(c.others.some(Boolean)?'詳細設定を使用':'全員未所持と仮定')+'。';
+      el('Assume').textContent+=' 指定S級：'+c.selectedS.map(item=>item[1]).join('・')+' ／ A級PU：'+c.selectedA.map(item=>item[1]).join('・');
       return c;
     }catch(error){
       el('Summary').textContent='';
