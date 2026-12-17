@@ -8,14 +8,24 @@ function segment(start,end){
   assert.ok(i>=0&&j>i,start);
   return html.slice(i,j);
 }
-const data=segment('const agentGuides =',"$('agentPicker').innerHTML")+
-  segment('const teamGuides =',"$('teamCards').innerHTML");
-const {agents,teams}=vm.runInNewContext(data+`
+const data=segment('const lists=', 'function tasks()')+
+  segment('const agentGuides =',"$('agentPicker').innerHTML")+
+  segment('const teamGuides =',"$('teamCards').innerHTML")+
+  segment('const syncKeys=', 'function exportProgress()');
+const {agents,teams,lists,keys}=vm.runInNewContext(data+`
   ({agents:agentGuides.map(g=>({g,html:agentPanel(g)})),
-    teams:teamGuides.map(t=>({t,html:teamCard(t)}))})`,{thumbs:{},thumb:()=>''});
+    teams:teamGuides.map(t=>({t,html:teamCard(t)})),lists,keys:syncKeys()})`,
+  {thumbs:{},thumb:()=>'',period:weekly=>weekly?'2026-12-14':'2026-12-17'});
 const ids=new Set(agents.map(({g})=>g.id));
 assert.equal(ids.size,agents.length);
-for(const id of ['sun','robin','qingyi','koleda'])assert.ok(ids.has(id));
+const expected={sun:10,robin:10,qingyi:11,koleda:13,nekomata:10,caesar:8,lucy:8,rina:8,nicole:8};
+for(const [id,count] of Object.entries(expected)){
+  assert.ok(ids.has(id));
+  assert.equal(lists[id].length,count);
+  assert.ok(keys.includes('zzz-v2-'+id));
+}
+assert.equal(new Set(keys).size,keys.length);
+assert.ok(keys.includes('zzz-v2-daily2026-12-17')&&keys.includes('zzz-v2-weekly2026-12-14'));
 for(const {g,html:card} of agents){
   assert.equal((card.match(/role="tabpanel"/g)||[]).length,3);
   for(const view of ['guide','combat','checks']){
@@ -32,7 +42,16 @@ for(const {g,html:card} of agents){
     for(const [label,text] of notes)assert.ok(label&&text&&card.includes(text));
   }
 }
+assert.equal(teams.map(({t})=>t.members.map(m=>m[0]).join('/')).join(','),
+  'robin/sun/qingyi,robin/sun/koleda,nekomata/caesar/lucy,nekomata/caesar/rina,nekomata/caesar/nicole');
 for(const {t,html:card} of teams){
+  assert.doesNotMatch(card,/undefined|\[object Object\]/);
+  if(t.members[0][0]==='nekomata'){
+    assert.equal(t.steps.map(step=>step[0]).join('/'),'基本/開幕/非ブレイク/ブレイク直前/ブレイク中/復帰/ボンプ/注意点/編成比較');
+    assert.equal((card.match(/<svg /g)||[]).length,3);
+    assert.ok(t.sources.length>=9&&t.sources.every(([,url])=>url.startsWith('https://')));
+    for(const [label,flow,notes] of t.steps)assert.ok(label&&flow&&notes.length&&card.includes(flow));
+  }
   for(const [id] of t.members){
     assert.ok(ids.has(id));
     assert.ok(card.includes('data-member="'+id+'" aria-label='));
