@@ -127,4 +127,47 @@ for(let i=0;i<off.length;i++){
   assert.deepEqual(on[i].net,on[i].full);
 }
 assert.deepEqual(estimate(base,100),estimate(base,100));
+
+// 必要総量は余波反映済み。テープとポリの端数を不足分からだけ引く。
+const sample={gross:[225],net:[200]};
+for(const v of model.forecast(sample,funds(20,4050))){
+  assert.deepEqual([v.total,v.poly,v.missing],[32000,24750,155]);
+}
+assert.ok(model.forecast(sample,funds(199,160)).every(v=>v.total===32000&&v.poly===0));
+const fraction=Array(30).fill(10);fraction[29]++;
+const rounded=model.forecast({gross:fraction,net:fraction},funds(10,159))[0];
+assert.equal(rounded.net.toFixed(1),'10.0');
+assert.deepEqual([rounded.pulls,rounded.total,rounded.poly],[11,1760,1]);
+// 目標PUで得た40個は、そのPUを引くために使えない。
+const guaranteed=estimate({...base,current:3,pity:89,sure:true},500);
+assert.equal(guaranteed[1].earned,40);
+assert.ok(model.forecast(guaranteed[1],funds(0,159)).every(v=>v.total===160&&v.poly===1));
+assert.ok(guaranteed[2].used>=1);
+for(const useInitial of [false,true])for(const recycle of [false,true]){
+  const config={...base,current:3,initial:55,useInitial,recycle,pity:26,others};
+  const stages=estimate(config,1500);
+  let previous;
+  for(const r of stages){
+    const result=model.forecast(r,funds(25,177));
+    assert.deepEqual(result.map(v=>v.label),['平均','50%','75%','90%','95%']);
+    assert.ok(Math.abs(result[0].gross-result[0].net-r.used)<1e-9);
+    if(!useInitial)assert.equal(r.fromStart,0);
+    if(!recycle)assert.equal(r.used,r.fromStart);
+    if(useInitial&&recycle)assert.deepEqual(r.net,r.full);
+    if(!useInitial&&!recycle)assert.deepEqual(r.net,r.gross);
+    for(const [i,v] of result.entries()){
+      assert.equal(v.total,Math.ceil(v.net)*160);
+      assert.equal(v.poly,Math.max(0,v.total-25*160-177));
+      if(!previous)assert.equal(v.total,0);
+      for(const key of ['total','poly','net','gross']){
+        if(previous)assert.ok(v[key]>=previous[i][key]);
+        // 平均は中央値より上にも下にもなり得る。百分位は順序を保つ。
+        if(i>1)assert.ok(v[key]>=result[i-1][key]);
+      }
+      if(i)assert.ok(chance(r.net,v.pulls)>=parseInt(v.label)/100&&chance(r.net,v.pulls-1)<parseInt(v.label)/100);
+    }
+    previous=result;
+  }
+}
+console.log('Resource forecasts, four exchange modes, cumulative costs and rounding OK');
 console.log('Single pulls, guarantees, refunds, carry, budgets and 30,000 trials vs exact distributions OK');
