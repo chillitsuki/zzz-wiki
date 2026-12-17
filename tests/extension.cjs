@@ -77,7 +77,7 @@ await ctx.route('**/*',async r=>{
  }
  if(u.startsWith(wiki)){
  const f=u.slice(wiki.length)||'index.html';
- if(!['index.html','pulls.css','pulls.js','official.js','icon.svg','data/redeem-codes.json'].includes(f))return r.abort();
+ if(!['index.html','pulls.css','pulls.js','official.js','personal-art.js','icon.svg','data/redeem-codes.json'].includes(f))return r.abort();
  return r.fulfill({path:path.join(project,f)})
  }
  if(u.includes('supabase-js'))return r.fulfill({contentType:'application/javascript',headers:{'Access-Control-Allow-Origin':'*'},body:mock});
