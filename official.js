@@ -356,7 +356,8 @@ function setupOfficial(plan,storage,manual){
   function fallback(c,r){
     if(c==='limited'){
       const agent=agentGuides.find(a=>a.name.split('（')[0]===r.name.split('（')[0]);
-      if(agent&&thumbs[agent.id])return thumb(agent.id);
+      const badge=agentBadge(agent?.name||r.name);
+      if(badge)return badge;
     }
     return `<span aria-hidden="true" class="of-icon ${c}">${esc(Array.from(r.name.replace(/[「」]/g,''))[0]||'？')}</span>`;
   }

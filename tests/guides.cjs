@@ -12,10 +12,15 @@ const data=segment('const lists=', 'function tasks()')+
   segment('const agentGuides =',"$('agentPicker').innerHTML")+
   segment('const teamGuides =',"$('teamCards').innerHTML")+
   segment('const syncKeys=', 'function exportProgress()');
-const {agents,teams,lists,keys}=vm.runInNewContext(data+`
-  ({agents:agentGuides.map(g=>({g,html:agentPanel(g)})),
+const {agents,teams,lists,keys,marks}=vm.runInNewContext(data+`
+  ({agents:agentGuides.map(g=>({g,html:agentPanel(g)})),marks:archiveMarks,
     teams:teamGuides.map(t=>({t,html:teamCard(t)})),lists,keys:syncKeys()})`,
-  {thumbs:{},thumb:()=>'',period:weekly=>weekly?'2026-12-14':'2026-12-17'});
+  {period:weekly=>weekly?'2026-12-14':'2026-12-17'});
+assert.equal(Object.keys(marks).length,39);
+assert.equal(new Set(Object.values(marks).map(([,path])=>path)).size,39);
+assert.doesNotMatch(html,/data:image|<img[^>]*src="https?:|(?:act-webstatic|act-upload|fastcdn)\.hoyoverse\.com/i);
+const motifs={sun:'夢幻の黒炎',robin:'流麗なる星々の歌',qingyi:'玉壺青氷',koleda:'燃獄ギア',
+  nekomata:'鋼の肉球',caesar:'猛進するキバ',lucy:'喧嘩腰のボンバルダム',rina:'啜り泣くゆりかご',nicole:'ザ・ボールト'};
 const ids=new Set(agents.map(({g})=>g.id));
 assert.equal(ids.size,agents.length);
 const expected={sun:10,robin:10,qingyi:11,koleda:13,nekomata:10,caesar:8,lucy:8,rina:8,nicole:8};
@@ -35,6 +40,9 @@ for(const {g,html:card} of agents){
   assert.ok(card.includes('id="'+g.id+'"'));
   assert.doesNotMatch(card,/undefined|\[object Object\]/);
   assert.equal(g.materials.length,5);
+  assert.ok(marks[g.name]&&card.includes(motifs[g.id]));
+  assert.match(card,/href="https:\/\/zenless\.hoyoverse\.com\/ja-jp\/character\?id=\d+"/);
+  assert.match(card,/href="https:\/\/wiki\.hoyolab\.com\/pc\/zzz\/entry\/\d+\?lang=ja-jp"/);
   assert.equal(g.combat.topics.length,5);
   assert.ok(g.combat.sources.length);
   for(const [title,notes] of g.combat.topics){
@@ -46,6 +54,7 @@ assert.equal(teams.map(({t})=>t.members.map(m=>m[0]).join('/')).join(','),
   'robin/sun/qingyi,robin/sun/koleda,nekomata/caesar/lucy,nekomata/caesar/rina,nekomata/caesar/nicole');
 for(const {t,html:card} of teams){
   assert.doesNotMatch(card,/undefined|\[object Object\]/);
+  assert.equal((card.match(/class="game-thumb archive-badge"/g)||[]).length,3);
   if(t.members[0][0]==='nekomata'){
     assert.equal(t.steps.map(step=>step[0]).join('/'),'基本/開幕/非ブレイク/ブレイク直前/ブレイク中/復帰/ボンプ/注意点/編成比較');
     assert.equal((card.match(/<svg /g)||[]).length,3);
