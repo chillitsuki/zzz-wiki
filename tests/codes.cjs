@@ -62,3 +62,54 @@ for(const mutate of [
   assert.throws(()=>validateCodes(bad,sample),String(mutate));
 }
 console.log('History, states, JST, totals, shared rewards, URL and schema OK');
+
+// 公開一覧だけを取得する。通信や実際の端末ストレージは使わない。
+async function testRefresh(){
+  const from=html.indexOf('function codeContent(');
+  const to=html.indexOf("$('codeFilter').onchange",from);
+  assert.ok(from>=0&&to>from);
+  const ui={codeRefresh:{},codeResult:{dataset:{}},codeLoaded:{},codeUpdated:{}};
+  let saved,requests=0,response=sample;
+  const load=vm.runInNewContext(html.slice(from,to)+';loadCodes',{
+    $:id=>ui[id],catalog:null,codeOwner:null,codeCache:'catalog',validateCodes,
+    localStorage:{setItem(key,value){assert.equal(key,'catalog');saved=value}},
+    renderCodes(){},AbortController,clearTimeout,
+    setTimeout(fn,ms){if(ms<1000)fn()},
+    async fetch(url,options){
+      requests++;
+      assert.equal(url,'./data/redeem-codes.json');
+      assert.equal(options.cache,'no-store');
+      return {ok:true,json:async()=>response};
+    }
+  });
+  await load();
+  assert.equal(ui.codeResult.textContent,'一覧を読み込みました');
+  assert.match(ui.codeLoaded.textContent,/最終読込 \d\d:\d\d/);
+  response=structuredClone(sample);
+  response.codes.reverse();
+  response.updated='2026-12-17';
+  response.codes[0].checked=response.updated;
+  const request=load('manual');
+  assert.equal(ui.codeRefresh.disabled,true);
+  assert.equal(ui.codeRefresh.textContent,'確認中…');
+  await Promise.all([request,load('manual'),load('online')]);
+  assert.equal(requests,2);
+  assert.equal(ui.codeResult.textContent,'最新の一覧です（変更なし）');
+  response=structuredClone(response);
+  response.codes[0].note='同日の報酬情報の訂正';
+  await load('manual');
+  assert.equal(ui.codeResult.textContent,'更新しました');
+  const previous=saved;
+  ui.codeLoaded.textContent='前回の成功時刻';
+  response=null;
+  await load('manual');
+  assert.equal(saved,previous);
+  assert.equal(ui.codeLoaded.textContent,'前回の成功時刻');
+  assert.match(ui.codeResult.textContent,/取得失敗.*保存分/);
+  assert.equal(ui.codeRefresh.disabled,false);
+  response=JSON.parse(saved);
+  await load('online');
+  assert.equal(ui.codeResult.textContent,'最新の一覧です');
+  console.log('Reload feedback, duplicate clicks, changes, fallback and reconnect OK');
+}
+testRefresh().catch(error=>{console.error(error);process.exitCode=1});
