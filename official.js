@@ -40,7 +40,16 @@ function officialModel(){
       exact(d.channels,keys)&&keys.every(c=>validChannel(c,d.channels[c]))&&exact(d.wallet,['Poly','Tapes'])&&
       Object.values(d.wallet).every(v=>v===null||int(v));
   }
+  // 公式の静的画像だけを対象にする。クエリ、署名、アカウント情報は受け付けない。
+  const asset=v=>typeof v==='string'&&v.length<=300&&
+    /^(?:game_record\/zzzv2|darkmatter\/nap\/prod_[a-z_]+)\/(?:[a-zA-Z0-9_-]+\/){1,5}[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*\.(?:png|webp|jpe?g)$/.test(v);
+  const pathOf=v=>{
+    const cdn='https://act-webstatic.hoyoverse.com/';
+    const path=typeof v==='string'&&v.startsWith(cdn)?v.slice(cdn.length):'';
+    return asset(path)?path:'';
+  };
   function parse(files,old,link){
+    const icons={};
     const stats={},rows={limited:new Map(),engine:new Map()},wallet={Poly:null,Tapes:null};
     let dup=0;
     for(const file of files){
@@ -77,6 +86,8 @@ function officialModel(){
           if(r.rarity!=='S'||!name(r.name)||typeof r.is_up!=='boolean'||!version(p.version))invalid();
           const rec={id:number(r.item_id,1,9999999),name:r.name,time:number(r.record_time,1700000000,4102444800),
             up:r.is_up,count:number(r.count,1,cap(c)),sort:number(r.sort,1),version:p.version};
+          const path=asset(r.icon_path)?r.icon_path:pathOf(r.icon);
+          if(path)icons['icon:'+c+':'+rec.id]=path;
           const prev=rows[c].get(rec.sort);
           if(prev){if(!same(prev,rec))conflict();dup++}
           rows[c].set(rec.sort,rec);
@@ -98,12 +109,35 @@ function officialModel(){
     if(!valid('snapshot',snapshot))invalid();
     const changed=!old||!same(wallet,old.wallet)||keys.some(c=>old.channels[c].total!==channels[c].total||
       old.channels[c].max!==channels[c].max||old.channels[c].versions.join()!==channels[c].versions.join());
-    return {snapshot,added,dup,changed};
+    return {snapshot,added,dup,changed,icons};
   }
-  function grade(c,n){
-    const limits=c==='limited'?[30,60,80,110,140]:[25,50,70,90,120];
-    const i=limits.filter(v=>n>v).length;
-    return {i,label:['大幸運','幸運','好調','標準','苦戦','大苦戦'][i]};
+  const thresholds={limited:[30,60,80,110,140],engine:[25,50,70,90,120]};
+  function rate(total,agents,engines){
+    if(!agents&&!engines)return null;
+    const limits=thresholds.limited.map((n,i)=>n*agents+thresholds.engine[i]*engines);
+    const i=limits.filter(v=>total>v).length;
+    return {i,label:['大幸運','幸運','好調','標準','苦戦','大苦戦'][i],limits};
+  }
+  const grade=(c,n)=>rate(n,Number(c==='limited'),Number(c==='engine'));
+  function byItem(pu){
+    const groups=new Map();
+    for(const r of pu){
+      if(!r.up||r.cost==null)continue;
+      if(!groups.has(r.id))groups.set(r.id,[]);
+      groups.get(r.id).push(r);
+    }
+    return groups;
+  }
+  function luck(agents,engines=[]){
+    const cost=items=>items.reduce((sum,r)=>sum+r.cost,0);
+    const a=cost(agents),b=cost(engines);
+    return {a,b,total:a+b,grade:rate(a+b,agents.length,engines.length),
+      losses:[...agents,...engines].reduce((n,r)=>n+r.losses.length,0)};
+  }
+  function validDisplay(k,v){
+    if(/^pair:[1-9]\d{0,6}$/.test(k))return int(v,0,9999999);
+    return /^icon:(limited|engine):[1-9]\d{0,6}$/.test(k)&&typeof v==='string'&&v.length<=8192&&
+      /^data:image\/webp;base64,UklGR[A-Za-z0-9+/]+={0,2}$/.test(v);
   }
   function analyze(c,d){
     const copies=new Map(),rows=[];
@@ -135,9 +169,31 @@ function officialModel(){
     }
     return matches;
   }
-  return {labels,keys,valid,parse,grade,analyze,jst,match};
+  return {labels,keys,valid,parse,grade,analyze,jst,match,byItem,luck,validDisplay};
 }
 if(typeof module!=='undefined')module.exports={officialModel};
+
+// 端末で縮小した画像だけを保存。履歴の反映を画像の取得完了まで待たせない。
+async function officialThumbnail(path,signal){
+  const response=await fetch('https://act-webstatic.hoyoverse.com/'+path,{
+    mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal
+  });
+  if(!response.ok||!/^image\/(png|webp|jpeg)\b/i.test(response.headers.get('content-type'))||
+    Number(response.headers.get('content-length'))>2097152)throw Error();
+  const blob=await response.blob();
+  if(blob.size>2097152)throw Error();
+  const bitmap=await createImageBitmap(blob);
+  try{
+    if(Math.min(bitmap.width,bitmap.height)<16||Math.max(bitmap.width,bitmap.height)>4096)throw Error();
+    const canvas=document.createElement('canvas'),side=72;
+    canvas.width=canvas.height=side;
+    const scale=side/Math.max(bitmap.width,bitmap.height),w=bitmap.width*scale,h=bitmap.height*scale;
+    const ctx=canvas.getContext('2d');
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(bitmap,(side-w)/2,(side-h)/2,w,h);
+    return canvas.toDataURL('image/webp',0.82);
+  }finally{bitmap.close()}
+}
 
 function setupOfficial(plan,storage,manual){
   const m=officialModel();
@@ -149,8 +205,9 @@ function setupOfficial(plan,storage,manual){
   const err='保存先や内容が変わったか、通信に失敗しました。同期してから再試行してください。';
   app.innerHTML=`<div class="of-head"><div><small>HoYoLAB</small><h3>公式変調統計</h3></div>
     <a href="https://act.hoyolab.com/zzz/event/gacha-record/index.html?lang=ja-jp" target="_blank" rel="noopener noreferrer">公式ページを開く ↗</a></div>
-    <p id="ofSaved"></p><p role="status" id="ofResult"></p>
-    <details id="ofSetup"><summary>ワンクリック取り込みの初回設定</summary>
+    <p id="ofSaved"></p><p role="status" id="ofResult"></p><p role="status" id="ofImages"></p>
+    <details id="ofSetup"><summary>ワンクリック取り込みの初回設定・拡張の更新</summary>
+      <p>公式アイコンは拡張 v1.1.0 から対応。旧版をお使いの場合はZIPを同じフォルダーに上書き展開し、拡張機能の管理で「再読み込み」を押してください。再取り込みで過去分にも画像が付きます。</p>
       <ol><li>PCのChromeまたはEdgeで <a href="zzz-import.zip" download>拡張機能（ZIP）をダウンロード</a>し、保存する場所に展開します。</li>
       <li>拡張機能の管理で「デベロッパー モード」をオンにし、「パッケージ化されていない拡張機能を読み込む」で manifest.json のあるフォルダーを選び、ツールバーに固定します。</li>
       <li>このWikiと日本語の公式変調統計にログイン。公式画面で拡張ボタンを押し、初回だけWikiの保存先を確認します。</li></ol>
@@ -161,7 +218,7 @@ function setupOfficial(plan,storage,manual){
       <p>同じアカウントの集計と両チャンネルの開催中・過去分をまとめて選択してください。公式統計の .json / .json.txt に対応。ファイル名・選択順は問いません。</p>
       <input type="file" accept=".json,.txt" multiple id="ofFiles" aria-label="公式統計JSON">
       <div id="ofPreview"></div></details>
-    <div id="ofBody"></div><div id="ofPlan"></div>`;
+    <div id="ofBody"></div><p id="ofDisplay"></p><div id="ofPlan"></div>`;
   let owner,epoch=0,synced=false,working=false,channel='limited',order='recent',limit=6;
   const notice=s=>el('Result').textContent=s;
   const show=()=>{
@@ -170,14 +227,62 @@ function setupOfficial(plan,storage,manual){
   };
   const store=storage(null,()=>{reset();render()},s=>el('Saved').textContent=s,
     {row:'zzz-official-stats-v1',label:'公式統計',valid:m.valid});
+  let images,focusAgent=0,agentLimit=0,engineLimit=-1;
+  const display=storage(null,()=>{
+    if(store.values.snapshot)render();
+  },s=>el('Display').textContent=s,
+    {row:'zzz-official-display-v1',label:'画像・組み合わせ',valid:m.validDisplay});
+  function missing(icons){
+    return Object.entries(icons).filter(([k])=>!display.values[k]);
+  }
+  async function collect(icons,gen){
+    const jobs=missing(icons);
+    if(!jobs.length){
+      el('Images').textContent='公式アイコン '+Object.keys(icons).length+'件保存済み';
+      return;
+    }
+    images?.abort();
+    const batch=images=new AbortController(),patch={};
+    const timeout=setTimeout(()=>batch.abort(),22000);
+    const current=()=>epoch===gen&&images===batch;
+    el('Images').textContent='公式アイコンを取得中…';
+    async function load(){
+      while(jobs.length&&current()&&!batch.signal.aborted){
+        const [k,path]=jobs.shift();
+        try{
+          const data=await officialThumbnail(path,batch.signal);
+          if(m.validDisplay(k,data))patch[k]=data;
+        }catch{/* 次の取り込みで不足分だけ再試行 */}
+      }
+    }
+    await Promise.all(Array.from({length:4},load));
+    clearTimeout(timeout);
+    if(!current())return;
+    const count=Object.keys(patch).length;
+    if(count&&display.edit(patch))refreshIcons();
+    const left=missing(icons).length;
+    el('Images').textContent='公式アイコン '+(Object.keys(icons).length-left)+'件保存済み'+
+      (left?' ／ '+left+'件は取得保留。次回取り込み時に再試行します。':'');
+  }
+  function refreshIcons(){
+    for(const node of app.querySelectorAll('[data-official-icon]')){
+      const src=display.values[node.dataset.officialIcon];
+      if(!src)continue;
+      const img=document.createElement('img');
+      img.alt='';img.className='game-thumb of-art';img.src=src;
+      img.onload=()=>{if(node.isConnected)node.replaceChildren(img)};
+    }
+  }
   function reset(){
+    focusAgent=agentLimit=0;engineLimit=-1;
     el('Files').value='';el('Preview').replaceChildren();el('Plan').replaceChildren();
     notice('');limit=6;
   }
   function open(id){
     if(owner===id)return;
     owner=id;epoch++;synced=false;working=false;channel='limited';order='recent';
-    store.open(id);
+    images?.abort();images=null;el('Images').textContent='';
+    store.open(id);display.open(id);
   }
   function destination(){
     if(owner===undefined||owner&&!synced)return {status:'waiting'};
@@ -198,6 +303,9 @@ function setupOfficial(plan,storage,manual){
       else await store.fresh(values);
       if(gen!==epoch)throw Error();
       notice(describe(result)+(result.changed?' · 保存済み':''));
+      if(Object.keys(result.icons).length)collect(result.icons,gen);
+      else if(result.snapshot.channels.limited.s+result.snapshot.channels.engine.s)
+        el('Images').textContent='画像情報なし。旧版の拡張は v1.1.0 に更新して再取り込みしてください。';
     }finally{if(gen===epoch)working=false}
   }
   async function receive(data,link){
@@ -231,8 +339,9 @@ function setupOfficial(plan,storage,manual){
       const parsed=await Promise.all(files.map(async f=>JSON.parse((await f.text()).replace(/^\uFEFF/,''))));
       if(gen!==epoch||values!==store.values)return;
       const r=m.parse(parsed,values.snapshot,crypto.randomUUID());
-      box.innerHTML=`<p>${describe(r)}</p><p>${m.keys.map(c=>m.labels[c]+' '+r.snapshot.channels[c].total+'連').join(' ／ ')}（${owner?'ログイン中のWiki':'ゲスト端末内'}）</p>
-        ${r.changed?'<button id="ofCommit">差分を保存</button>':''} <button id="ofCancel">キャンセル</button>`;
+      const imageCount=missing(r.icons).length;
+      box.innerHTML=`<p>${describe(r)} · 追加アイコン候補 ${imageCount}件</p><p>${m.keys.map(c=>m.labels[c]+' '+r.snapshot.channels[c].total+'連').join(' ／ ')}（${owner?'ログイン中のWiki':'ゲスト端末内'}）</p>
+        ${r.changed||imageCount?'<button id="ofCommit">差分を保存</button>':''} <button id="ofCancel">キャンセル</button>`;
       el('Cancel').onclick=()=>box.replaceChildren();
       if(el('Commit'))el('Commit').onclick=async()=>{
         if(!confirm('同じ公式アカウントの統計と確認しましたか？ 凸計画は変更しません。'))return;
@@ -242,6 +351,9 @@ function setupOfficial(plan,storage,manual){
   };
   const grade=r=>r.grade?`<span class="of-grade of-g${r.grade.i}">${r.grade.label}</span>`:'';
   function icon(c,r){
+    return '<span class="of-icon-slot" data-official-icon="icon:'+c+':'+r.id+'">'+fallback(c,r)+'</span>';
+  }
+  function fallback(c,r){
     if(c==='limited'){
       const agent=agentGuides.find(a=>a.name.split('（')[0]===r.name.split('（')[0]);
       if(agent&&thumbs[agent.id])return thumb(agent.id);
@@ -266,6 +378,50 @@ function setupOfficial(plan,storage,manual){
       el('Sum').innerHTML=x&&y?`<strong>合計 ${x.cost+y.cost}連</strong><br>限定 ${x.cost}連（${breakdown(x)}）<br>音動機 ${y.cost}連（${breakdown(y)}）`:'未選択';
     };
   }
+  function luckView(a,b){
+    const agents=m.byItem(a),engines=m.byItem(b);
+    const panel=el('Luck');
+    if(!agents.size){panel.innerHTML='<p>限定キャラのPU獲得後にキャラ別の総合運を確認できます。</p>';return}
+    if(!agents.has(focusAgent))focusAgent=a.at(-1).id;
+    const key='pair:'+focusAgent;
+    const rows=agents.get(focusAgent),weapons=engines.get(display.values[key])||[];
+    const n=agentLimit||rows.length,w=engineLimit<0?weapons.length:Math.min(weapons.length,engineLimit);
+    const selected=rows.slice(0,n),equipped=weapons.slice(0,w);
+    const score=m.luck(selected,equipped);
+    const count=(c,i)=>c==='limited'?'M'+Math.min(i-1,6)+(i>7?'超':''):'W'+Math.min(i,5)+(i>5?'超':'');
+    function stages(c,list,chosen){
+      return list.map((r,i)=>`<option value="${i+1}" ${i+1===chosen?'selected':''}>${count(c,i+1)}（${i+1}回）</option>`).join('');
+    }
+    function line(c,list){
+      if(!list.length)return '';
+      const sum=list.reduce((v,r)=>v+r.cost,0);
+      return `<div class="of-part">${icon(c,list[0])}<div><b>${esc(list[0].name)}</b> · ${count(c,list.length)}
+        <small>${list.length>1?list.map(r=>r.cost).join(' + ')+' ＝ ':''}${sum}連</small></div>
+        ${grade({grade:m.grade(c,sum/list.length)})}</div>`;
+    }
+    panel.innerHTML=`<div class="of-head"><h3>キャラ別の総合運</h3><small>PU実質連数 · 暫定評価</small></div>
+      <div class="of-choose"><label>限定キャラ<select id="ofAgent">${Array.from(agents,([id,list])=>`<option value="${id}" ${id===focusAgent?'selected':''}>${esc(list[0].name)} · ${list.length}回</option>`).join('')}</select></label>
+      <label>何凸まで<select id="ofCopies">${stages('limited',rows,n)}</select></label></div>
+      <div class="of-choose"><label>モチーフ音動機<select id="ofWeapon"><option value="0">未指定・未取得</option>${Array.from(engines,([id,list])=>`<option value="${id}" ${id===display.values[key]?'selected':''}>${esc(list[0].name)} · ${list.length}回</option>`).join('')}</select></label>
+      <label>重ね数<select id="ofRefine" ${weapons.length?'':'disabled'}><option value="0">含めない</option>${stages('engine',weapons,w)}</select></label></div>
+      <div class="of-verdict" aria-live="polite"><div><small>${w?'キャラ＋音動機':'キャラのみ'} · すり抜け ${score.losses}回込み</small>
+        <strong>${format(score.total)}連</strong></div>${grade(score)}</div>
+      ${line('limited',selected)}${line('engine',equipped)}
+      <details><summary>各凸までの累計と評価基準</summary>
+      <p>指定した音動機${w}回分を各段階に加算。PUで獲得した順に数え、配布・常設・すり抜けでの入手は凸数に含めません。M・Wは比較用の目安です。</p>
+      ${rows.map((r,i)=>{const step=m.luck(rows.slice(0,i+1),equipped);return `<div class="of-step"><b>${count('limited',i+1)}${w?' ＋ W'+w:''}</b><span>${step.a} ＋ ${step.b} ＝ ${step.total}連</span>${grade(step)}</div>`}).join('')}
+      <p>各PUの直前のすり抜けを含め、限定と音動機それぞれの6段階の上限を獲得数分足して比較します。今回の境界は ${score.grade.limits.join(' / ')} 連。確率順位ではありません。</p></details>
+      <small>音動機の対応をキャラ別に保存します。表示範囲は選び直すと全獲得分に戻ります。</small>`;
+    const redraw=()=>{luckView(a,b);refreshIcons()};
+    el('Agent').onchange=()=>{focusAgent=+el('Agent').value;agentLimit=0;engineLimit=-1;redraw()};
+    el('Copies').onchange=()=>{agentLimit=+el('Copies').value;redraw()};
+    el('Refine').onchange=()=>{engineLimit=+el('Refine').value;redraw()};
+    el('Weapon').onchange=()=>{
+      const id=+el('Weapon').value;
+      if(!id||engines.has(id))display.edit({[key]:id});
+      engineLimit=-1;redraw();
+    };
+  }
   function render(){
     const doc=store.values.snapshot;
     const body=el('Body');
@@ -281,6 +437,7 @@ function setupOfficial(plan,storage,manual){
     const dup=matches(doc);
     body.innerHTML=`<div class="of-summary"><div>生涯・2種合計<strong>${format(channels.limited.total+channels.engine.total)}連</strong></div>
       <div>S級<strong>${format(channels.limited.s+channels.engine.s)}件</strong></div><div>PU<strong>${format(channels.limited.up+channels.engine.up)}件</strong></div></div>
+      <div id="ofLuck"></div>
       <div class="of-tabs">${m.keys.map(c=>`<button data-channel="${c}" aria-pressed="${c===channel}">${m.labels[c]}</button>`).join('')}</div>
       <p>${format(d.total)}連 ／ S級 ${d.s}件 ／ PU ${d.up}件 ／ すり抜け ${d.s-d.up}件</p>
       <div class="of-summary"><div>S消化<strong>${d.pity} / ${d.max}</strong></div><div>通常枠勝率<strong>${pct(wins,normal)}</strong></div>
@@ -295,12 +452,14 @@ function setupOfficial(plan,storage,manual){
       <button id="ofCompare">凸計画との差分を確認</button>
       <p>手入力・画像との一致候補 ${dup.size}件。公式統計と手入力は別集計です。</p>`;
     for(const button of body.querySelectorAll('[data-channel]'))button.onclick=()=>{channel=button.dataset.channel;limit=6;render()};
+    luckView(a.pu,b.pu);
     pair(a.pu,b.pu);
     function draw(){
       const list=order==='recent'?[...rows].reverse():[...pu].sort((x,y)=>(order==='best'?1:-1)*(x.cost-y.cost)||x.sort-y.sort);
       el('Rows').innerHTML=list.slice(0,limit).map((r,i)=>(order==='recent'?'':'<small>第'+(i+1)+'位</small>')+
         card(channel,r,rows.indexOf(r)+1,dup)).join('')+(list.length>limit?'<button id="ofMore">さらに表示</button>':'')+
         (!list.length?'<p>この条件の獲得記録はありません。</p>':'');
+      refreshIcons();
       if(el('More'))el('More').onclick=()=>{limit+=20;draw()};
     }
     el('Order').value=order;el('Order').onchange=()=>{order=el('Order').value;limit=6;draw()};
@@ -341,10 +500,14 @@ function setupOfficial(plan,storage,manual){
     };
   }
   window.zzzOfficial=Object.freeze({receive,destination});
-  store.open(null);
+  store.open(null);display.open(null);
   document.querySelector('nav a[href="#pulls"]').addEventListener('click',render);
-  return {open,failure:()=>{synced=false;store.failure()},async sync(client,id,current){
+  return {open,dirty:display.dirty,failure:()=>{synced=false;store.failure();display.failure()},async sync(client,id,current){
     await store.sync(client,id,current);
-    if(current()&&id===owner)synced=true;
+    if(!current()||id!==owner)return;
+    synced=true;
+    if(store.values.snapshot||display.dirty()){
+      try{await display.sync(client,id,current)}catch{if(current())display.failure()}
+    }
   }};
 }

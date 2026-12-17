@@ -41,6 +41,31 @@ if(require.main===module){
   const b=model.analyze('engine',snapshot.channels.engine);
   assert.deepEqual(b.rows.slice(0,2).map(r=>[r.id,r.up]),[[501,false],[501,true]]);
   assert.equal(b.pu[0].cost,33);
+  const agents=model.byItem(a.rows),engines=model.byItem(b.rows);
+  assert.equal(agents.get(302).length,2);
+  assert.equal(engines.get(501).length,1);
+  const full=model.luck(agents.get(302),engines.get(501));
+  assert.deepEqual([full.a,full.b,full.total,full.losses],[115,33,148,2]);
+  assert.deepEqual(full.grade.limits,[85,170,230,310,400]);
+  assert.equal(full.grade.label,'幸運');
+  assert.equal(model.luck(agents.get(302).slice(0,1)).total,71);
+  assert.equal(model.luck([]).grade,null);
+  assert.equal(model.luck([{cost:30,losses:[]}],[{cost:25,losses:[]}]).grade.i,0);
+  assert.equal(model.luck([{cost:31,losses:[]}],[{cost:25,losses:[]}]).grade.i,1);
+  assert.equal(model.validDisplay('pair:302',501),true);
+  assert.equal(model.validDisplay('pair:302','501'),false);
+  assert.equal(model.validDisplay('icon:engine:501','data:image/svg+xml,abc'),false);
+  const withIcon=example(),engine=withIcon[3].data.list[0].cur_records[0];
+  const cdn='https://act-webstatic.hoyoverse.com/',path='darkmatter/nap/prod_gf_cn/test/demo.png';
+  for(const url of [cdn+path+'?x=1',cdn+'../test.png',cdn+path+'.svg','https://example.invalid/'+path,cdn+'unrelated/a.png',null,{}]){
+    engine.icon=url;
+    assert.deepEqual(load(withIcon,snapshot).icons,{});
+  }
+  engine.icon=cdn+path;
+  const backfill=load(withIcon,snapshot);
+  assert.deepEqual(backfill.icons,{'icon:engine:501':path});
+  assert.equal(backfill.changed,false);
+  assert.deepEqual(backfill.snapshot,snapshot);
   assert.equal(model.analyze('limited',next.snapshot.channels.limited).sure,true);
   assert.notEqual(model.grade('limited',27).i,model.grade('engine',27).i);
   const first=snapshot.channels.limited.rows[0];

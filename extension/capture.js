@@ -3,6 +3,14 @@
   if(window!==top||location.origin!=='https://act.hoyolab.com'||location.pathname!=='/zzz/event/gacha-record/index.html')return {error:'page'};
   const types=['GACHA_TYPE_CHARACTER_UP','GACHA_TYPE_WEAPON_UP'];
   const wallets=['GACHA_TICKET_TYPE_POLYCHROME','GACHA_TICKET_TYPE_ENCRYPTED_MASTER_TAPE'];
+  // 公式の静的画像だけを対象にする。クエリ、署名、アカウント情報は受け付けない。
+  const asset=v=>typeof v==='string'&&v.length<=300&&
+    /^(?:game_record\/zzzv2|darkmatter\/nap\/prod_[a-z_]+)\/(?:[a-zA-Z0-9_-]+\/){1,5}[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*\.(?:png|webp|jpe?g)$/.test(v);
+  const pathOf=v=>{
+    const cdn='https://act-webstatic.hoyoverse.com/';
+    const path=typeof v==='string'&&v.startsWith(cdn)?v.slice(cdn.length):'';
+    return asset(path)?path:'';
+  };
   const delay=()=>new Promise(resolve=>setTimeout(resolve,100));
   const deadline=Date.now()+90000;
   const wait=async(check,ms=15000)=>{
@@ -71,7 +79,12 @@
         for(const pool of part.list||[]){
           if(pool.gacha_type!==type||['GACHA_STATE_NOT_START',3,'3'].includes(pool.gacha_state))continue;
           const cur_records=(pool.cur_records||[]).filter(r=>r.item_id!=='0'&&r.item_id!==0)
-            .map(r=>pick(r,['item_id','name','rarity','is_up','count','sort','record_time']));
+            .map(r=>{
+              const record=pick(r,['item_id','name','rarity','is_up','count','sort','record_time']);
+              const path=pathOf(r.icon);
+              if(path)record.icon_path=path;
+              return record;
+            });
           if(cur_records.length)list.push({...pick(pool,['gacha_type','version']),cur_records});
         }
       }
