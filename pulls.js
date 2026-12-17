@@ -486,7 +486,7 @@ function setupPulls(plan,storage){
     render();
   });
   store.open(null);
-  return {open:store.open,dirty:store.dirty,failure:store.failure,async sync(...args){await store.sync(...args);if(lastPlan!==plan.values)render()}};
+  return {records:()=>store.values,open:store.open,dirty:store.dirty,failure:store.failure,async sync(...args){await store.sync(...args);if(lastPlan!==plan.values)render()}};
 }
 
 if(typeof module!=='undefined')module.exports={pullModel,pullCandidates};

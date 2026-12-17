@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "ZZZ Personal Archive 変調取り込み",
+  "description": "公式の変調統計ページを開いて押すと、独占と音動機の統計を本人のWikiへ取り込みます。",
+  "version": "1.0.0",
+  "minimum_chrome_version": "106",
+  "action": {"default_title": "公式変調統計からWikiへ取り込む"},
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://chillitsuki.github.io/*"],
+  "background": {"service_worker": "background.js"}
+}
