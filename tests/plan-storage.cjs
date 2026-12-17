@@ -102,6 +102,18 @@ async function run(){
     bad.store.edit({Poly:1});assert.equal(bad.cache.get(row+':guest'),raw);
     assert.match(bad.status(),/読み込めません/);
   }
+  // 反映後に応答だけが失われても、古いプレビューは再度書き込めない。
+  retry.store.edit({Residual:10});await retry.send();
+  const stale=retry.store.values,key='receipt:'+randomUUID();
+  const patch={Residual:18,[key]:{rev:randomUUID(),fields:[['Residual',10,18]]}};
+  afterWrite=()=>{afterWrite=null;throw Error('response lost')};
+  await assert.rejects(retry.store.apply(stale,patch,()=>true));
+  await assert.rejects(retry.store.apply(stale,patch,()=>true));
+  await retry.send();assert.equal(retry.store.values.Residual,18);
+  assert.equal(retry.store.values[key].rev,patch[key].rev);
+  retry.store.edit({},true);await retry.send();
+  assert.equal(saved().Residual,undefined);
+  assert.equal(saved()[key].rev,patch[key].rev);
   remote.set('alpha',{v:2});retry.store.edit({Tapes:2});
   await assert.rejects(retry.send());assert.deepEqual(remote.get('alpha'),{v:2});assert.ok(retry.store.dirty());
   console.log('Plan storage: guest, validation, conflict retries, in-flight edits, account switch, reset and corruption OK');
