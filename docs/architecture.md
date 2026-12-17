@@ -1,4 +1,4 @@
-# アーキテクチャ — v2.15
+# アーキテクチャ — v2.17
 
 ## 配信と構成
 GitHub Pages の main/root にある静的 HTML。ビルド工程なし。UI、CSS、JS、攻略データ、画像の大半が index.html 内にある。favicon は icon.svg。サーバー側の個人データ保存には Supabase を使用。
@@ -39,10 +39,17 @@ RLS: authenticated の SELECT / INSERT / UPDATE / DELETE を auth.uid() = user_i
 | robin | zzz-v2-robin | 10 |
 | qingyi | zzz-v2-qingyi | 11 |
 | koleda | zzz-v2-koleda | 13 |
+| nekomata | zzz-v2-nekomata | 10 |
+| caesar | zzz-v2-caesar | 8 |
+| lucy | zzz-v2-lucy | 8 |
+| rina | zzz-v2-rina | 8 |
+| nicole | zzz-v2-nicole | 8 |
 | daily | zzz-v2-dailyYYYY-MM-DD | 5 |
 | weekly | zzz-v2-weeklyYYYY-MM-DD | 6 |
 
 既存キーの改名や配列順の変更は不可（移行を設計した場合を除く）。period(false) は UTC 時刻+4時間の日付、すなわち JST 05:00 境界。period(true) はその週の月曜日。端末時計に依存する。tasks() は30秒おきの日付変化判定でも再描画する。
+
+v2.16 から猫又軸の5人は `nekoAgents` に育成・戦闘ガイドと checks をまとめ、初期描画前に `lists` と `agentGuides` に加える。既存のキャラID・チェック順は不変。チームの共通手順は `nekoTeam` で各カードに組み込み、支援役ごとの差分を渡す。新しい5人のマークはインライン SVG。厳選の対象は引き続き `judgeAgents` から決める。
 
 ## 現行同期
 1. チェック操作で localStorage に保存し、cloudChange がログイン中の変更をインデックス単位でキューへ記録。
@@ -59,14 +66,22 @@ RLS: authenticated の SELECT / INSERT / UPDATE / DELETE を auth.uid() = user_i
 - 交換部位を外した値を起点に候補のメインとサブを加える。比較用の現装備値は差分にだけ使う。サンブリンガーの表示値への変換反映は未確認のため切替式。セットの増減・音動機・他のバフは自動加算しない。STRの支援数値は参考表示のみ。
 - ゲストと各ユーザーの端末保存を分離。端末キーは `zzz-profile-v1-<キャラID>:<ユーザーIDまたはguest>`。保存操作でキャラ単位に記録し、ゲストの記録は自動送信しない。部位別の値は base1〜6、old1〜6、cd1〜6。未入力と0を区別する。
 - ログイン時は既存 wiki_progress の `zzz-profile-v1-<キャラID>` に `{version:1,profile:{…}}` を保存。新規テーブル・権限変更なし。変更なしで行を作らない。端末の保留識別子が送信時と一致する場合のみ保留を解除する。異なる端末で同じキャラを同時保存すると後の書き込みが優先される。
-- 既存のチェック6キーとバックアップ形式は維持。プロフィールは進捗JSONの対象外。判定テストはリポジトリ直下で `node tests/judge.cjs`。
+- `syncKeys()` はガイドのIDと当日・当週の計11キー。従来の6キーとバックアップ形式を維持し、復元時は存在するキーだけを反映。プロフィールは進捗JSONの対象外。判定テストはリポジトリ直下で `node tests/judge.cjs`。
 - 照合資料（2026-12-14） [ディスク数値](https://wikiwiki.jp/zenless/ドライバディスク)・[サンブリンガー](https://gamewith.jp/zenless/560579)・[ロビンの特殊スキル](https://wikiwiki.jp/zenless/ロビン)・[紅き翼](https://gamewith.jp/zenless/590095)・[クレタの覚醒](https://zzz.gachabase.net/agents/1101/koleda/release/3.2.0/18761130?lang=ja)・[支援の段階](https://pity.gg/zenless-zone-zero/characters/koleda-belobog/guide)。
 
 ## 交換コード（v2.15）
 
 - [公開一覧と日次更新](redeem-codes.md) は独立した JSON。起動・再読込・オンライン復帰時に取得。検証に成功した一覧だけを `zzz-code-catalog-v1` に保存する。取得失敗時は前回分を明示して維持する。ページ本体のオフライン起動は保証しない。
-- 個人の交換記録は `zzz-code-claims-v1:<uid>`、ゲストは末尾が `guest`。コードIDごとに claimed と送信保留中のみ pending を持つ。ログイン・ログアウト時に記録を切り替え、ゲスト分の自動移行はしない。従来の進捗 JSON（6キー）の対象外。
+- 個人の交換記録は `zzz-code-claims-v1:<uid>`、ゲストは末尾が `guest`。コードIDごとに claimed と送信保留中のみ pending を持つ。ログイン・ログアウト時に記録を切り替え、ゲスト分の自動移行はしない。進捗 JSON の対象外。
 - 同期は既存処理の末尾で wiki_progress をユーザーと `zzz-code-v1-<id>` で取得（最大50件ずつ）。変更した行だけを `{"version":1,"claimed":true}` または false の形で upsert。解除も同期する。認証セッションの世代と操作トークンを確認して保留を解除する。保留中のログアウトは抑止し、復帰後に再送する。同一IDの競合は最後に書き込まれた値が残る。DB・RLS の変更なし。
+
+## 独占チャンネルの凸計画（v2.17）
+
+- `signalModel()` は独立した単発シミュレーション。画面側の `setupSignalPlan()` が描画フレームごとに分割して30,000試行を実行する。設定変更・中止で実行予約と結果を破棄。名前、所持数、通貨はメモリ内だけで扱い、ストレージや同期には渡さない。リンクは対象名だけを設定する。
+- 各試行は対象、S指定6枠、A級PU2枠、非PUのA級11枠の順に所持数を初期化。1連の前に交換できる余波を20ずつ使い、排出後に重複報酬を加算する。該当PUを引いた時点の累積値を各Mで記録するため、最後の還元はその目標の節約分に入らない。全交換、設定どおり、温存を同一の乱数列で比較する。
+- S級の推定式は74連目から毎回＋6ポイント、90連で確定。A級はS以外の条件下で基礎率を補正し、10連保証時はS優先。SでA級以上の連続未排出回数を戻すが、A級PU確定は消費しない。A級の候補13名、補正、均等配分は簡易モデル。出典・確認日は画面の「確率・余波の仕組みと出典」に記載。
+- 返還を含めない上限は必要PU数 k が正なら 180k − 天井進捗 − 確定時90。k が0なら0。必要連数の百分位は昇順の累積分布から切り上げ順位で求める。追加ポリクロームは手持ち連数を引いた不足分×160から端数を引き、0未満を切り上げる。
+- `node tests/signals.cjs` で保証・還元・再現性・単調性と、還元なしの分布を独立した確率計算と照合する。
 
 ## 検証済み / 未検証
 - v2.5 時点でユーザーが PC/iPhone の双方向同期を確認。v2.9/2.10 の追加項目について同じ範囲の実機テストは未確認。
