@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "sources": {
     "feed": {
       "name": "GachaFeed",
@@ -46,6 +46,41 @@
       "name": "公式 HoYoLAB：Ver.3.4 Highlights Recap",
       "type": "official",
       "url": "https://www.hoyolab.com/article/47600285"
+    },
+    "sponsor-1216": {
+      "name": "みけねこch（12/16・HoYoverse提供）",
+      "type": "community",
+      "url": "https://www.youtube.com/watch?v=Ue1NmQCpU3o"
+    },
+    "flamelitt-1217": {
+      "name": "FlameLitt（12/17・配信概要欄の紹介）",
+      "type": "guide",
+      "url": "https://flamelitt.com/articles/zzz-meguru-stream-k4sen-board-game-raid-dec-18/"
+    },
+    "hoyofair-x-mirror": {
+      "name": "HoYoFair公式X 12/5（転載表示）",
+      "type": "community",
+      "url": "https://nitter.cf/HoYoFair_0/status/2129199106312798233"
+    },
+    "lab-na-1206": {
+      "name": "HoYoLAB 北米限定報告（12/6）",
+      "type": "community",
+      "url": "https://www.hoyolab.com/article/47698692"
+    },
+    "zenlesscodes": {
+      "name": "ZenlessCodes",
+      "type": "guide",
+      "url": "https://zenlesscodes.com/"
+    },
+    "lab-region-1202": {
+      "name": "HoYoLAB 12/2 地域限定報告",
+      "type": "community",
+      "url": "https://www.hoyolab.com/article/47628299"
+    },
+    "reddit-region-1202": {
+      "name": "Reddit 12/2 使用上限到達報告",
+      "type": "community",
+      "url": "https://www.reddit.com/r/ZZZ_Official/comments/1yb0ug7/new_codes_agentvrelease34_3bringer1202_links_in/"
     }
   },
   "codes": [
@@ -75,18 +110,20 @@
       "region": "global",
       "status": "reported",
       "firstSeen": "2026-11-20",
-      "checked": "2026-12-16",
+      "checked": "2026-12-18",
       "expires": null,
       "poly": 60,
       "denny": 6666,
       "items": [],
       "group": "sunbringer34",
-      "note": "同じ報酬枠とのユーザー報告あり。片方のみ合計に含めます。",
+      "note": "HoYoverse提供の12月16日配信概要欄と12月17日の配信紹介で、2027年1月12日まで有効との告知を確認。失効時刻・タイムゾーンは未公表のためJSTの確定時刻は未設定。RETURN2ZZZと同じ報酬枠とのユーザー報告があり、片方のみ合計に含めます。",
       "sources": [
         "feed",
         "kits",
         "lab",
-        "dude"
+        "dude",
+        "sponsor-1216",
+        "flamelitt-1217"
       ]
     },
     {
@@ -221,36 +258,42 @@
       "id": "sunbringercombat34",
       "code": "SUNBRINGERCOMBAT34",
       "region": "America",
-      "status": "unverified",
-      "firstSeen": null,
-      "checked": "2026-12-16",
+      "status": "reported",
+      "firstSeen": "2026-12-05",
+      "checked": "2026-12-18",
       "expires": null,
       "poly": 50,
       "denny": 0,
       "items": [],
       "group": null,
-      "note": "対象サーバーは攻略サイトの報告に基づきます。Asiaの集計対象外です。",
+      "note": "12月5日のHoYoFair公式X投稿を転載表示で確認（X原文は直接取得できず）。America限定・50ポリクロームは攻略資料とHoYoLAB一般投稿による有効報告。期限は未公表。Asiaの集計対象外です。",
       "sources": [
         "dude",
-        "icy"
+        "icy",
+        "hoyofair-x-mirror",
+        "lab-na-1206",
+        "zenlesscodes"
       ]
     },
     {
       "id": "agentvrelease34",
       "code": "AGENTVRELEASE34",
       "region": "Europe",
-      "status": "unverified",
-      "firstSeen": null,
-      "checked": "2026-12-16",
+      "status": "conflict",
+      "firstSeen": "2026-12-02",
+      "checked": "2026-12-18",
       "expires": null,
       "poly": 30,
       "denny": 0,
       "items": [],
       "group": null,
-      "note": "対象サーバーは攻略サイトの報告に基づきます。Asiaの集計対象外です。",
+      "note": "Europe限定。12月2日のユーザー投稿で使用上限到達を報告、ZenlessCodesも終了一覧に掲載。一方、Icy Veinsなどは有効一覧に掲載しており情報不一致。失効時刻は未公表。Asiaの集計対象外です。",
       "sources": [
         "dude",
-        "icy"
+        "icy",
+        "lab-region-1202",
+        "reddit-region-1202",
+        "zenlesscodes"
       ]
     },
     {
