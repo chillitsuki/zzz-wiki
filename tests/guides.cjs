@@ -17,6 +17,17 @@ const {agents,teams,lists,keys,marks}=vm.runInNewContext(data+`
     teams:teamGuides.map(t=>({t,html:teamCard(t)})),lists,keys:syncKeys()})`,
   {period:weekly=>weekly?'2026-12-14':'2026-12-17'});
 assert.equal(Object.keys(marks).length,39);
+// 用途が分かれるセットも、一覧・比較表で画像キーを欠落させない。
+const discData=segment('const sets=', 'const suitable=')+
+  segment('const discThumbs=', 'const agentGuides =')+
+  segment('const discArt=', "document.querySelectorAll('#diskcards article')");
+const discs=vm.runInNewContext(discData+';discThumbs.map((key,i)=>[sets[i][0],gameDisc(key)])');
+assert.equal(discs.length,9);
+assert.equal(new Set(discs.map(([name])=>name)).size,6);
+for(const [name,icon] of discs)assert.ok(icon.includes('data-art="'+name+'"'),name);
+for(const [id,name] of [['sun','星の碑'],['qingyi','紅き翼の夜想曲'],['koleda','紅き翼の夜想曲'],['rina','月光騎士の讃歌'],['nicole','月光騎士の讃歌']]){
+  assert.ok(agents.find(({g})=>g.id===id).html.includes('data-art="'+name+'"'),name);
+}
 assert.equal(new Set(Object.values(marks).map(([,path])=>path)).size,39);
 assert.doesNotMatch(html,/data:image|<img[^>]*src="https?:|(?:act-webstatic|act-upload|fastcdn)\.hoyoverse\.com/i);
 const motifs={sun:'夢幻の黒炎',robin:'流麗なる星々の歌',qingyi:'玉壺青氷',koleda:'燃獄ギア',

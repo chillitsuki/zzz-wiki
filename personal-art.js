@@ -155,7 +155,9 @@
       style.textContent = rules.join('\n');
     }
     remove.hidden = !urls.length;
-    el('artLabel').textContent = urls.length ? '個人画像 · ' + urls.length + '点' : '個人画像を設定';
+    const oldPack = images?.size === 180 && ['星の碑','紅き翼の夜想曲','月光騎士の讃歌'].every(name => !images.has(name));
+    el('artDiscHint').hidden = !oldPack;
+    el('artLabel').textContent = urls.length ? '個人画像 · ' + urls.length + '点' + (oldPack ? '（ディスク画像の更新あり）' : '') : '個人画像を設定';
     el('artSelect').textContent = urls.length ? 'ZIPを入れ替える' : 'ZIPを選択';
   }
   function status(text) { el('artStatus').textContent = text; }
