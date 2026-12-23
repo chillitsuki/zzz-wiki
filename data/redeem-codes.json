@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-18",
+  "updated": "2026-12-23",
   "sources": {
     "feed": {
       "name": "GachaFeed",
@@ -81,6 +81,31 @@
       "name": "Reddit 12/2 使用上限到達報告",
       "type": "community",
       "url": "https://www.reddit.com/r/ZZZ_Official/comments/1yb0ug7/new_codes_agentvrelease34_3bringer1202_links_in/"
+    },
+    "littlejem-1219": {
+      "name": "Littlejem（HoYoverseコラボ動画の概要欄・12/19表示）",
+      "type": "community",
+      "url": "https://www.youtube.com/watch?v=S6T1g9JhuYc"
+    },
+    "lab-bangboo34": {
+      "name": "HoYoLAB 一般投稿（America・Europe限定報告）",
+      "type": "community",
+      "url": "https://www.hoyolab.com/article/47889693"
+    },
+    "voxel-bangboo34": {
+      "name": "VoxelUpdates（新コードと報酬・期限未公表）",
+      "type": "guide",
+      "url": "https://voxelupdates.com/articles/zenless-zone-zero-new-code-sunbringerbangboo34-december-22/"
+    },
+    "lab-combat34-expired": {
+      "name": "HoYoLAB 一般投稿（終了報告）",
+      "type": "community",
+      "url": "https://www.hoyolab.com/article/47700450"
+    },
+    "zenlesscodes-34-history": {
+      "name": "ZenlessCodes Ver.3.4 コード履歴",
+      "type": "guide",
+      "url": "https://zenlesscodes.com/versions/3-4/"
     }
   },
   "codes": [
@@ -258,21 +283,23 @@
       "id": "sunbringercombat34",
       "code": "SUNBRINGERCOMBAT34",
       "region": "America",
-      "status": "reported",
+      "status": "conflict",
       "firstSeen": "2026-12-05",
-      "checked": "2026-12-18",
+      "checked": "2026-12-23",
       "expires": null,
       "poly": 50,
       "denny": 0,
       "items": [],
       "group": null,
-      "note": "12月5日のHoYoFair公式X投稿を転載表示で確認（X原文は直接取得できず）。America限定・50ポリクロームは攻略資料とHoYoLAB一般投稿による有効報告。期限は未公表。Asiaの集計対象外です。",
+      "note": "12月5日のHoYoFair公式X投稿を転載表示で確認（X原文は直接取得できず）。America限定・50ポリクロームは攻略資料とHoYoLAB一般投稿による有効報告。期限は未公表。Asiaの集計対象外です。 12月20日終了とZenlessCodesの履歴に記載され、HoYoLAB一般投稿でも終了報告あり。一方、他の攻略資料には有効表示が残っているため情報不一致に変更。失効時刻・タイムゾーンは未公表。",
       "sources": [
         "dude",
         "icy",
         "hoyofair-x-mirror",
         "lab-na-1206",
-        "zenlesscodes"
+        "zenlesscodes",
+        "lab-combat34-expired",
+        "zenlesscodes-34-history"
       ]
     },
     {
@@ -348,6 +375,27 @@
       "sources": [
         "feed",
         "dude"
+      ]
+    },
+    {
+      "id": "sunbringerbangboo34",
+      "code": "SUNBRINGERBANGBOO34",
+      "region": "unknown",
+      "status": "reported",
+      "firstSeen": null,
+      "checked": "2026-12-23",
+      "expires": null,
+      "poly": 50,
+      "denny": 0,
+      "items": [],
+      "group": null,
+      "note": "HoYoverseコラボのLittlejem動画概要欄に掲載（公開日表示12月19日、初報のJST日付は確認不能）。ZenlessCodesは12月21日追加・Europe有効報告、HoYoLAB一般投稿はAmerica・Europe限定と報告。複数地域専用の区分がないため地域未確認として登録し、Asia・全地域共通の合計には含めない。Asiaでの有効報告なし。期限未公表。共有報酬枠の報告なし。公式X原文は取得できず、実際の引換は未実施。",
+      "sources": [
+        "littlejem-1219",
+        "lab-bangboo34",
+        "zenlesscodes",
+        "zenlesscodes-34-history",
+        "voxel-bangboo34"
       ]
     }
   ]
