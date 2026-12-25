@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "sources": {
     "feed": {
       "name": "GachaFeed",
@@ -106,6 +106,11 @@
       "name": "ZenlessCodes Ver.3.4 コード履歴",
       "type": "guide",
       "url": "https://zenlesscodes.com/versions/3-4/"
+    },
+    "zzz-jp-x-1201-mirror": {
+      "name": "ゼンゼロ公式X 12/1（転載表示）",
+      "type": "community",
+      "url": "https://www.xitter.cf/ZZZ_JP/status/2127744013969342975"
     }
   },
   "codes": [
@@ -262,21 +267,23 @@
       "id": "3bringer1202",
       "code": "3BRINGER1202",
       "region": "Asia",
-      "status": "conflict",
+      "status": "expired",
       "firstSeen": "2026-12-01",
-      "checked": "2026-12-16",
-      "expires": null,
+      "checked": "2026-12-25",
+      "expires": "2026-12-03T00:59:59+09:00",
       "poly": 120,
       "denny": 0,
       "items": [],
       "group": null,
-      "note": "12月3日 00:59:59（JST）で終了との投稿がある一方、Icy Veins は有効一覧に掲載。期限切れの可能性が高く、合計対象外です。",
+      "note": "12/1の公式X投稿の転載（公式原文は直接取得できず）で交換期限を確認：12/2 24:59:59 JST＝12/3 00:59:59 JST。HoYoLAB一般投稿・GachaFeed・ZenlessCodesの終了報告とも一致。12/24更新のIcy Veinsの有効一覧からも削除され、再有効化の報告は確認できません。合計対象外です。",
       "sources": [
         "jp",
         "feed",
         "kits",
         "icy",
-        "dude"
+        "dude",
+        "zzz-jp-x-1201-mirror",
+        "zenlesscodes"
       ]
     },
     {
