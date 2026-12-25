@@ -30,11 +30,11 @@ for(const [id,name] of [['sun','星の碑'],['qingyi','紅き翼の夜想曲'],[
 }
 assert.equal(new Set(Object.values(marks).map(([,path])=>path)).size,40);
 assert.doesNotMatch(html,/data:image|<img[^>]*src="https?:|(?:act-webstatic|act-upload|fastcdn)\.hoyoverse\.com/i);
-const motifs={alice:'十面百錬の星',sun:'夢幻の黒炎',robin:'流麗なる星々の歌',qingyi:'玉壺青氷',koleda:'燃獄ギア',
+const motifs={ellen:'ディープシー・ビジター',lycaon:'拘縛されし者',alice:'十面百錬の星',sun:'夢幻の黒炎',robin:'流麗なる星々の歌',qingyi:'玉壺青氷',koleda:'燃獄ギア',
   nekomata:'鋼の肉球',caesar:'猛進するキバ',lucy:'喧嘩腰のボンバルダム',rina:'啜り泣くゆりかご',nicole:'ザ・ボールト'};
 const ids=new Set(agents.map(({g})=>g.id));
 assert.equal(ids.size,agents.length);
-const expected={alice:26,sun:10,robin:10,qingyi:11,koleda:13,nekomata:10,caesar:8,lucy:8,rina:8,nicole:8};
+const expected={alice:26,sun:10,robin:10,qingyi:11,koleda:13,nekomata:10,caesar:8,lucy:8,rina:11,nicole:8,ellen:16,lycaon:14};
 for(const [id,count] of Object.entries(expected)){
   assert.ok(ids.has(id));
   assert.equal(lists[id].length,count);
@@ -43,6 +43,11 @@ for(const [id,count] of Object.entries(expected)){
 assert.deepEqual(Array.from(agents.find(({g})=>g.id==='alice').g.materials),['異常','ルーラー','狂信の塊','奇怪なる毒刃','物理']);
 for(const term of ['累計9個','累計60個','特化物理チップ ×76','2,130,000','追加174個','3,705,000','エーテル助剤 ×144']){
   assert.ok(lists.alice.some(label=>label.includes(term)),term);
+}
+assert.deepEqual(Array.from(lists.rina).slice(0,8),['キャラLv.60','音動機Lv.60','コアF','支援4＋パファー2','5番貫通率','6番エネルギー自動回復','ディスク全Lv.15','コアの貫通率支援量を確認']);
+for(const id of ['ellen','lycaon']){
+  const card=agents.find(({g})=>g.id===id).html;
+  for(const name of ['氷','基礎氷結チップ','上級氷結チップ','特化氷結チップ',motifs[id]])assert.ok(card.includes('data-art="'+name+'"'),name);
 }
 assert.equal(new Set(keys).size,keys.length);
 assert.ok(keys.includes('zzz-v2-daily2026-12-17')&&keys.includes('zzz-v2-weekly2026-12-14'));
@@ -66,7 +71,7 @@ for(const {g,html:card} of agents){
   }
 }
 assert.equal(teams.map(({t})=>t.members.map(m=>m[0]).join('/')).join(','),
-  'robin/sun/qingyi,robin/sun/koleda,nekomata/caesar/lucy,nekomata/caesar/rina,nekomata/caesar/nicole');
+  'robin/sun/qingyi,robin/sun/koleda,nekomata/caesar/lucy,nekomata/caesar/rina,nekomata/caesar/nicole,ellen/lycaon/rina');
 for(const {t,html:card} of teams){
   assert.doesNotMatch(card,/undefined|\[object Object\]/);
   assert.equal((card.match(/class="game-thumb archive-badge"/g)||[]).length,3);
