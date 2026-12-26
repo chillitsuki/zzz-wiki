@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "sources": {
     "feed": {
       "name": "GachaFeed",
@@ -88,7 +88,7 @@
       "url": "https://www.youtube.com/watch?v=S6T1g9JhuYc"
     },
     "lab-bangboo34": {
-      "name": "HoYoLAB 一般投稿（America・Europe限定報告）",
+      "name": "HoYoLAB 一般投稿（America・Europe限定／使用上限到達報告）",
       "type": "community",
       "url": "https://www.hoyolab.com/article/47889693"
     },
@@ -388,21 +388,22 @@
       "id": "sunbringerbangboo34",
       "code": "SUNBRINGERBANGBOO34",
       "region": "unknown",
-      "status": "reported",
+      "status": "conflict",
       "firstSeen": null,
-      "checked": "2026-12-23",
+      "checked": "2026-12-26",
       "expires": null,
       "poly": 50,
       "denny": 0,
       "items": [],
       "group": null,
-      "note": "HoYoverseコラボのLittlejem動画概要欄に掲載（公開日表示12月19日、初報のJST日付は確認不能）。ZenlessCodesは12月21日追加・Europe有効報告、HoYoLAB一般投稿はAmerica・Europe限定と報告。複数地域専用の区分がないため地域未確認として登録し、Asia・全地域共通の合計には含めない。Asiaでの有効報告なし。期限未公表。共有報酬枠の報告なし。公式X原文は取得できず、実際の引換は未実施。",
+      "note": "HoYoverseコラボのLittlejem動画概要欄に掲載（公開日表示12月19日、初報のJST日付は確認不能）。America・Europe限定とHoYoLAB一般投稿、ZenlessCodes、Icy Veinsが報告。複数地域専用の区分がないため地域未確認として登録し、Asia・全地域共通の合計には含めません。12月26日の照合で既掲載のHoYoLAB一般投稿が使用上限到達・終了報告に変更されていることを確認。一方、ZenlessCodes・Icy Veinsには有効表示が残るため情報不一致とします。期限・上限到達時刻は未公表。共有報酬枠の報告なし。実際の引換は未実施。",
       "sources": [
         "littlejem-1219",
         "lab-bangboo34",
         "zenlesscodes",
         "zenlesscodes-34-history",
-        "voxel-bangboo34"
+        "voxel-bangboo34",
+        "icy"
       ]
     }
   ]
