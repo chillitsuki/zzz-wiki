@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "sources": {
     "feed": {
       "name": "GachaFeed",
@@ -111,6 +111,36 @@
       "name": "ゼンゼロ公式X 12/1（転載表示）",
       "type": "community",
       "url": "https://www.xitter.cf/ZZZ_JP/status/2127744013969342975"
+    },
+    "official-sea-1227": {
+      "name": "公式 HoYoLAB：SEA年末カウントダウン・マレーシア（12/27）",
+      "type": "official",
+      "url": "https://www.hoyolab.com/article/47962195"
+    },
+    "sea-x-1227": {
+      "name": "ゼンゼロ英語公式X 12/27（転載で確認・原文直接取得不可）",
+      "type": "official",
+      "url": "https://x.com/ZZZ_EN/status/2137133890791764467"
+    },
+    "sea-x-mirror": {
+      "name": "ゼンゼロ英語公式X 12/27（転載表示）",
+      "type": "community",
+      "url": "https://teapaw.org/ZZZ_EN/status/2137133890791764467"
+    },
+    "feed-sea": {
+      "name": "GachaFeed 英語版（報酬）",
+      "type": "guide",
+      "url": "https://gachafeed.moe/zzz/codes/"
+    },
+    "zenlesscodes-sea": {
+      "name": "ZenlessCodes 中国語版（報酬・欧州サーバー有効報告）",
+      "type": "guide",
+      "url": "https://zenlesscodes.com/zh-cn/"
+    },
+    "gachage-sea": {
+      "name": "Gachage（サーバー適用範囲未確認）",
+      "type": "guide",
+      "url": "https://gachage.win/zzz/codes/"
     }
   },
   "codes": [
@@ -404,6 +434,31 @@
         "zenlesscodes-34-history",
         "voxel-bangboo34",
         "icy"
+      ]
+    },
+    {
+      "id": "seasunbringer",
+      "code": "SEASUNBRINGER",
+      "region": "unknown",
+      "status": "reported",
+      "firstSeen": "2026-12-27",
+      "checked": "2026-12-28",
+      "expires": null,
+      "poly": 0,
+      "denny": 20000,
+      "items": [
+        "音動機用エネルギーモジュール ×1"
+      ],
+      "group": null,
+      "note": "公式HoYoLABと12月27日19:30 JSTの英語公式XのSEA年末企画（マレーシア編）でコード掲載を確認（Xは転載で確認）。公式には報酬・期限・対象サーバーの明記なし。GachaFeedとZenlessCodesの報酬情報が一致。ZenlessCodesは国際版全地域向けと掲載していますが、検証済みと明記しているのはEuropeのみで、Gachage・MMODudeも対象サーバー未確認のため、Asia・全地域共通かは未確認として合計対象外とします。共有報酬枠の報告なし。実際の引換は未実施。",
+      "sources": [
+        "official-sea-1227",
+        "sea-x-1227",
+        "sea-x-mirror",
+        "feed-sea",
+        "zenlesscodes-sea",
+        "gachage-sea",
+        "dude"
       ]
     }
   ]
