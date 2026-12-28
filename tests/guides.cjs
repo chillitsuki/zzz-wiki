@@ -16,19 +16,42 @@ const {agents,teams,lists,keys,marks}=vm.runInNewContext(data+`
   ({agents:agentGuides.map(g=>({g,html:agentPanel(g)})),marks:archiveMarks,
     teams:teamGuides.map(t=>({t,html:teamCard(t)})),lists,keys:syncKeys()})`,
   {period:weekly=>weekly?'2026-12-14':'2026-12-17'});
-assert.equal(Object.keys(marks).length,40);
+assert.equal(Object.keys(marks).length,41);
 // 用途が分かれるセットも、一覧・比較表で画像キーを欠落させない。
 const discData=segment('const sets=', 'const suitable=')+
   segment('const discThumbs=', 'const agentGuides =')+
   segment('const discArt=', "document.querySelectorAll('#diskcards article')");
 const discs=vm.runInNewContext(discData+';discThumbs.map((key,i)=>[sets[i][0],gameDisc(key)])');
-assert.equal(discs.length,9);
-assert.equal(new Set(discs.map(([name])=>name)).size,6);
+assert.equal(discs.length,14);
+assert.equal(new Set(discs.map(([name])=>name)).size,8);
+const d=vm.runInNewContext(discData+segment('const suitable=', 'const mark=')+
+  segment('const stageNames=', 'const discArt=')+segment('const judgeSets =','const fmt=')+
+  segment('const mainFits=','function checkDisc(')+
+  ';({sets,suitable,judgeSets,judgeAgents,stageNames,discThumbs,mainFits})');
+assert.equal(d.suitable.length,discs.length);
+assert.equal(d.judgeSets.length,10);
+assert.deepEqual(Array.from(d.judgeSets.flatMap(s=>s.uses)),Array.from(discs,(_,i)=>i));
+for(const set of d.judgeSets)for(const i of set.uses){
+  assert.equal(set.art,d.discThumbs[i]);
+  assert.equal(set.name,d.sets[i][0]);
+  assert.equal(d.sets[i][5].length,10);
+  if(i>=9)assert.equal(d.stageNames[set.art],'鉄則と暴拳');
+}
+assert.equal(d.sets[9][0],'暁に咲く花');
+assert.equal(d.sets[11][0],'月光騎士の讃歌');
+assert.ok(d.mainFits(d.sets[9],4,'電気属性ダメージ'));
+assert.ok(d.mainFits(d.sets[0],4,'貫通率'));
+assert.ok(d.mainFits(d.sets[11],4,'貫通率'));
+assert.ok(!d.mainFits(d.sets[11],4,'攻撃力%'));
+assert.ok(d.mainFits(d.sets[12],3,'異常マスタリー'));
+assert.ok(d.mainFits(d.sets[13],5,'エネルギー自動回復'));
+assert.ok(d.judgeAgents.robin.two.includes('moon')&&!d.judgeAgents.robin.four.includes('moon'));
+assert.ok(marks['「シード」']);
 for(const [name,icon] of discs)assert.ok(icon.includes('data-art="'+name+'"'),name);
 for(const [id,name] of [['sun','星の碑'],['qingyi','紅き翼の夜想曲'],['koleda','紅き翼の夜想曲'],['rina','月光騎士の讃歌'],['nicole','月光騎士の讃歌']]){
   assert.ok(agents.find(({g})=>g.id===id).html.includes('data-art="'+name+'"'),name);
 }
-assert.equal(new Set(Object.values(marks).map(([,path])=>path)).size,40);
+assert.equal(new Set(Object.values(marks).map(([,path])=>path)).size,41);
 assert.doesNotMatch(html,/data:image|<img[^>]*src="https?:|(?:act-webstatic|act-upload|fastcdn)\.hoyoverse\.com/i);
 const motifs={ellen:'ディープシー・ビジター',lycaon:'拘縛されし者',alice:'十面百錬の星',sun:'夢幻の黒炎',robin:'流麗なる星々の歌',qingyi:'玉壺青氷',koleda:'燃獄ギア',
   nekomata:'鋼の肉球',caesar:'猛進するキバ',lucy:'喧嘩腰のボンバルダム',rina:'啜り泣くゆりかご',nicole:'ザ・ボールト'};
