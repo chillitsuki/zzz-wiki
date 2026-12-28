@@ -34,7 +34,7 @@ const motifs={ellen:'ディープシー・ビジター',lycaon:'拘縛されし�
   nekomata:'鋼の肉球',caesar:'猛進するキバ',lucy:'喧嘩腰のボンバルダム',rina:'啜り泣くゆりかご',nicole:'ザ・ボールト'};
 const ids=new Set(agents.map(({g})=>g.id));
 assert.equal(ids.size,agents.length);
-const expected={alice:26,sun:10,robin:10,qingyi:11,koleda:13,nekomata:10,caesar:8,lucy:8,rina:11,nicole:8,ellen:16,lycaon:14};
+const expected={alice:26,sun:11,robin:11,qingyi:11,koleda:13,nekomata:10,caesar:8,lucy:8,rina:12,nicole:8,ellen:16,lycaon:14};
 for(const [id,count] of Object.entries(expected)){
   assert.ok(ids.has(id));
   assert.equal(lists[id].length,count);
@@ -71,7 +71,15 @@ for(const {g,html:card} of agents){
   }
 }
 assert.equal(teams.map(({t})=>t.members.map(m=>m[0]).join('/')).join(','),
-  'robin/sun/qingyi,robin/sun/koleda,nekomata/caesar/lucy,nekomata/caesar/rina,nekomata/caesar/nicole,ellen/lycaon/rina');
+  'robin/sun/qingyi,robin/sun/koleda,robin/rina/sun,nekomata/caesar/lucy,nekomata/caesar/rina,nekomata/caesar/nicole,ellen/lycaon/rina');
+const supportTeam=teams.find(({t})=>t.title==='サンブリンガー軸（リナ）');
+assert.equal(supportTeam.t.members.map(([id])=>id).join('/'),'robin/rina/sun');
+for(const term of ['128〜129%','70.4%','＋468','26,000','＋1,468','クイック支援','逆交代','M6']){
+  assert.ok(supportTeam.html.includes(term),term);
+}
+for(const [id,previous,last] of [['sun','会心率調整','5番'],['robin','開幕HP26,000目安','アクセント'],['rina','STR1','STR2']]){
+  assert.ok(lists[id].at(-2).startsWith(previous)&&lists[id].at(-1).startsWith(last));
+}
 for(const {t,html:card} of teams){
   assert.doesNotMatch(card,/undefined|\[object Object\]/);
   assert.equal((card.match(/class="game-thumb archive-badge"/g)||[]).length,3);
