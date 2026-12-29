@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "feed": {
       "name": "GachaFeed",
@@ -141,6 +141,31 @@
       "name": "Gachage（サーバー適用範囲未確認）",
       "type": "guide",
       "url": "https://gachage.win/zzz/codes/"
+    },
+    "official-sea-1228": {
+      "name": "公式 HoYoLAB：SEA年末カウントダウン・ベトナム（12/28）",
+      "type": "official",
+      "url": "https://www.hoyolab.com/article/47972081"
+    },
+    "sea-x-1228": {
+      "name": "ゼンゼロ英語公式X 12/28（転載で確認・原文直接取得不可）",
+      "type": "official",
+      "url": "https://x.com/ZZZ_EN/status/2137496279320015359"
+    },
+    "sea-x-1228-mirror": {
+      "name": "ゼンゼロ英語公式X 12/28（転載表示）",
+      "type": "community",
+      "url": "https://teapaw.org/ZZZ_EN/status/2137496279320015359"
+    },
+    "gamewith-codes": {
+      "name": "GameWith（12/28掲載・報酬と期限）",
+      "type": "guide",
+      "url": "https://gamewith.jp/zenless/452252"
+    },
+    "lab-sea-1228": {
+      "name": "HoYoLAB 一般投稿（12/28・報酬）",
+      "type": "community",
+      "url": "https://www.hoyolab.com/article/47967836"
     }
   },
   "codes": [
@@ -420,20 +445,21 @@
       "region": "unknown",
       "status": "conflict",
       "firstSeen": null,
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "expires": null,
       "poly": 50,
       "denny": 0,
       "items": [],
       "group": null,
-      "note": "HoYoverseコラボのLittlejem動画概要欄に掲載（公開日表示12月19日、初報のJST日付は確認不能）。America・Europe限定とHoYoLAB一般投稿、ZenlessCodes、Icy Veinsが報告。複数地域専用の区分がないため地域未確認として登録し、Asia・全地域共通の合計には含めません。12月26日の照合で既掲載のHoYoLAB一般投稿が使用上限到達・終了報告に変更されていることを確認。一方、ZenlessCodes・Icy Veinsには有効表示が残るため情報不一致とします。期限・上限到達時刻は未公表。共有報酬枠の報告なし。実際の引換は未実施。",
+      "note": "HoYoverseコラボのLittlejem動画概要欄に掲載（公開日表示12月19日、初報のJST日付は確認不能）。America・Europe限定とHoYoLAB一般投稿、ZenlessCodes、Icy Veinsが報告。複数地域専用の区分がないため地域未確認として登録し、Asia・全地域共通の合計には含めません。12月26日にHoYoLAB一般投稿の使用上限到達・終了報告を確認。12月29日の照合でZenlessCodesが12月27日終了と記載（掲載日付のタイムゾーン・失効時刻は未公表）。一方、Icy Veinsには有効表示が残り、MMODudeも12月28日付で終了／有効の情報不一致を記載。情報不一致を維持します。公式の期限・上限到達時刻は未公表。共有報酬枠の報告なし。実際の引換は未実施。",
       "sources": [
         "littlejem-1219",
         "lab-bangboo34",
         "zenlesscodes",
         "zenlesscodes-34-history",
         "voxel-bangboo34",
-        "icy"
+        "icy",
+        "dude"
       ]
     },
     {
@@ -442,7 +468,7 @@
       "region": "unknown",
       "status": "reported",
       "firstSeen": "2026-12-27",
-      "checked": "2026-12-28",
+      "checked": "2026-12-29",
       "expires": null,
       "poly": 0,
       "denny": 20000,
@@ -450,7 +476,7 @@
         "音動機用エネルギーモジュール ×1"
       ],
       "group": null,
-      "note": "公式HoYoLABと12月27日19:30 JSTの英語公式XのSEA年末企画（マレーシア編）でコード掲載を確認（Xは転載で確認）。公式には報酬・期限・対象サーバーの明記なし。GachaFeedとZenlessCodesの報酬情報が一致。ZenlessCodesは国際版全地域向けと掲載していますが、検証済みと明記しているのはEuropeのみで、Gachage・MMODudeも対象サーバー未確認のため、Asia・全地域共通かは未確認として合計対象外とします。共有報酬枠の報告なし。実際の引換は未実施。",
+      "note": "公式HoYoLABと英語公式XのSEA年末企画（12月27日19:30 JSTマレーシア編・12月28日19:30 JSTベトナム編、Xは転載で確認）に掲載。ベトナム編は同じコードの再告知で、新規・再有効化の根拠ではありません。公式には報酬・期限・対象サーバーの明記なし。GachaFeed・ZenlessCodes・GameWith・HoYoLAB一般投稿の報酬情報が一致。ZenlessCodesは国際版全地域向けと掲載していますが、検証済みと明記しているのはEuropeのみ。Gachage・MMODudeも対象サーバー未確認のため、Asia・全地域共通かは未確認として合計対象外とします。共有報酬枠の報告なし。実際の引換は未実施。",
       "sources": [
         "official-sea-1227",
         "sea-x-1227",
@@ -458,7 +484,12 @@
         "feed-sea",
         "zenlesscodes-sea",
         "gachage-sea",
-        "dude"
+        "dude",
+        "official-sea-1228",
+        "sea-x-1228",
+        "sea-x-1228-mirror",
+        "gamewith-codes",
+        "lab-sea-1228"
       ]
     }
   ]
