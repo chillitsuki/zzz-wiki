@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "feed": {
       "name": "GachaFeed",
@@ -166,6 +166,21 @@
       "name": "HoYoLAB 一般投稿（12/28・報酬）",
       "type": "community",
       "url": "https://www.hoyolab.com/article/47967836"
+    },
+    "official-sea-1229": {
+      "name": "公式 HoYoLAB：SEA年末企画（12/29）",
+      "type": "official",
+      "url": "https://www.hoyolab.com/article/47982496"
+    },
+    "sea-x-1229": {
+      "name": "ゼンゼロ英語公式X 12/29（転載で確認・原文直接取得不可）",
+      "type": "official",
+      "url": "https://x.com/ZZZ_EN/status/2137858667915432341"
+    },
+    "sea-x-1229-mirror": {
+      "name": "ゼンゼロ英語公式X 12/29（転載表示）",
+      "type": "community",
+      "url": "https://www.nitter.cf/ZZZ_EN/status/2137858667915432341"
     }
   },
   "codes": [
@@ -468,7 +483,7 @@
       "region": "unknown",
       "status": "reported",
       "firstSeen": "2026-12-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "expires": null,
       "poly": 0,
       "denny": 20000,
@@ -476,7 +491,7 @@
         "音動機用エネルギーモジュール ×1"
       ],
       "group": null,
-      "note": "公式HoYoLABと英語公式XのSEA年末企画（12月27日19:30 JSTマレーシア編・12月28日19:30 JSTベトナム編、Xは転載で確認）に掲載。ベトナム編は同じコードの再告知で、新規・再有効化の根拠ではありません。公式には報酬・期限・対象サーバーの明記なし。GachaFeed・ZenlessCodes・GameWith・HoYoLAB一般投稿の報酬情報が一致。ZenlessCodesは国際版全地域向けと掲載していますが、検証済みと明記しているのはEuropeのみ。Gachage・MMODudeも対象サーバー未確認のため、Asia・全地域共通かは未確認として合計対象外とします。共有報酬枠の報告なし。実際の引換は未実施。",
+      "note": "公式HoYoLABと英語公式XのSEA年末企画（12月27日19:30 JSTマレーシア編・12月28日19:30 JSTベトナム編・12月29日19:30 JSTのイラスト投稿、Xは転載で確認）に掲載。28日・29日は同じコードの再告知で、新規・再有効化の根拠ではありません。公式には報酬・期限・対象サーバーの明記なし。GachaFeed・ZenlessCodes・GameWith・HoYoLAB一般投稿の報酬情報が一致。ZenlessCodesは国際版全地域向けと掲載していますが、検証済みと明記しているのはEuropeのみ。Gachage・MMODudeも対象サーバー未確認のため、Asia・全地域共通かは未確認として合計対象外とします。共有報酬枠の報告なし。実際の引換は未実施。",
       "sources": [
         "official-sea-1227",
         "sea-x-1227",
@@ -489,7 +504,10 @@
         "sea-x-1228",
         "sea-x-1228-mirror",
         "gamewith-codes",
-        "lab-sea-1228"
+        "lab-sea-1228",
+        "official-sea-1229",
+        "sea-x-1229",
+        "sea-x-1229-mirror"
       ]
     }
   ]
