@@ -181,6 +181,36 @@
       "name": "ゼンゼロ英語公式X 12/29（転載表示）",
       "type": "community",
       "url": "https://www.nitter.cf/ZZZ_EN/status/2137858667915432341"
+    },
+    "official-35-preview": {
+      "name": "公式：Ver.3.5予告番組のお知らせ（12/25）",
+      "type": "official",
+      "url": "https://zenless.hoyoverse.com/ja-jp/news/168478"
+    },
+    "official-35-lab": {
+      "name": "公式 HoYoLAB：Ver.3.5予告番組告知",
+      "type": "official",
+      "url": "https://www.hoyolab.com/article/47938925"
+    },
+    "official-35-recap-x": {
+      "name": "ゼンゼロ公式X 12/30（期限・転載で確認、原文直接取得不可）",
+      "type": "official",
+      "url": "https://x.com/ZZZ_JP/status/2138251256946647150"
+    },
+    "official-35-recap-mirror": {
+      "name": "ゼンゼロ公式X 12/30（転載表示）",
+      "type": "community",
+      "url": "https://www.nitter.cf/ZZZ_JP/status/2138251256946647150"
+    },
+    "gachafans-35": {
+      "name": "GachaFans（12/30・コード、報酬、期限）",
+      "type": "guide",
+      "url": "https://gachafans.com/zzz/codes"
+    },
+    "beebom-35": {
+      "name": "Beebom（12/30・ディニー数に相違あり）",
+      "type": "guide",
+      "url": "https://beebom.com/zenless-zone-zero-3-5-livestream-codes/"
     }
   },
   "codes": [
@@ -508,6 +538,32 @@
         "official-sea-1229",
         "sea-x-1229",
         "sea-x-1229-mirror"
+      ]
+    },
+    {
+      "id": "withcecilia",
+      "code": "WITHCECILIA",
+      "region": "global",
+      "status": "reported",
+      "firstSeen": "2026-12-30",
+      "checked": "2026-12-30",
+      "expires": "2027-01-02T00:59:59+09:00",
+      "poly": 300,
+      "denny": 30000,
+      "items": [
+        "ベテラン調査員の記録 ×2",
+        "音動機用エネルギーモジュール ×3"
+      ],
+      "group": null,
+      "note": "12月30日20:30 JSTの国際版Ver.3.5予告番組の限定コード。日本語公式Xの情報まとめ（転載表示）で1月1日24:59:59 JSTの期限を確認（1月2日00:59:59 JST）。地域限定の記載はなく、全地域共通の有効報告として掲載。GachaFeed・GachaFansで報酬が一致。Beebomのディニー3,000表記は他2資料と相違するため30,000を採用（公式画像の報酬数は直接未確認）。共有報酬枠の報告なし。実際の引換は未実施。",
+      "sources": [
+        "official-35-preview",
+        "official-35-lab",
+        "official-35-recap-x",
+        "official-35-recap-mirror",
+        "feed-sea",
+        "gachafans-35",
+        "beebom-35"
       ]
     }
   ]
