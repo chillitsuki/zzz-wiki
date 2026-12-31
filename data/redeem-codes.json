@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "sources": {
     "feed": {
       "name": "GachaFeed",
@@ -211,6 +211,26 @@
       "name": "Beebom（12/30・ディニー数に相違あり）",
       "type": "guide",
       "url": "https://beebom.com/zenless-zone-zero-3-5-livestream-codes/"
+    },
+    "official-35-recap-jp": {
+      "name": "公式：Ver.3.5予告番組情報まとめ（日本語・期限）",
+      "type": "official",
+      "url": "https://zenless.hoyoverse.com/ja-jp/news/168547"
+    },
+    "official-35-recap-video": {
+      "name": "公式YouTube：Ver.3.5予告番組Recap 1（概要欄のコード・期限）",
+      "type": "official",
+      "url": "https://www.youtube.com/watch?v=R6bvG2oz7cw"
+    },
+    "official-35-recap-lab": {
+      "name": "公式HoYoLAB：Ver.3.5予告番組情報まとめ（期限）",
+      "type": "official",
+      "url": "https://www.hoyolab.com/article/47993116"
+    },
+    "lab-35-rewards": {
+      "name": "HoYoLAB 一般投稿（12/30・コードと報酬）",
+      "type": "community",
+      "url": "https://www.hoyolab.com/article/47994523?reply=1"
     }
   },
   "codes": [
@@ -546,7 +566,7 @@
       "region": "global",
       "status": "reported",
       "firstSeen": "2026-12-30",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "expires": "2027-01-02T00:59:59+09:00",
       "poly": 300,
       "denny": 30000,
@@ -555,7 +575,7 @@
         "音動機用エネルギーモジュール ×3"
       ],
       "group": null,
-      "note": "12月30日20:30 JSTの国際版Ver.3.5予告番組の限定コード。日本語公式Xの情報まとめ（転載表示）で1月1日24:59:59 JSTの期限を確認（1月2日00:59:59 JST）。地域限定の記載はなく、全地域共通の有効報告として掲載。GachaFeed・GachaFansで報酬が一致。Beebomのディニー3,000表記は他2資料と相違するため30,000を採用（公式画像の報酬数は直接未確認）。共有報酬枠の報告なし。実際の引換は未実施。",
+      "note": "12月30日20:30 JSTの国際版Ver.3.5予告番組の限定コード。公式YouTubeの概要欄（検索結果に掲載）でコードと期限を確認し、日本語公式サイト・公式HoYoLABの情報まとめ（検索結果）および公式X転載の期限とも一致：2027年1月2日00:59:59 JST（公式表記1月1日24:59:59 JST）。地域限定の記載はなく、全地域共通の有効報告として掲載。GachaFeed・GachaFans・HoYoLAB一般投稿で報酬が一致。Beebomのディニー3,000表記と相違するため30,000を採用（公式画像の報酬数は直接未確認）。共有報酬枠の報告なし。実際の引換は未実施。",
       "sources": [
         "official-35-preview",
         "official-35-lab",
@@ -563,7 +583,11 @@
         "official-35-recap-mirror",
         "feed-sea",
         "gachafans-35",
-        "beebom-35"
+        "beebom-35",
+        "official-35-recap-jp",
+        "official-35-recap-video",
+        "official-35-recap-lab",
+        "lab-35-rewards"
       ]
     }
   ]
