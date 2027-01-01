@@ -22,20 +22,20 @@ const discData=segment('const sets=', 'const suitable=')+
   segment('const discThumbs=', 'const agentGuides =')+
   segment('const discArt=', "document.querySelectorAll('#diskcards article')");
 const discs=vm.runInNewContext(discData+';discThumbs.map((key,i)=>[sets[i][0],gameDisc(key)])');
-assert.equal(discs.length,14);
-assert.equal(new Set(discs.map(([name])=>name)).size,8);
+assert.equal(discs.length,16);
+assert.equal(new Set(discs.map(([name])=>name)).size,9);
 const d=vm.runInNewContext(discData+segment('const suitable=', 'const mark=')+
   segment('const stageNames=', 'const discArt=')+segment('const judgeSets =','const fmt=')+
   segment('const mainFits=','function checkDisc(')+
   ';({sets,suitable,judgeSets,judgeAgents,stageNames,discThumbs,mainFits})');
 assert.equal(d.suitable.length,discs.length);
-assert.equal(d.judgeSets.length,10);
+assert.equal(d.judgeSets.length,11);
 assert.deepEqual(Array.from(d.judgeSets.flatMap(s=>s.uses)),Array.from(discs,(_,i)=>i));
 for(const set of d.judgeSets)for(const i of set.uses){
   assert.equal(set.art,d.discThumbs[i]);
   assert.equal(set.name,d.sets[i][0]);
   assert.equal(d.sets[i][5].length,10);
-  if(i>=9)assert.equal(d.stageNames[set.art],'鉄則と暴拳');
+  if(i>=9&&i<=13)assert.equal(d.stageNames[set.art],'鉄則と暴拳');
 }
 assert.equal(d.sets[9][0],'暁に咲く花');
 assert.equal(d.sets[11][0],'月光騎士の讃歌');
@@ -45,6 +45,34 @@ assert.ok(d.mainFits(d.sets[11],4,'貫通率'));
 assert.ok(!d.mainFits(d.sets[11],4,'攻撃力%'));
 assert.ok(d.mainFits(d.sets[12],3,'異常マスタリー'));
 assert.ok(d.mainFits(d.sets[13],5,'エネルギー自動回復'));
+const fang=d.judgeSets.find(s=>s.name==='獣牙のヘヴィメタル');
+assert.deepEqual(Array.from(fang.uses),[14,15]);
+assert.equal(d.stageNames[fang.art],'悪拳と凶銃');
+const [aliceFang,nekoFang]=fang.uses.map(i=>d.sets[i]);
+assert.equal(fang.uses.map(i=>d.suitable[i][0]).join('/'),'アリス/猫又');
+assert.equal(aliceFang[1],'アリス・4セット');
+assert.equal(nekoFang[1],'猫又・2セット');
+assert.ok(d.mainFits(aliceFang,3,'異常マスタリー')&&d.mainFits(aliceFang,5,'異常掌握'));
+assert.ok(d.mainFits(nekoFang,3,'会心率')&&d.mainFits(nekoFang,5,'攻撃力%'));
+for(const s of [aliceFang,nekoFang]){
+  assert.ok(d.mainFits(s,4,'貫通率')&&d.mainFits(s,4,'物理属性ダメージ'));
+  assert.ok(!d.mainFits(s,4,'電気属性ダメージ'));
+}
+assert.ok(d.mainFits(aliceFang,4,'攻撃力%')&&!d.mainFits(nekoFang,4,'攻撃力%'));
+const priority=s=>Array.from(s[5],(weight,i)=>weight>=.8?i:-1).filter(i=>i>=0);
+assert.deepEqual(priority(aliceFang),[4,8]);
+assert.deepEqual(priority(nekoFang),[0,1,4]);
+const aliceTargets=segment('<article id="alice-discs">','</article>');
+for(const [atkRolls,apRolls,goal] of [[12,10,2960],[13,14,3000],[15,16,3100]]){
+  const attack=(805+75+713)*(1.30+0.03*atkRolls)+316;
+  const mastery=118+92+9*apRolls;
+  assert.ok(attack>=goal&&attack<goal+10);
+  assert.ok(aliceTargets.includes('攻撃力'+goal.toLocaleString('ja-JP')+' ／ 異常マスタリー'+mastery));
+  assert.ok(aliceTargets.includes('攻撃力%が'+atkRolls+'回分、異常マスタリーが'+apRolls+'回分'));
+}
+for(const content of [d.suitable[14][1],agents.find(({g})=>g.id==='alice').html,aliceTargets]){
+  assert.ok(content.includes('攻撃力3,000・異常マスタリー336'));
+}
 assert.ok(d.judgeAgents.robin.two.includes('moon')&&!d.judgeAgents.robin.four.includes('moon'));
 assert.ok(marks['「シード」']);
 for(const [name,icon] of discs)assert.ok(icon.includes('data-art="'+name+'"'),name);
