@@ -16,7 +16,7 @@ const {agents,teams,lists,keys,marks}=vm.runInNewContext(data+`
   ({agents:agentGuides.map(g=>({g,html:agentPanel(g)})),marks:archiveMarks,
     teams:teamGuides.map(t=>({t,html:teamCard(t)})),lists,keys:syncKeys()})`,
   {period:weekly=>weekly?'2026-12-14':'2026-12-17'});
-assert.equal(Object.keys(marks).length,41);
+assert.equal(Object.keys(marks).length,42);
 // 用途が分かれるセットも、一覧・比較表で画像キーを欠落させない。
 const discData=segment('const sets=', 'const suitable=')+
   segment('const discThumbs=', 'const agentGuides =')+
@@ -51,13 +51,13 @@ for(const [name,icon] of discs)assert.ok(icon.includes('data-art="'+name+'"'),na
 for(const [id,name] of [['sun','星の碑'],['qingyi','紅き翼の夜想曲'],['koleda','紅き翼の夜想曲'],['rina','月光騎士の讃歌'],['nicole','月光騎士の讃歌']]){
   assert.ok(agents.find(({g})=>g.id===id).html.includes('data-art="'+name+'"'),name);
 }
-assert.equal(new Set(Object.values(marks).map(([,path])=>path)).size,41);
+assert.equal(new Set(Object.values(marks).map(([,path])=>path)).size,42);
 assert.doesNotMatch(html,/data:image|<img[^>]*src="https?:|(?:act-webstatic|act-upload|fastcdn)\.hoyoverse\.com/i);
-const motifs={ellen:'ディープシー・ビジター',lycaon:'拘縛されし者',alice:'十面百錬の星',sun:'夢幻の黒炎',robin:'流麗なる星々の歌',qingyi:'玉壺青氷',koleda:'燃獄ギア',
+const motifs={astra:'優美のヴァニティ',yanagi:'刻流の賢者',ellen:'ディープシー・ビジター',lycaon:'拘縛されし者',alice:'十面百錬の星',sun:'夢幻の黒炎',robin:'流麗なる星々の歌',qingyi:'玉壺青氷',koleda:'燃獄ギア',
   nekomata:'鋼の肉球',caesar:'猛進するキバ',lucy:'喧嘩腰のボンバルダム',rina:'啜り泣くゆりかご',nicole:'ザ・ボールト'};
 const ids=new Set(agents.map(({g})=>g.id));
 assert.equal(ids.size,agents.length);
-const expected={alice:26,sun:11,robin:11,qingyi:11,koleda:13,nekomata:10,caesar:8,lucy:8,rina:12,nicole:8,ellen:16,lycaon:14};
+const expected={astra:11,yanagi:11,alice:26,sun:11,robin:11,qingyi:11,koleda:13,nekomata:10,caesar:8,lucy:8,rina:12,nicole:8,ellen:16,lycaon:14};
 for(const [id,count] of Object.entries(expected)){
   assert.ok(ids.has(id));
   assert.equal(lists[id].length,count);
@@ -94,7 +94,21 @@ for(const {g,html:card} of agents){
   }
 }
 assert.equal(teams.map(({t})=>t.members.map(m=>m[0]).join('/')).join(','),
-  'robin/sun/qingyi,robin/sun/koleda,robin/rina/sun,nekomata/caesar/lucy,nekomata/caesar/rina,nekomata/caesar/nicole,ellen/lycaon/rina');
+  'robin/sun/qingyi,robin/sun/koleda,robin/rina/sun,nekomata/caesar/lucy,nekomata/caesar/rina,nekomata/caesar/nicole,ellen/lycaon/rina,astra/alice/yanagi');
+const disorder=teams.find(({t})=>t.title==='アストラ・アリス・月城柳');
+for(const value of ['コード','剣儀300Pt','ワルツ','極性強撃','極性混沌','落下攻撃','40Pt','60Pt']){
+  assert.ok(disorder.html.includes(value),value);
+}
+assert.ok(disorder.t.sources.length>=3&&disorder.t.sources.every(([,url])=>url.startsWith('https://')));
+for(const [id,images] of [
+  ['astra',['アストラ','静寂のアストラ','高次元データ：閃く雷光']],
+  ['yanagi',['月城柳','ケイオス・ジャズ','フリーダム・ブルース']],
+  ['alice',['アリス','獣牙のヘヴィメタル','「パエトーン」の歌']]
+]){
+  const card=agents.find(({g})=>g.id===id).html;
+  for(const name of ['横長'+images[0],motifs[id],...images.slice(1)])assert.ok(card.includes('data-art="'+name+'"'),name);
+  assert.ok(card.includes('ワルツ'));
+}
 const supportTeam=teams.find(({t})=>t.title==='サンブリンガー軸（リナ）');
 assert.equal(supportTeam.t.members.map(([id])=>id).join('/'),'robin/rina/sun');
 for(const term of ['128〜129%','70.4%','＋468','26,000','＋1,468','クイック支援','逆交代','M6']){
