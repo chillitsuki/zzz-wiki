@@ -12,7 +12,7 @@ nav a{font-size:12px;text-align:center;padding:8px 2px;white-space:normal;line-h
 .mobile-only{display:block} .grid{grid-template-columns:minmax(0,1fr);gap:8px}article,.panel{padding:14px;margin-bottom:8px;min-width:0}h2{font-size:22px;margin:12px 0 16px}h3{font-size:18px;margin-bottom:8px}p{margin:8px 0}.tag{font-size:12px}
 label.task{min-height:46px;padding:9px 0}input[type=checkbox]{flex-shrink:0;width:24px;height:24px}select,input:not([type=checkbox]),button{font-size:16px;min-height:44px} #search{margin-bottom:12px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.row label{min-width:0}.row select{width:100%}#judge article>.row{grid-template-columns:1fr 1fr}#judge article>.row label:first-child,#judge article>.row label:last-child{grid-column:1/-1}#subs p{margin:10px 0}#subs .row{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}#calc label{display:grid;gap:4px;margin:8px 0}#calc input{width:100%}#calc br{display:none}
-#matrix{font-size:14px}#matrix th,#matrix td{padding:8px;white-space:normal}#matrix th:first-child{min-width:120px}#matrix th:not(:first-child){min-width:130px}#matrix th:first-child{position:sticky;left:0;background:#1b1e21}#disks .scroll{overflow:auto}#diskcards article{margin:0}#termcards{gap:8px}#termcards article{margin:0}
+#diskcards article{margin:0}#termcards{gap:8px}#termcards article{margin:0}
 body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.searching main>section{display:block}body.mobile-nav.searching main>section#tasks,body.mobile-nav.searching main>section#judge,body.mobile-nav.searching main>section#calc,body.mobile-nav.searching main>section#updates{display:none}footer{padding:12px 16px;font-size:12px}
 #mobileDiskView{width:100%;margin:0 0 8px}#diskcards .disk-mobile-hidden{display:none}#disks .desktop-matrix{display:none}#mobileStatList{display:grid;grid-template-columns:1fr auto;gap:6px 12px}#mobileStatList span{padding:5px 0;border-bottom:1px solid #34373b}#mobileStatList b{color:var(--accent);text-align:center;padding:5px}
 }
@@ -22,9 +22,63 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
 
 .agent-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid #4b5544;border-radius:20px;background:#1c211c;font-size:13px;margin:2px}
 .fit strong{display:flex;flex-wrap:wrap;gap:3px}
-#matrix{table-layout:fixed;width:100%;min-width:0}#matrix th,#matrix td{white-space:normal;text-align:center;overflow-wrap:anywhere;padding:9px 4px}#matrix th:first-child{width:16%;text-align:left}#matrix th small{display:block;font-size:11px;color:var(--muted);font-weight:normal}
-#matrix td{font-size:17px;font-weight:700}.grade-3{color:#d6fa39;background:#283223}.grade-2{color:#83d8b1}.grade-1{color:#f2c47a}.grade-0{color:#777e89}
-#matrix tr:nth-child(even) th{background:#22262a}
+#disks .desktop-matrix{padding:18px 16px}
+.disk-heading,.disk-caption{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.disk-heading h3{margin:0}
+.disk-heading label{margin-left:auto}
+#diskFilter{width:302px;min-height:36px;font-size:14px;padding:6px 10px}
+.disk-caption{justify-content:space-between;font-size:13px;color:#bcc1c5;margin:10px 0 14px}
+.disk-caption b,.disk-mobile h4{color:var(--accent)}
+.disk-caption span span{color:#83d8b1}
+.disk-scroll{max-height:clamp(360px,67vh,840px);border:1px solid #393f40;border-radius:8px;isolation:isolate}
+#matrix{table-layout:fixed;width:100%;min-width:1050px;border-collapse:separate;border-spacing:0;line-height:1.38}
+#matrix th,#matrix td{white-space:normal;text-align:center;padding:8px 3px;font-size:13px}
+#matrix th:first-child{width:21%;position:sticky;left:0;text-align:left;padding-left:10px;z-index:1;background:#1b1e21}
+#matrix thead th{font-size:12px;padding:12px 1px;white-space:nowrap;position:sticky;top:0;z-index:2;background:#2d3235;color:#e4e7ea;box-shadow:inset 0 -1px #465052}
+#matrix thead th:first-child{z-index:3;background:#2d3235}
+#matrix thead th:nth-child(2){width:10%}
+#matrix thead th:nth-child(3){width:13.5%}
+#matrix thead th:nth-child(4){width:12%}
+#matrix thead th:nth-child(6){width:5.5%}
+#matrix thead th:nth-child(13){width:7%}
+#matrix thead th:nth-child(-n+4){font-size:13px;color:var(--accent)}
+#matrix td:nth-child(4),#matrix th:nth-child(4){border-right:1px solid #41484b}
+#matrix .disk-name{display:flex;gap:8px;align-items:center;color:var(--accent);font-size:14px}
+#matrix .disk-name small{display:block;color:#c3c7cb;font-size:12px;font-weight:400;margin-top:3px}
+#matrix .disk-name .actual-disc{width:34px;height:34px;margin:0}
+#matrix .keep-main{font-size:13px;line-height:1.4;border-left:1px solid #ffffff09}
+.keep-main span{display:inline-block;white-space:nowrap;margin:1px 2px;padding:1px 4px;border-radius:4px;background:#ffffff0b}
+.keep-main span+span{color:#cdd3d6}
+#matrix td:nth-child(n+5){font-size:17px;font-weight:700}
+#matrix tbody tr:nth-child(even),#matrix tbody tr:nth-child(even) th{background:#212529}
+#matrix tbody tr:hover,#matrix tbody tr:hover th{background:#333b40}
+#matrix tbody tr:hover .grade-3{background:#3c5029}
+.grade-3{color:#d6fa39;background:#283223}.grade-2{color:#83d8b1}.grade-1{color:#f2c47a}.grade-0{color:#899196}
+#diskDetails summary{color:var(--accent);font-weight:700;cursor:pointer;padding:12px 4px}
+#diskDetails[open] summary{margin-bottom:8px}
+#diskcards article{min-width:0}
+@media(max-width:760px){
+  .disk-mobile h4{margin:14px 0 6px}
+  .disk-mobile .muted{font-size:13px}
+  #mobileMains{margin:0;display:grid;grid-template-columns:3em minmax(0,1fr);gap:6px 0}
+  #mobileMains dt{color:#cdd3d6}
+  #mobileMains dd{margin:0;font-weight:600}
+  #mobileMains span{display:inline-block}
+  #disks #mobileStatList .grade-2{color:#83d8b1}
+  #disks #mobileStatList .grade-1{color:#f2c47a}
+  #disks #mobileStatList .grade-0{color:#899196}
+  #mobileStatList{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px;gap:5px;font-size:clamp(13px,3.65vw,15px)}
+  #mobileStatList b{min-width:24px;padding:5px 0;border-radius:4px}
+  #mobileStatList span{display:flex;align-items:center}
+  #mobileStatList span:nth-child(4n+3){padding-left:4px}
+  .disk-mobile h4{margin-top:10px}
+  #disks .disk-mobile h3{margin-bottom:4px}
+  .disk-mobile .muted{font-size:12px}
+  #mobileMains span{margin:1px 3px 1px 0;background:#ffffff0b;border-radius:4px;padding:1px 5px;font-size:14px}
+  #mobileMains dd{align-self:center}
+  #mobileMains dt{font-size:14px;align-self:center}
+  #diskDetails summary,body:not(.searching) #diskcards .card-mains,body.searching .disk-mobile,body.searching .disk-picker{display:none}
+}
 #cloudPanel:has(#cloudLogin[hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px}#cloudPanel:has(#cloudLogin[hidden])>p{display:none}#cloudActions{margin-left:auto}#cloudActions button{font-size:13px;padding:5px 10px;min-height:34px}
 @media(max-width:760px){#cloudPanel:has(#cloudLogin[hidden]){gap:5px}#cloudActions{margin-left:0}#cloudActions button{min-height:40px}.agent-chip{font-size:12px}}
 .agent-chip .game-thumb{width:37px;height:25px;object-fit:contain;margin:0;border-radius:4px}.agent-chip:has(.archive-badge){padding:3px 9px 3px 3px}.actual-disc{width:54px;height:54px;object-fit:contain;flex:none;vertical-align:middle}#matrix .actual-disc{display:block;margin:0 auto 6px;width:38px;height:38px}.stage-label{color:var(--muted);font-size:13px}.disc-preview{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.disc-preview .actual-disc{width:40px;height:40px}@media(max-width:760px){.actual-disc{width:48px;height:48px}.disc-preview{grid-column:1/-1}}
@@ -497,7 +551,7 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
   #agents .agent-heading .jd-link{flex:1 1 55%;width:auto;padding-inline:6px}
   .agent-heading .plan-link{flex:1 1 32%;padding-inline:6px}
 }
-</style><link rel="stylesheet" href="pulls.css"><header><small>PERSONAL ARCHIVE / V2.33</small><h1>ZENLESS ZONE ZERO</h1><div>攻略・育成・厳選ダッシュボード</div></header><nav><a href="#tasks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></svg><span>日課・週課</span></a><a href="#agents"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/></svg><span>育成</span></a><a href="#team"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1M5 5a3 3 0 0 0 0 6m14-6a3 3 0 0 1 0 6M4 14q-3 1-3 5m19-5q3 1 3 5"/></svg><span>チーム</span></a><a href="#disks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="m5.6 5.6 3 3m6.8 6.8 3 3"/></svg><span>ディスク</span></a><a href="#judge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 2 2 4-4m-6 11 2 2 4-4M13 6h8m-8 9h8m-8 5h8"/></svg><span>厳選判定</span></a><a href="#calc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m6 0h1m-8 4h1m6 0h1"/></svg><span>計算機</span></a><a href="#pulls"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2"/></svg><span>変調履歴</span></a><a href="#terms"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2zm0 0v15"/></svg><span>用語辞典</span></a><a href="#content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M7 10v5m-2-2.5h5m5-1h.1m3 3h.1"/></svg><span>コンテンツ</span></a><a href="#codes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8C1 8 6-3 12 8c6-11 11 0 0 0Z"/></svg><span>交換コード</span></a><a href="#updates"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 7m-3-7V5m0 7h7m2-5v5l4 2"/></svg><span>更新履歴</span></a></nav><main><div id="cloudPanel" class="panel" style="margin:12px 0"><strong>クラウド同期</strong> <span id="cloudStatus" role="status" aria-live="polite">未ログイン</span><form id="cloudLogin" class="row"><label>メール<input id="cloudEmail" type="email" autocomplete="username" required></label><label>パスワード<input id="cloudPassword" type="password" autocomplete="current-password" required></label><button type="submit">ログイン</button></form><div id="cloudActions" hidden><button id="cloudRefresh" type="button">今すぐ同期</button> <button id="cloudLogout" type="button">ログアウト</button></div><p class="muted">初回ログイン時、クラウドに記録がある場合はそちらを優先します。端末の未同期データは別途バックアップ可能です。</p>
+</style><link rel="stylesheet" href="pulls.css"><header><small>PERSONAL ARCHIVE / V2.34</small><h1>ZENLESS ZONE ZERO</h1><div>攻略・育成・厳選ダッシュボード</div></header><nav><a href="#tasks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></svg><span>日課・週課</span></a><a href="#agents"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/></svg><span>育成</span></a><a href="#team"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1M5 5a3 3 0 0 0 0 6m14-6a3 3 0 0 1 0 6M4 14q-3 1-3 5m19-5q3 1 3 5"/></svg><span>チーム</span></a><a href="#disks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="m5.6 5.6 3 3m6.8 6.8 3 3"/></svg><span>ディスク</span></a><a href="#judge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 2 2 4-4m-6 11 2 2 4-4M13 6h8m-8 9h8m-8 5h8"/></svg><span>厳選判定</span></a><a href="#calc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m6 0h1m-8 4h1m6 0h1"/></svg><span>計算機</span></a><a href="#pulls"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2"/></svg><span>変調履歴</span></a><a href="#terms"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2zm0 0v15"/></svg><span>用語辞典</span></a><a href="#content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M7 10v5m-2-2.5h5m5-1h.1m3 3h.1"/></svg><span>コンテンツ</span></a><a href="#codes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8C1 8 6-3 12 8c6-11 11 0 0 0Z"/></svg><span>交換コード</span></a><a href="#updates"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 7m-3-7V5m0 7h7m2-5v5l4 2"/></svg><span>更新履歴</span></a></nav><main><div id="cloudPanel" class="panel" style="margin:12px 0"><strong>クラウド同期</strong> <span id="cloudStatus" role="status" aria-live="polite">未ログイン</span><form id="cloudLogin" class="row"><label>メール<input id="cloudEmail" type="email" autocomplete="username" required></label><label>パスワード<input id="cloudPassword" type="password" autocomplete="current-password" required></label><button type="submit">ログイン</button></form><div id="cloudActions" hidden><button id="cloudRefresh" type="button">今すぐ同期</button> <button id="cloudLogout" type="button">ログアウト</button></div><p class="muted">初回ログイン時、クラウドに記録がある場合はそちらを優先します。端末の未同期データは別途バックアップ可能です。</p>
 <details id="personalArt" hidden>
   <summary id="artLabel">個人画像を設定</summary>
   <p>ご自身で利用できる画像のZIPを解凍せず選んでください。PCとiPhoneでそれぞれ一度登録すると、次回からログイン時に自動で表示します。</p>
@@ -518,27 +572,38 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
   <div id="agentPanels" data-view="guide"></div>
   <article id="agentAdvice"><h3>撃破枠の選び方</h3><p>育成済みの高凸青衣はすぐ使える。クレタはSTR解放後の鋭御支援と短い出場時間が魅力。敵の耐性・育成状況・ブレイク周期によって選択し、同条件の実戦で比較する。紅き翼4セットの鋭撃バフは重複しない。</p><p class="muted">撃破枠の比較はサンブリンガー＋ロビン編成を想定。猫又軸はシーザーで盾と弱体を維持し、支援枠を選ぶ。スキル目標は実用目安でDPS実測ではない。<a href="https://gamewith.jp/zenless/590095">紅き翼の効果</a></p></article></section>
 <section id="team"><h2>チーム</h2><div id="teamCards"></div></section>
-<section id="disks"><h2>ディスクデータベース</h2><div class="mobile-only"><label for="mobileDiskView">表示する用途</label><select id="mobileDiskView"></select></div><div id="diskcards" class="grid"></div><article class="mobile-only"><h3>この用途のサブステータス</h3><div id="mobileStatList"></div><p class="muted">◎ 最優先 / ○ 有効 / △ 条件付き / × 低優先</p></article><article class="scroll desktop-matrix"><h3>サブステータス早見表</h3><table id="matrix"></table></article>
-<article id="alice-discs">
-  <h3>アリスの厳選ライン</h3>
-  <p>アストラ・アリス・月城柳で使うなら、<strong>戦闘前に攻撃力3,000・異常マスタリー336前後</strong>でいったん厳選を終えてOK。以下はこの構成での目安です。</p>
-  <p class="muted">無凸・Lv.60・コアF、十面百錬の星（無凸・Lv.60）、獣牙のヘヴィメタル4枚＋「パエトーン」の歌2枚。S級6枚をLv.15にし、4番は異常マスタリー、5番は貫通率か物理属性ダメージ、6番は異常掌握。</p>
-  <div class="grid">
-    <div class="fit"><small>実用ライン</small><strong>攻撃力2,960 ／ 異常マスタリー300</strong><span>攻撃力%が12回分、異常マスタリーが10回分</span></div>
-    <div class="fit"><small>おすすめの終了ライン</small><strong>攻撃力3,000 ／ 異常マスタリー336</strong><span>攻撃力%が13回分、異常マスタリーが14回分</span></div>
-    <div class="fit"><small>さらに伸ばすなら</small><strong>攻撃力3,100 ／ 異常マスタリー354</strong><span>攻撃力%が15回分、異常マスタリーが16回分</span></div>
-  </div>
-  <p><strong>数え方</strong>　初期から付いている分も1回。攻撃力6%と異常マスタリー27なら、2回＋3回で合計5回分です。攻撃力固定値と貫通値は別枠で評価し、同程度なら多い方を残します。</p>
-  <p><strong>1〜3番</strong>　攻撃力%と異常マスタリーが両方あればロック。Lv.15で合計5回分を目標にします。初期サブが3個で片方だけなら、まずLv.3で4個目を確認。</p>
-  <p><strong>4番</strong>　メインの異常マスタリーはサブに付きません。攻撃力9%（3回分）まで伸びれば十分です。</p>
-  <p><strong>5・6番</strong>　まずメイン一致を確保。攻撃力%と異常マスタリーが合計4回分なら残し、5回分を狙います。5番の貫通率とサブの貫通値は別の効果です。</p>
-  <details><summary>戦闘前の数値と装備による違い</summary>
-    <p>異常掌握は戦闘前で約195。戦闘中にモチーフの効果で60上がり、追加能力で140を超えた分の1.6倍が異常マスタリーに加わります。上の目安はこの加算や味方のバフを含みません。</p>
-    <p>異常マスタリーは基礎118＋4番の92＋サブ1回につき9。フリーダム・ブルース2枚なら同じサブで表示が30高くなり、異常掌握は下がります。攻撃力は基礎合計1,593、音動機の30%、2番の316、サブ1回につき3%で概算し、サブの固定値は除いています。別の音動機を使う場合や5番を攻撃力%にする場合は、数値よりサブの回数を目安にしてください。</p>
-    <p class="muted">参考　<a href="https://wikiwiki.jp/zenless/アリス" target="_blank" rel="noopener">アリスの能力</a> ／ <a href="https://wikiwiki.jp/zenless/ドライバディスク" target="_blank" rel="noopener">ディスクの数値</a> ／ <a href="https://gamewith.jp/zenless/502052" target="_blank" rel="noopener">モチーフと装備例</a>。3段階の目標は当サイトの独自目安です。</p>
+<section id="disks">
+  <h2>ディスクデータベース</h2>
+  <div class="mobile-only disk-picker"><label for="mobileDiskView">表示する用途</label><select id="mobileDiskView"></select></div>
+  <article class="desktop-matrix">
+    <div class="disk-heading">
+      <h3 id="matrixTitle">サブステータス早見表</h3>
+      <span class="tag" id="diskCount"></span>
+      <label><input type="search" id="diskFilter" aria-label="ディスクを絞り込む" placeholder="セット名・キャラ名・区域で絞り込み"></label>
+    </div>
+    <div class="disk-caption">
+      <span>1番 HP固定値　2番 攻撃力固定値　3番 防御力固定値　｜　4〜6番は残すメイン候補</span>
+      <span><b>◎</b> 最優先　<span>○ 有効</span>　△ 条件付き　× 低優先</span>
+    </div>
+    <div class="scroll disk-scroll" role="region" aria-labelledby="matrixTitle" tabindex="0">
+      <table id="matrix" aria-labelledby="matrixTitle"></table>
+    </div>
+    <p id="diskEmpty" hidden>一致する用途がありません。別のキーワードを試してください。</p>
+  </article>
+  <article class="mobile-only disk-mobile">
+    <h3>サブステータス早見表</h3>
+    <p class="muted">1〜3番は順にHP・攻撃力・防御力の固定値</p>
+    <h4>残すメイン効果</h4>
+    <dl id="mobileMains"></dl>
+    <h4>サブステータス</h4>
+    <div id="mobileStatList"></div>
+    <p class="muted">◎ 最優先 ／ ○ 有効 ／ △ 条件付き ／ × 低優先</p>
+  </article>
+  <details id="diskDetails" open>
+    <summary>用途別の装備候補と周回先</summary>
+    <div id="diskcards" class="grid"></div>
   </details>
-</article>
-<article><h3>強化・分解の基本</h3><p>1〜3番は有効属性2つ以上を優先。4〜6番は適正メインを先に確保。Lv.3刻みで伸びを確認し、使うものだけLv.15へ。A級以下は自動分解、良品はロック。</p><p class="muted">セット効果を確認する　<a href="https://gamewith.jp/zenless/516822" target="_blank" rel="noopener">暁に咲く花</a> ／ <a href="https://gamewith.jp/zenless/516823" target="_blank" rel="noopener">月光騎士の讃歌</a>（GameWith） ／ <a href="https://wikiwiki.jp/zenless/ドライバディスク/セット効果#fanged_metal" target="_blank" rel="noopener">獣牙のヘヴィメタル</a>（ゼンレスゾーンゼロ Wiki）。サブステータスの評価は用途別の独自目安です。</p></article></section><section id="judge">
+</section><section id="judge">
 <h2>ディスク厳選</h2>
 <div class="jd-modes" role="group" aria-label="判定モード">
   <button type="button" id="byAgent" aria-pressed="true">キャラ別厳選</button>
@@ -747,7 +812,7 @@ body.mobile-nav main>section:not(.mobile-active){display:none}body.mobile-nav.se
   <p id="codeMessage" role="status"></p>
   <div id="codeCards"></div>
 </section>
-<section id="updates"><h2>更新履歴・進捗共有</h2><article><h3>v2.33 獣牙のヘヴィメタル</h3><p>ディスク一覧・サブステータス早見表・汎用保存判定に獣牙を追加しました。アリス用の4セットと猫又用の2セットで、残したいサブステータスを比較できます。早見表の下にはアリスの厳選ラインと、部位ごとの残し方も掲載しました。</p></article><article><h3>v2.32 アストラ・アリス・月城柳</h3><p>チームに物理・電気の混沌編成を追加しました。ワルツ中の交代、柳の落下攻撃を合わせる目印、ブレイク前の準備を確認できます。アストラと月城柳の育成・戦闘ガイドとチェックも追加しました。</p></article><article><h3>v2.31 鉄則と暴拳</h3><p>「暁に咲く花」と「月光騎士の讃歌」を一覧・早見表・厳選判定に追加しました。リナの貫通率支援を使う場合は、星の碑の5番も貫通率で判定できます。</p></article><article><h3>v2.30 サンブリンガー・リナ・ロビンの育成</h3><p>チームにリナ編成を追加。5番ディスクの選び方、支援の上限、開幕から人形の再展開までを掲載しました。3人の既存チェックを引き継ぎ、各1項目を末尾に追加しました。</p></article><article><h3>v2.29 エレン・ライカン・リナの育成チェック</h3><p>チームから各メンバーを選び、育成チェックで進捗を記録できます。リナの既存8項目はそのまま引き継ぎます。</p></article><article><h3>v2.28 アリスの育成準備</h3><p>エージェント育成でアリスを選択すると、復刻前に集める素材とディニーを確認できます。モチーフ、ディスク、全スキル最大までの追加分も個別にチェックできます。</p></article><article><h3>v2.27 ディスク画像の補完</h3><p>星の碑、紅き翼の夜想曲、月光騎士の讃歌に対応。以前の180点版をお使いの場合は、各端末の「個人画像」から183点版のZIPに入れ替えてください。</p></article><article><h3>v2.26 個人画像の自動表示</h3><p>ログイン後、クラウド同期欄の「個人画像を設定」から端末ごとに画像ZIPを登録できます。未登録の項目には標準のマークを表示します。</p></article><article><h3>v2.25 エージェントと装備の識別アイコン</h3><p>育成・チーム・凸計画・ディスク適性で共通のマークを表示。育成ガイドから公式キャラ紹介とHoYoWikiのモチーフ音動機へ移動できます。</p></article><article><h3>v2.24 公式アイコンとキャラ別の総合運</h3><p>拡張 v1.1.0 で公式アイコンを自動取得。キャラの凸とモチーフの重ねを指定して、すり抜け込みの累計と評価を比較できます。</p></article><article><h3>v2.23 公式変調統計</h3><p>PCの拡張ボタンから独占・音動機の過去分と開催中の記録をまとめて取り込み。PUの実質連数、勝率、キャラとモチーフの合算を確認できます。</p></article><article><h3>v2.22 変調履歴</h3><p>単発・10連と画像からの記録に対応。天井やすり抜け率を確認し、選んだ実績を一度だけ凸計画に反映できます。</p></article><article><h3>v2.21 凸計画の自動保存</h3><p>所持状況・資源・指定・天井と前回の設定を復元します。ゲストは端末内のみ、ログイン時は本人のアカウントで同期します。</p></article><article><h3>v2.20 カスタム変調のカード表示</h3><p>凸計画を目標・手持ち・カスタム変調に整理しました。S級とA級を切り替えて選択でき、指定中の名前は詳細設定を閉じても確認できます。</p></article><article><h3>v2.19 凸計画のシグナル指定</h3><p>S級9名から6名、A級13名から2名を一覧で選べるようになりました。指定を入れ替えても、ページを開いている間は各キャラの凸数が残ります。</p></article><article><h3>v2.18 必要資源予測</h3><p>目標の凸数までに必要なポリクローム総量と、手持ちを引いた追加分を表示。余波の交換設定を反映し、同じ試行結果で到達率も確認できます。</p></article><article><h3>v2.17 凸計画・変調シミュレーター</h3><p>限定S級の各目標までに必要な変調回数・手持ちでの到達率を推定。余波の再交換と温存を同じ排出列で比較できます。入力は保存されません。</p></article><article><h3>v2.16 猫又軸の3編成</h3><p>猫又とシーザーにルーシー・リナ・ニコを合わせた3チームの立ち回りと、5人の育成・戦闘ガイド、育成チェックを追加。従来の進捗JSONも復元できます。ディスク厳選の専用判定は従来の4人が対象です。</p></article><article><h3>v2.15.1 交換コードの再読込</h3><p>一覧を再読込すると、確認中・更新あり・変更なし・取得失敗が表示されます。データ更新日と、この端末で最後に読み込めた時刻を分けました。</p></article><article><h3>v2.15 交換コード</h3><p>報酬・期限・地域と出典を確認し、コードをコピーして公式サイトへ。交換済みの印はログイン時に端末間で同期します。ゲストの記録は端末内のみで、進捗JSONには含まれません。</p></article><article><h3>v2.14.6 クレタの場面別立ち回り</h3><p>開幕・エネルギー別の操作・強化通常1段目で交代・40秒／25秒バフ管理・ブレイク前後・連携2回の条件付き試算を追加。強化通常2段目の重撃判定に注意。</p></article><article><h3>v2.14.5 クレタの用語辞典</h3><p>クレタの戦闘・スキル・心象映画・ポテンシャル・音動機の用語34件を日中対照で追加。読みが未確認の造語は推定として表示。</p></article><article><h3>v2.14.4 パリィの使い分け・クレタ育成</h3><p>前方交代と逆交代によるパリィの使い分けを両編成に追記。クレタのスキル優先順位、ブレイク・支援突撃の倍率比較、実用目標の素材費用を更新。既存チェックは維持。</p></article><article><h3>v2.14.3 クレタ編成攻略</h3><p>サンブリンガー・ロビン・クレタ編成を追加。STRのバフ、短時間出場、ブレイク前の準備、連携と2段階終結、育成・凸の優先順位、青衣との使い分けを整理。</p></article><article><h3>v2.14.2 チームの凸優先順位</h3><p>チーム総DPSの外部比較試算をもとに、サンブリンガーとロビンの凸の進み順と青衣の条件付き比較を追加。</p></article><article><h3>v2.14.1 心象映画の強化幅</h3><p>4人の戦闘ガイドにM0〜M6の強化幅、優先度、比較条件と参考資料を追加。外部チームDPS試算と、条件付きのダメージ・ブレイク・支援効果の計算例を区別しました。</p></article><article><h3>v2.13.3 サンブリンガー実戦メモ</h3><p>重傷の発動手段、願火と燼滅の循環、終結の締め方、M1・M2の効果と計算例をチーム攻略に追加。</p></article><article><h3>v2.13.2 チーム攻略の更新</h3><p>ブレイク前の支援準備、2段階終結の発動順、自己連携を使った発展コンボと連携回数の注意を整理。</p></article><article><h3>v2.13.1 クレタの育成素材</h3><p>実用目標と全最大の素材総額、燃獄ギア・ディスク・STRの費用、素材入手先を育成ガイドに追記。</p></article><article><h3>v2.13 チーム</h3><p>ロビン・サンブリンガー・青衣の立ち回りを7項目に整理。ボスと精鋭の連携配分を確認でき、メンバーから育成ガイドに移動できます。</p></article><article><h3>v2.12 キャラ別ディスク厳選</h3><p>育成画面から4人の適性を判定。汎用保存判定、初期サブ数とLv.15の完成品評価に対応。プロフィールはログイン先ごとに同期し、従来のチェック用JSONには含めません。</p></article><article><h3>v2.11 育成画面の統一</h3><p>4人の育成進捗を一覧で確認し、選んだエージェントのガイドとチェックリストを表示。スマホではタブで切り替えられます。</p></article><article><h3>v2.10 エージェント画像追加</h3><p>青衣・クレタのゲーム内ポートレートを育成カードと適正エージェント欄に追加。既存のチェックリスト・同期設定は維持。</p></article><article><h3>v2.9 撃破エージェント育成</h3><p>青衣・クレタの育成ガイド、スキル優先度、鋭御編成用装備、ポテンシャル解放とクラウド同期対応チェックリストを追加。既存の進捗キーは維持。</p></article><article><h3>v2.8 ディスク画像・周回先</h3><p>区域防衛のゲーム画面から6セットの円形画像を採用。カード・比較表・厳選判定に表示し、周回先の名称を追加。</p></article><article><h3>v2.7 キャラクター画像改善</h3><p>ゲーム内のチーム編成画面からサンブリンガー・ロビンのポートレートを切り出し、横長表示と適正エージェント欄の画像に採用。</p></article><article><h3>v2.6 表示改善</h3><p>ディスク識別用のオリジナルSVG、適正キャラのタグ表示、比較表の色分け、同期パネルの縮小。公式高解像度画像は未導入。</p></article><article><h3>端末間の進捗移行</h3><p>ログイン中はクラウド同期を利用できます。ここでは育成・日課・週課のチェックのみをJSONで移行します。以前のJSONに含まれないキャラの進捗は維持されます。厳選プロフィール・交換履歴は対象外です。データは公開リポジトリに送信されません。</p><div class="backup-actions"><button id="makeBackup">書き出し</button><button id="copyBackup">コピー</button><button id="saveBackup">JSON保存</button></div><textarea id="backupText" rows="5" placeholder="ここにバックアップを貼り付け"></textarea><label>JSONファイルから読み込み<input id="backupFile" type="file" accept=".json,application/json"></label><button id="restoreBackup">進捗を復元</button><p id="backupStatus" role="status"></p><p class="muted">復元は該当する記録を上書きします。現在の日課・週課と育成チェックのみ対応。</p></article><article>v2.4 — キャラ・ディスクの小画像、手動進捗共有（JSON／コピー）を追加。<br>v2.3 — 用語辞典 166件・分類検索・ナビゲーションSVGアイコンを追加。<br>v2.2 — 全6セットの適正エージェント候補と用途を追加（過去の攻略整理に基づく候補、最適装備の保証ではない）。<br>v2.1 — モバイル用タブ・タップ領域・セット別早見表を追加。<br>v2.0 初版 — ネイティブWeb記事、6セット厳選、育成チェック、日課週課、計算機。<p class="muted">非公式ファン資料。過去の会話を基にした暫定攻略で、数値・仕様の再検証は未実施。PDF原本の移行および端末間同期は未実装。</p></article></section></main><footer>ZZZ / Personal Archive　·　非公式の二次創作ファンサイト<br>標準の識別マークは当サイト独自の図案です。<a href="https://www.hoyolab.com/article/30075725?lang=ja-jp" target="_blank" rel="noopener noreferrer">二次創作ガイドライン ↗</a></footer><script src="pulls.js"></script><script src="official.js"></script><script src="personal-art.js"></script>
+<section id="updates"><h2>更新履歴・進捗共有</h2><article><h3>v2.34 全32セットのディスク早見表</h3><p>Ver.3.4の全32セットを55用途に分け、4〜6番で残すメイン効果とサブステータスを一覧にしました。アリスの厳選ラインは「育成」のアリスに移動しました。</p></article><article><h3>v2.33 獣牙のヘヴィメタル</h3><p>ディスク一覧・サブステータス早見表・汎用保存判定に獣牙を追加しました。アリス用の4セットと猫又用の2セットで、残したいサブステータスを比較できます。アリスの厳選ラインと、部位ごとの残し方も掲載しました。</p></article><article><h3>v2.32 アストラ・アリス・月城柳</h3><p>チームに物理・電気の混沌編成を追加しました。ワルツ中の交代、柳の落下攻撃を合わせる目印、ブレイク前の準備を確認できます。アストラと月城柳の育成・戦闘ガイドとチェックも追加しました。</p></article><article><h3>v2.31 鉄則と暴拳</h3><p>「暁に咲く花」と「月光騎士の讃歌」を一覧・早見表・厳選判定に追加しました。リナの貫通率支援を使う場合は、星の碑の5番も貫通率で判定できます。</p></article><article><h3>v2.30 サンブリンガー・リナ・ロビンの育成</h3><p>チームにリナ編成を追加。5番ディスクの選び方、支援の上限、開幕から人形の再展開までを掲載しました。3人の既存チェックを引き継ぎ、各1項目を末尾に追加しました。</p></article><article><h3>v2.29 エレン・ライカン・リナの育成チェック</h3><p>チームから各メンバーを選び、育成チェックで進捗を記録できます。リナの既存8項目はそのまま引き継ぎます。</p></article><article><h3>v2.28 アリスの育成準備</h3><p>エージェント育成でアリスを選択すると、復刻前に集める素材とディニーを確認できます。モチーフ、ディスク、全スキル最大までの追加分も個別にチェックできます。</p></article><article><h3>v2.27 ディスク画像の補完</h3><p>星の碑、紅き翼の夜想曲、月光騎士の讃歌に対応。以前の180点版をお使いの場合は、各端末の「個人画像」から183点版のZIPに入れ替えてください。</p></article><article><h3>v2.26 個人画像の自動表示</h3><p>ログイン後、クラウド同期欄の「個人画像を設定」から端末ごとに画像ZIPを登録できます。未登録の項目には標準のマークを表示します。</p></article><article><h3>v2.25 エージェントと装備の識別アイコン</h3><p>育成・チーム・凸計画・ディスク適性で共通のマークを表示。育成ガイドから公式キャラ紹介とHoYoWikiのモチーフ音動機へ移動できます。</p></article><article><h3>v2.24 公式アイコンとキャラ別の総合運</h3><p>拡張 v1.1.0 で公式アイコンを自動取得。キャラの凸とモチーフの重ねを指定して、すり抜け込みの累計と評価を比較できます。</p></article><article><h3>v2.23 公式変調統計</h3><p>PCの拡張ボタンから独占・音動機の過去分と開催中の記録をまとめて取り込み。PUの実質連数、勝率、キャラとモチーフの合算を確認できます。</p></article><article><h3>v2.22 変調履歴</h3><p>単発・10連と画像からの記録に対応。天井やすり抜け率を確認し、選んだ実績を一度だけ凸計画に反映できます。</p></article><article><h3>v2.21 凸計画の自動保存</h3><p>所持状況・資源・指定・天井と前回の設定を復元します。ゲストは端末内のみ、ログイン時は本人のアカウントで同期します。</p></article><article><h3>v2.20 カスタム変調のカード表示</h3><p>凸計画を目標・手持ち・カスタム変調に整理しました。S級とA級を切り替えて選択でき、指定中の名前は詳細設定を閉じても確認できます。</p></article><article><h3>v2.19 凸計画のシグナル指定</h3><p>S級9名から6名、A級13名から2名を一覧で選べるようになりました。指定を入れ替えても、ページを開いている間は各キャラの凸数が残ります。</p></article><article><h3>v2.18 必要資源予測</h3><p>目標の凸数までに必要なポリクローム総量と、手持ちを引いた追加分を表示。余波の交換設定を反映し、同じ試行結果で到達率も確認できます。</p></article><article><h3>v2.17 凸計画・変調シミュレーター</h3><p>限定S級の各目標までに必要な変調回数・手持ちでの到達率を推定。余波の再交換と温存を同じ排出列で比較できます。入力は保存されません。</p></article><article><h3>v2.16 猫又軸の3編成</h3><p>猫又とシーザーにルーシー・リナ・ニコを合わせた3チームの立ち回りと、5人の育成・戦闘ガイド、育成チェックを追加。従来の進捗JSONも復元できます。ディスク厳選の専用判定は従来の4人が対象です。</p></article><article><h3>v2.15.1 交換コードの再読込</h3><p>一覧を再読込すると、確認中・更新あり・変更なし・取得失敗が表示されます。データ更新日と、この端末で最後に読み込めた時刻を分けました。</p></article><article><h3>v2.15 交換コード</h3><p>報酬・期限・地域と出典を確認し、コードをコピーして公式サイトへ。交換済みの印はログイン時に端末間で同期します。ゲストの記録は端末内のみで、進捗JSONには含まれません。</p></article><article><h3>v2.14.6 クレタの場面別立ち回り</h3><p>開幕・エネルギー別の操作・強化通常1段目で交代・40秒／25秒バフ管理・ブレイク前後・連携2回の条件付き試算を追加。強化通常2段目の重撃判定に注意。</p></article><article><h3>v2.14.5 クレタの用語辞典</h3><p>クレタの戦闘・スキル・心象映画・ポテンシャル・音動機の用語34件を日中対照で追加。読みが未確認の造語は推定として表示。</p></article><article><h3>v2.14.4 パリィの使い分け・クレタ育成</h3><p>前方交代と逆交代によるパリィの使い分けを両編成に追記。クレタのスキル優先順位、ブレイク・支援突撃の倍率比較、実用目標の素材費用を更新。既存チェックは維持。</p></article><article><h3>v2.14.3 クレタ編成攻略</h3><p>サンブリンガー・ロビン・クレタ編成を追加。STRのバフ、短時間出場、ブレイク前の準備、連携と2段階終結、育成・凸の優先順位、青衣との使い分けを整理。</p></article><article><h3>v2.14.2 チームの凸優先順位</h3><p>チーム総DPSの外部比較試算をもとに、サンブリンガーとロビンの凸の進み順と青衣の条件付き比較を追加。</p></article><article><h3>v2.14.1 心象映画の強化幅</h3><p>4人の戦闘ガイドにM0〜M6の強化幅、優先度、比較条件と参考資料を追加。外部チームDPS試算と、条件付きのダメージ・ブレイク・支援効果の計算例を区別しました。</p></article><article><h3>v2.13.3 サンブリンガー実戦メモ</h3><p>重傷の発動手段、願火と燼滅の循環、終結の締め方、M1・M2の効果と計算例をチーム攻略に追加。</p></article><article><h3>v2.13.2 チーム攻略の更新</h3><p>ブレイク前の支援準備、2段階終結の発動順、自己連携を使った発展コンボと連携回数の注意を整理。</p></article><article><h3>v2.13.1 クレタの育成素材</h3><p>実用目標と全最大の素材総額、燃獄ギア・ディスク・STRの費用、素材入手先を育成ガイドに追記。</p></article><article><h3>v2.13 チーム</h3><p>ロビン・サンブリンガー・青衣の立ち回りを7項目に整理。ボスと精鋭の連携配分を確認でき、メンバーから育成ガイドに移動できます。</p></article><article><h3>v2.12 キャラ別ディスク厳選</h3><p>育成画面から4人の適性を判定。汎用保存判定、初期サブ数とLv.15の完成品評価に対応。プロフィールはログイン先ごとに同期し、従来のチェック用JSONには含めません。</p></article><article><h3>v2.11 育成画面の統一</h3><p>4人の育成進捗を一覧で確認し、選んだエージェントのガイドとチェックリストを表示。スマホではタブで切り替えられます。</p></article><article><h3>v2.10 エージェント画像追加</h3><p>青衣・クレタのゲーム内ポートレートを育成カードと適正エージェント欄に追加。既存のチェックリスト・同期設定は維持。</p></article><article><h3>v2.9 撃破エージェント育成</h3><p>青衣・クレタの育成ガイド、スキル優先度、鋭御編成用装備、ポテンシャル解放とクラウド同期対応チェックリストを追加。既存の進捗キーは維持。</p></article><article><h3>v2.8 ディスク画像・周回先</h3><p>区域防衛のゲーム画面から6セットの円形画像を採用。カード・比較表・厳選判定に表示し、周回先の名称を追加。</p></article><article><h3>v2.7 キャラクター画像改善</h3><p>ゲーム内のチーム編成画面からサンブリンガー・ロビンのポートレートを切り出し、横長表示と適正エージェント欄の画像に採用。</p></article><article><h3>v2.6 表示改善</h3><p>ディスク識別用のオリジナルSVG、適正キャラのタグ表示、比較表の色分け、同期パネルの縮小。公式高解像度画像は未導入。</p></article><article><h3>端末間の進捗移行</h3><p>ログイン中はクラウド同期を利用できます。ここでは育成・日課・週課のチェックのみをJSONで移行します。以前のJSONに含まれないキャラの進捗は維持されます。厳選プロフィール・交換履歴は対象外です。データは公開リポジトリに送信されません。</p><div class="backup-actions"><button id="makeBackup">書き出し</button><button id="copyBackup">コピー</button><button id="saveBackup">JSON保存</button></div><textarea id="backupText" rows="5" placeholder="ここにバックアップを貼り付け"></textarea><label>JSONファイルから読み込み<input id="backupFile" type="file" accept=".json,application/json"></label><button id="restoreBackup">進捗を復元</button><p id="backupStatus" role="status"></p><p class="muted">復元は該当する記録を上書きします。現在の日課・週課と育成チェックのみ対応。</p></article><article>v2.4 — キャラ・ディスクの小画像、手動進捗共有（JSON／コピー）を追加。<br>v2.3 — 用語辞典 166件・分類検索・ナビゲーションSVGアイコンを追加。<br>v2.2 — 全6セットの適正エージェント候補と用途を追加（過去の攻略整理に基づく候補、最適装備の保証ではない）。<br>v2.1 — モバイル用タブ・タップ領域・セット別早見表を追加。<br>v2.0 初版 — ネイティブWeb記事、6セット厳選、育成チェック、日課週課、計算機。<p class="muted">非公式ファン資料。過去の会話を基にした暫定攻略で、数値・仕様の再検証は未実施。PDF原本の移行および端末間同期は未実装。</p></article></section></main><footer>ZZZ / Personal Archive　·　非公式の二次創作ファンサイト<br>標準の識別マークは当サイト独自の図案です。<a href="https://www.hoyolab.com/article/30075725?lang=ja-jp" target="_blank" rel="noopener noreferrer">二次創作ガイドライン ↗</a></footer><script src="pulls.js"></script><script src="official.js"></script><script src="personal-art.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const stats=['会心率','会心ダメージ','防御力%','防御力固定値','攻撃力%','攻撃力固定値','HP%','HP固定値','異常マスタリー','貫通値'];
@@ -767,7 +832,46 @@ const sets=[
 ['月光騎士の讃歌','ニコ・4セット','異常マスタリー / 会心率','エーテル属性ダメージ / 攻撃力%','エネルギー自動回復',[.8,.6,0,0,.8,.4,0,0,1,.2]],
 ['月光騎士の讃歌','HP支援・2セット','HP%','HP%','HP% / エネルギー自動回復',[.3,.3,.2,0,.3,0,1,.8,0,.2]],
 ['獣牙のヘヴィメタル','アリス・4セット','異常マスタリー','貫通率 / 物理属性ダメージ / 攻撃力%','異常掌握',[.1,.1,0,0,.9,.5,0,0,1,.5]],
-['獣牙のヘヴィメタル','猫又・2セット','会心率 / 会心ダメージ','物理属性ダメージ / 貫通率','攻撃力%',[1,1,0,0,1,.4,0,0,.2,.5]]];
+['獣牙のヘヴィメタル','猫又・2セット','会心率 / 会心ダメージ','物理属性ダメージ / 貫通率','攻撃力%',[1,1,0,0,1,.4,0,0,.2,.5]],
+['ショックスター・ディスコ','表でブレイク・4セット','会心率 / 会心ダメージ','属性ダメージ / 攻撃力%','衝撃力',[1,.9,.2,0,.9,.4,.2,0,.1,.4]],
+['ショックスター・ディスコ','衝撃力補強・2セット','会心率 / 会心ダメージ','属性ダメージ / 攻撃力%','衝撃力',[1,.9,.2,0,.9,.4,.2,0,.1,.4]],
+['ウッドペッカー・エレクトロ','会心型強攻・4セット','会心率 / 会心ダメージ','属性ダメージ / 貫通率 / 攻撃力%','攻撃力%',[1,1,0,0,1,.4,0,0,.1,.5]],
+['ウッドペッカー・エレクトロ','会心率補強・2セット','会心率 / 会心ダメージ','属性ダメージ / 貫通率 / 攻撃力%','攻撃力%',[1,1,0,0,1,.4,0,0,.1,.5]],
+['ウッドペッカー・エレクトロ','鋭御の会心補強・2セット','会心率 / 会心ダメージ / 防御力%','炎属性ダメージ / 防御力% / 貫通率','防御力%',[1,.7,1,.4,0,0,0,0,0,.4]],
+['純白の行歌','エーテルベール強攻・4セット','会心ダメージ / 攻撃力%','物理属性ダメージ / 攻撃力% / 貫通率','攻撃力%',[1,1,0,0,1,.4,0,0,.1,.5]],
+['流光のアリア','エーテル異常・4セット','異常マスタリー','エーテル属性ダメージ / 貫通率 / 攻撃力%','異常掌握',[.1,.1,0,0,.9,.5,0,0,1,.5]],
+['風鳴りのサロン','ヴェリナ・4セット','異常マスタリー / 攻撃力%','風属性ダメージ / 貫通率 / 攻撃力%','エネルギー自動回復',[.1,.1,0,0,.9,.5,0,0,1,.5]],
+['夜明けの紀行','エーテル強攻・4セット','会心率 / 会心ダメージ','エーテル属性ダメージ / 攻撃力% / 貫通率','攻撃力%',[1,1,0,0,1,.4,0,0,.1,.5]],
+['契る翼の運命','レミエール・4セット','異常マスタリー','攻撃力%','攻撃力%',[.1,.1,0,0,.9,.5,0,0,1,.5]],
+['契る翼の運命','異常マスタリー補強・2セット','異常マスタリー','属性ダメージ / 貫通率 / 攻撃力%','異常掌握 / 攻撃力%',[.1,.1,0,0,.9,.5,0,0,1,.5]],
+['棘まとう薔薇','鋭御・4セット','会心率 / 会心ダメージ / 防御力%','属性ダメージ / 防御力% / 貫通率','防御力%',[1,.7,1,.4,0,0,0,0,0,.4]],
+['ホルモン・パンク','交代アタッカー・4セット','会心率 / 会心ダメージ','属性ダメージ / 攻撃力% / 貫通率','攻撃力%',[1,1,0,0,1,.4,0,0,.1,.5]],
+['ホルモン・パンク','攻撃力支援・2セット','攻撃力% / 会心率','攻撃力% / 炎属性ダメージ','エネルギー自動回復 / 攻撃力%',[.5,.4,0,0,1,.8,.1,0,.1,.2]],
+['霹靂のヘヴィメタル','感電維持・強攻4セット','会心率 / 会心ダメージ','電気属性ダメージ / 攻撃力% / 貫通率','攻撃力%',[1,1,0,0,1,.4,0,0,.1,.5]],
+['霹靂のヘヴィメタル','電気異常・2セット','異常マスタリー','電気属性ダメージ / 貫通率 / 攻撃力%','異常掌握 / 攻撃力%',[.1,.1,0,0,.9,.5,0,0,1,.5]],
+['ソウル・ロック','防御力補強・2セット','会心率 / 会心ダメージ / 防御力%','属性ダメージ / 防御力% / 貫通率','防御力%',[1,.7,1,.4,0,0,0,0,0,.4]],
+['炎獄のヘヴィメタル','熱傷維持・4セット','会心ダメージ / 会心率','炎属性ダメージ / 攻撃力% / 貫通率','攻撃力%',[1,1,0,0,1,.4,0,0,.1,.5]],
+['炎獄のヘヴィメタル','炎属性鋭撃・2セット','会心率 / 会心ダメージ / 防御力%','炎属性ダメージ / 防御力% / 貫通率','防御力%',[1,.7,1,.4,0,0,0,0,0,.4]],
+['パファー・エレクトロ','貫通率支援・2セット','会心率 / 攻撃力%','貫通率','エネルギー自動回復',[.8,.6,0,0,.8,.4,0,0,0,.2]],
+['パファー・エレクトロ','会心型強攻・2セット','会心率 / 会心ダメージ','貫通率 / 属性ダメージ / 攻撃力%','攻撃力%',[1,1,0,0,1,.4,0,0,.1,.5]],
+['パファー・エレクトロ','鋭御・2セット','会心率 / 会心ダメージ / 防御力%','炎属性ダメージ / 貫通率 / 防御力%','防御力%',[1,.7,1,.4,0,0,0,0,0,.4]],
+['パファー・エレクトロ','異常型・2セット','異常マスタリー','貫通率 / 属性ダメージ / 攻撃力%','異常掌握',[.1,.1,0,0,.9,.5,0,0,1,.5]],
+['極地のヘヴィメタル','氷の通常攻撃・4セット','会心率 / 会心ダメージ','氷属性ダメージ / 貫通率 / 攻撃力%','攻撃力%',[1,1,0,0,1,.4,0,0,.1,.5]],
+['フリーダム・ブルース','異常蓄積補助・4セット','異常マスタリー','属性ダメージ / 貫通率 / 攻撃力%','異常掌握',[.1,.1,0,0,.9,.5,0,0,1,.5]],
+['フリーダム・ブルース','異常マスタリー補強・2セット','異常マスタリー','属性ダメージ / 貫通率 / 攻撃力%','異常掌握 / 攻撃力%',[.1,.1,0,0,.9,.5,0,0,1,.5]],
+['ケイオス・ジャズ','電気・炎の異常型・4セット','異常マスタリー','電気属性ダメージ / 炎属性ダメージ / 貫通率 / 攻撃力%','異常掌握 / 攻撃力%',[.1,.1,0,0,.9,.5,0,0,1,.5]],
+['プロト・パンク','シーザー・4セット','会心率 / 会心ダメージ','物理属性ダメージ / 攻撃力%','衝撃力',[1,.9,.2,0,.9,.4,.2,0,.1,.4]],
+['折枝の刀歌','星見雅・4セット','会心率 / 会心ダメージ / 攻撃力%','氷属性ダメージ / 貫通率 / 攻撃力%','攻撃力% / 異常掌握',[1,1,0,0,1,.4,0,0,.4,.5]],
+['静寂のアストラ','アストラ・4セット','攻撃力%','攻撃力%','エネルギー自動回復 / 攻撃力%',[.5,.4,0,0,1,.8,.1,0,.1,.2]],
+['シャドウハーモニー','追加攻撃・撃破4セット','会心率 / 会心ダメージ','電気属性ダメージ / 攻撃力% / 貫通率','衝撃力 / 攻撃力%',[1,.9,.2,0,.9,.4,.2,0,.1,.4]],
+['「パエトーン」の歌','アリス・2セット','異常マスタリー','貫通率 / 物理属性ダメージ / 攻撃力%','異常掌握',[.1,.1,0,0,.9,.5,0,0,1,.5]],
+['「パエトーン」の歌','エーテル異常・4セット','異常マスタリー','エーテル属性ダメージ / 貫通率 / 攻撃力%','異常掌握',[.1,.1,0,0,.9,.5,0,0,1,.5]],
+['混沌のヘヴィメタル','侵蝕・会心型4セット','会心率 / 会心ダメージ','エーテル属性ダメージ / 攻撃力% / 貫通率','攻撃力%',[1,1,0,0,1,.4,0,0,.1,.5]],
+['スイング・ジャズ','攻撃力支援・4セット','攻撃力% / 会心率','攻撃力% / 炎属性ダメージ','エネルギー自動回復 / 攻撃力%',[.5,.4,0,0,1,.8,.1,0,.1,.2]],
+['スイング・ジャズ','アストラ・2セット','攻撃力%','攻撃力%','エネルギー自動回復 / 攻撃力%',[.5,.4,0,0,1,.8,.1,0,.1,.2]],
+['スイング・ジャズ','ニコ・2セット','異常マスタリー / 会心率','エーテル属性ダメージ / 攻撃力%','エネルギー自動回復',[.8,.6,0,0,.8,.4,0,0,1,.2]],
+['スイング・ジャズ','月城柳・2セット','異常マスタリー','電気属性ダメージ / 貫通率 / 攻撃力%','異常掌握',[.1,.1,0,0,.9,.5,0,0,1,.5]],
+['スイング・ジャズ','リナ・4セット','会心率 / 攻撃力%','貫通率','エネルギー自動回復',[.8,.6,0,0,.8,.4,0,0,0,.2]]];
 const suitable=[
 ['サンブリンガー','炎属性鋭撃向け。4セットを優先。5番の貫通率はリナと組む場合の候補。'],
 ['ロクシー・ノルムー・トリガー・橘福福・青衣・クレタ','鋭御編成での撃破役候補。会心率50%以上を目安にする。'],
@@ -783,14 +887,52 @@ const suitable=[
 ['リナ','支援キャラが強化特殊か終結を使うと全員の与ダメージ＋18%（25秒）。通常攻撃で人形を出すだけでは発動しない。5番の貫通率を最優先。サブは本人の火力用で、貫通値は支援量に影響しない。'],
 ['ニコ','強化特殊か終結で全員の与ダメージ＋18%（25秒）。再発動で時間を更新し、同じ効果は重複しない。混沌狙いなら異常マスタリーを優先。'],
 ['ロビン・リュシア・照','2枚でエネルギー自動回復＋20%。ロビンは防護なので4セット効果は発動しない。雪うさぎ4枚を残し、強化特殊の回転が足りないときに。'],
-['アリス','2枚で物理属性ダメージ＋10%。4枚装備時は誰かが強撃を起こすと、その敵への装備者の与ダメージが12秒間＋35%。モチーフ装備でアストラ・月城柳（4凸以上）と組むなら5番は貫通率を優先。<br>「パエトーン」の歌2枚併用の目安は戦闘前の攻撃力3,000・異常マスタリー336。'],
-['猫又','2枚で物理属性ダメージ＋10%。ウッドペッカー・エレクトロ4枚と組み合わせ、会心率・会心ダメージ・攻撃力%を優先。']
+['アリス','2枚で物理属性ダメージ＋10%。4枚装備時は味方の誰かが強撃を起こすと、その敵への装備者の与ダメージが12秒間＋35%。モチーフ装備でアストラ・月城柳（4凸以上）と組むなら5番は貫通率を優先。'],
+['猫又','2枚で物理属性ダメージ＋10%。ウッドペッカー・エレクトロ4枚と組み合わせ、会心率・会心ダメージ・攻撃力%を優先。'],
+['青衣・アンビー・ライカン','2枚で衝撃力＋6%。4枚は通常攻撃・ダッシュ攻撃・回避反撃で狙った敵のブレイクを早める。'],
+['シーザー・クレタ・ライカン','シーザーはシールド、撃破役はブレイク速度のために衝撃力を確保。6番を先に揃える。'],
+['猫又・エレン','2枚で会心率＋8%。4枚は通常攻撃・回避反撃・強化特殊でそれぞれ会心を出して攻撃力を伸ばす。'],
+['朱鳶・「11号」・エレン','4枚の主力セットを維持しながら会心率を補う。戦闘中の会心率も確認。'],
+['サンブリンガー','星の碑4枚と併用する候補。会心と防御力が同居したものを残す。'],
+['葉瞬光','2枚で物理属性ダメージ＋10%。ベールで会心率を補えるため、4番は会心ダメージを優先。'],
+['アリア','2枚でエーテル属性ダメージ＋10%。通常攻撃で異常マスタリーを上げ、敵のブレイクに火力を合わせる。'],
+['ヴェリナ','2枚で風属性ダメージ＋10%。強化特殊で異常マスタリーを、風化で与ダメージを強化。6番はエネルギー自動回復を確保。'],
+['ピュロイス・朱鳶','2枚でエーテル属性ダメージ＋10%。4枚でエーテルの会心ダメージを上げ、強化特殊か終結で攻撃力を補う。'],
+['レミエール','入場・交代時に異常マスタリーを上げ、控えでも効果を維持。流明の状態異常ダメージも伸ばせる。'],
+['アリス・月城柳・パイパー','2枚で異常マスタリー＋30。フリーダムやケイオスの2枚と同じ効果。6番は異常の回転を優先するなら異常掌握。'],
+['サンブリンガー','2枚で防御力＋16%。4枚は開幕防御力1,000／1,800で会心率＋8%／16%。炎属性鋭撃は星の碑を優先。'],
+['朱鳶・猫又','2枚で攻撃力＋10%。4枚の攻撃力バフは交代から10秒間。短時間に攻撃をまとめる運用向け。'],
+['ルーシー・アストラ','攻撃力を支援に使う場合の2枚。ルーシー本人の火力も狙う場合のみ5番の炎を検討。'],
+['アンドー・「シード」','2枚で電気属性ダメージ＋10%。感電中の敵がいる間は攻撃力が上がる。感電の維持が前提。'],
+['月城柳・グレース','感電自体の火力を伸ばす2枚。混沌で感電をすぐ消す編成でも2セット効果は有効。'],
+['サンブリンガー・ベン','防御力＋16%を確保する枠。4枚の効果は被ダメージ軽減なので、火力狙いなら2枚で使う。'],
+['「11号」','2枚で炎属性ダメージ＋10%。熱傷中の敵を攻撃すると会心率＋28%。発動中に会心率が余るなら4番は会心ダメージ。'],
+['サンブリンガー','星の碑4枚を維持して炎属性ダメージを補う。攻撃力より防御力が伸びたものを残す。'],
+['リナ','2枚で貫通率＋8%。5番の貫通率が最優先で、サブの貫通値は味方の貫通率を増やさない。'],
+['エレン・朱鳶','貫通率を重ねる強攻向け。4枚の終結強化を使う場合も攻撃力と会心の両方を狙う。'],
+['サンブリンガー','リナと組み、星の碑4枚と合わせる候補。貫通率を足しつつ会心と防御力を確保する。'],
+['アリス・月城柳','5番の貫通率や編成の貫通率バフと組み合わせるときの候補。'],
+['エレン','2枚で氷属性ダメージ＋10%。4枚で通常・ダッシュ攻撃を強化。凍結や砕氷でさらに伸びる。'],
+['月城柳・グレース・パイパー','強化特殊を当て、装備者と同じ属性の異常蓄積耐性を下げる。狙う属性に5番を合わせる。'],
+['アリス・月城柳・プロメイア','2枚で異常マスタリー＋30。アリスは物理、月城柳は電気、プロメイアは氷の5番を残す。'],
+['月城柳・グレース','2枚で異常マスタリー＋30。4枚で炎・電気を強化。月城柳は電気の5番と異常掌握の6番を優先。'],
+['シーザー','2枚でシールド生成量＋15%。4枚はパリィ支援や回避支援で全員を強化。6番は衝撃力を優先。'],
+['星見雅','2枚で会心ダメージ＋16%。4枚は異常掌握115以上で会心ダメージをさらに強化。会心率を優先して確保。'],
+['アストラ','2枚で攻撃力＋10%。4枚でクイック支援から出る味方を強化。支援量とエネルギー回復の両方を確保。'],
+['トリガー','2枚で追加攻撃・ダッシュ攻撃を強化。4枚は属性の一致する追加攻撃やダッシュ攻撃で会心率と攻撃力が伸びる。'],
+['アリス','2枚で異常掌握＋8%。獣牙4枚と合わせ、追加能力で異常マスタリーも伸ばす。'],
+['アリア','味方が強化特殊を使うと異常マスタリーとエーテル属性ダメージが上がる。アリアは通常攻撃の前に味方の強化特殊を使う。'],
+['朱鳶','2枚でエーテル属性ダメージ＋10%。侵蝕ダメージで会心ダメージが上がるため、会心率を先に確保。'],
+['ルーシー','2枚でエネルギー自動回復＋20%。4枚で連携・終結を使うと全員の与ダメージが上がる。'],
+['アストラ','静寂のアストラ4枚に合わせ、強化の維持に必要なエネルギーを補う。'],
+['ニコ','ニコの強化特殊の回転を補う。混沌狙いなら4番は異常マスタリー。'],
+['月城柳','ケイオスやフリーダムの4枚と合わせ、強化特殊の回転を補う。'],
+['リナ','リナの連携や終結を使う場合の候補。5番は貫通率、6番はエネルギー自動回復を確保。']
 ];
 const mark=x=>x>=.8?'◎':x>=.4?'○':x>0?'△':'×';
-$('diskcards').innerHTML=sets.map((s,i)=>'<article><span class="tag">'+s[1]+'</span><h3>'+s[0]+'</h3><div class="fit"><small>適正エージェント候補</small><strong>'+suitable[i][0]+'</strong><span>'+suitable[i][1]+'</span></div><p>4番：'+s[2]+'<br>5番：'+s[3]+'<br>6番：'+s[4]+'</p><p>優先：'+stats.filter((_,i)=>s[5][i]>=.8).join('・')+'</p></article>').join('');
-$('matrix').innerHTML='<tr><th>属性</th>'+sets.map(s=>'<th>'+s[0]+'<br><small>'+s[1]+'</small></th>').join('')+'</tr>'+stats.map((s,i)=>'<tr><th>'+s+'</th>'+sets.map(d=>'<td>'+mark(d[5][i])+'</td>').join('')+'</tr>').join('');
+$('diskcards').innerHTML=sets.map((s,i)=>'<article><span class="tag">'+s[1]+'</span><h3>'+s[0]+'</h3><div class="fit"><small>適正エージェント候補</small><strong>'+suitable[i][0]+'</strong><span>'+suitable[i][1]+'</span></div><p class="card-mains">4番：'+s[2]+'<br>5番：'+s[3]+'<br>6番：'+s[4]+'</p><p>優先：'+stats.filter((_,i)=>s[5][i]>=.8).join('・')+'</p></article>').join('');
 const opts=a=>a.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('');
-const mainOptions=[['HP固定'],['攻撃力固定'],['防御力固定'],['会心率','会心ダメージ','異常マスタリー','HP%','防御力%','攻撃力%'],['炎属性ダメージ','氷属性ダメージ','電気属性ダメージ','エーテル属性ダメージ','物理属性ダメージ','HP%','防御力%','攻撃力%','貫通率'],['HP%','防御力%','攻撃力%','衝撃力','異常掌握','エネルギー自動回復']];
+const mainOptions=[['HP固定'],['攻撃力固定'],['防御力固定'],['会心率','会心ダメージ','異常マスタリー','HP%','防御力%','攻撃力%'],['炎属性ダメージ','氷属性ダメージ','電気属性ダメージ','エーテル属性ダメージ','物理属性ダメージ','HP%','防御力%','攻撃力%','貫通率','風属性ダメージ'],['HP%','防御力%','攻撃力%','衝撃力','異常掌握','エネルギー自動回復']];
 function period(weekly){const d=new Date(Date.now()+4*3600000);if(weekly)d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)}
 const lists={daily:['ログイン報酬・メール','コーヒー','バッテリー消費','デイリー報酬','期限付きイベント確認'],weekly:['懸賞依頼 8000/8000','2倍ボーナス報酬','特派補給','要警戒狩り無料3回','エリー週記','式輿・危局の期限確認'],sun:['キャラLv.60','音動機Lv.60','コアF','星の碑4＋ウッドペッカー2またはパファー2','適正メイン6部位','ディスク全Lv.15','特殊Lv.12','連携Lv.12','通常Lv.11以上','会心率調整','5番の炎と貫通率を同じ支援条件で比較'],robin:['キャラLv.60','音動機Lv.60','コアF','雪うさぎ4＋雲嶽2','適正メイン6部位','ディスク全Lv.15','特殊Lv.12','支援Lv.9','連携Lv.9','開幕HP26,000目安','アクセントを消費して影の協奏に入る'],"qingyi":["キャラLv.60","音動機Lv.60","コアF","紅き翼4＋衝撃力／ブレイク系2","適正メイン6部位","ディスク全Lv.15","発動時会心率50%以上（紅き翼）","通常Lv.12（凸加算前）","回避Lv.11（凸加算前）","特殊Lv.11（凸加算前）","支援・連携Lv.9（凸加算前）"],"koleda":["キャラLv.60","音動機Lv.60","コアF","紅き翼4＋衝撃力／ブレイク系2","適正メイン6部位","ディスク全Lv.15","発動時会心率50%以上（紅き翼）","特殊Lv.12（凸加算前）","通常・支援Lv.11（凸加算前）","連携Lv.9・回避Lv.7（凸加算前）","STR1解放","STR2覚醒","STR6（長期目標）"]};
 function tasks(){for(const [id,items] of Object.entries(lists)){const key='zzz-v2-'+id+(['daily','weekly'].includes(id)?period(id==='weekly'):'');let data;try{data=JSON.parse(localStorage.getItem(key)||'[]')}catch{data=[]}const root=$(id);updateAgentProgress(id,data.filter(Boolean).length,items.length);root.innerHTML='<progress max="'+items.length+'" value="'+data.filter(Boolean).length+'"></progress><span class="muted">'+data.filter(Boolean).length+'/'+items.length+'</span>'+items.map((t,i)=>'<label class="task"><input type="checkbox" '+(data[i]?'checked':'')+'>'+t+'</label>').join('');root.querySelectorAll('input').forEach((el,i)=>el.onchange=()=>{data[i]=el.checked;try{localStorage.setItem(key,JSON.stringify(data))}catch{}window.cloudChange?.(key,i,el.checked);tasks();root.querySelectorAll("input")[i].focus({preventScroll:true})})}}
@@ -801,7 +943,7 @@ const terms=[["共通戦闘","鋭御","えいぎょ（推定）","锐御","戦�
 const termgroups=['すべて',...new Set(terms.map(t=>t[0]))];$('termgroup').innerHTML=opts(termgroups);
 function renderTerms(){let group=termgroups[+$('termgroup').value],q=$('termquery').value.trim().toLowerCase(),global=$('search').value.trim().toLowerCase();let matches=terms.filter(t=>(global||group==='すべて'||t[0]===group)&&(!q||t.join(' ').toLowerCase().includes(q))&&(!global||t.join(' ').toLowerCase().includes(global)));$('termcount').textContent=matches.length+' / '+terms.length+' 件';$('termcards').innerHTML=matches.map(t=>'<article><span class="termcategory">'+agentBadge(t[0].split('・')[0])+t[0]+'</span><h3>'+t[1]+'</h3><span class="tag">'+t[2]+' / '+t[3]+'</span><p>'+t[4]+'</p></article>').join('');}
 $('termgroup').onchange=renderTerms;$('termquery').oninput=renderTerms;$('search').addEventListener('input',renderTerms);
-$('search').oninput=()=>{let q=$('search').value.trim().toLowerCase();filterAgents(q);filterTeams(q);document.querySelectorAll('#disks article,#terms article,#content article').forEach(a=>a.hidden=!!q&&!a.textContent.toLowerCase().includes(q))};
+$('search').oninput=()=>{let q=$('search').value.trim().toLowerCase();filterAgents(q);filterTeams(q);document.querySelectorAll('#terms article,#content article').forEach(a=>a.hidden=!!q&&!a.textContent.toLowerCase().includes(q))};
 
 const mq=matchMedia('(max-width:760px)');
 const tabs=[...document.querySelectorAll('nav a')];
@@ -810,9 +952,17 @@ function mobileMode(){document.body.classList.toggle('mobile-nav',mq.matches);if
 tabs.forEach(a=>a.addEventListener('click',e=>{if(!mq.matches)return;e.preventDefault();$('search').value='';$('search').dispatchEvent(new Event('input'));history.replaceState(null,'',a.hash);mobilePage(a.hash.slice(1))}));
 mq.addEventListener('change',mobileMode);window.addEventListener('hashchange',()=>{if(mq.matches)mobilePage(location.hash.slice(1)||'tasks')});mobileMode();
 $('mobileDiskView').innerHTML=opts(sets.map(s=>s[0]+' / '+s[1]));
-function mobileDisk(){let idx=+$('mobileDiskView').value;document.querySelectorAll('#diskcards article').forEach((a,i)=>a.classList.toggle('disk-mobile-hidden',i!==idx&&!$('search').value.trim()));$('mobileStatList').innerHTML=stats.map((s,i)=>'<span>'+s+'</span><b>'+mark(sets[idx][5][i])+'</b>').join('')}
-$('mobileDiskView').onchange=mobileDisk;mobileDisk();$('search').addEventListener('input',()=>{document.body.classList.toggle('searching',!!$('search').value.trim());mobileDisk()});
-const discThumbs=['star','wing','wing','snow','prison','prison','cloud','cloud','mountain','dawn','dawn','moon','moon','moon','fang','fang'];
+function mobileDisk(){
+  const idx=+$('mobileDiskView').value, selected=sets[idx];
+  document.querySelectorAll('#diskcards article').forEach((a,i)=>a.classList.toggle('disk-mobile-hidden',i!==idx&&!$('search').value.trim()));
+  $('mobileMains').innerHTML=selected.slice(2,5).map((v,i)=>'<dt>'+(i+4)+'番</dt><dd>'+v.split(' / ').map(x=>'<span>'+x+'</span>').join('')+'</dd>').join('');
+  $('mobileStatList').innerHTML=stats.map((s,i)=>'<span>'+s+'</span><b>'+mark(selected[5][i])+'</b>').join('');
+  document.querySelectorAll('#mobileStatList b').forEach(colorGrade);
+}
+$('mobileDiskView').onchange=mobileDisk;mobileDisk();
+$('search').addEventListener('input',()=>{document.body.classList.toggle('searching',!!$('search').value.trim());mobileDisk()});
+const discThumbs=['star','wing','wing','snow','prison','prison','cloud','cloud','mountain','dawn','dawn','moon','moon','moon','fang','fang',
+  'shock','shock','wood','wood','wood','anthem','aria','salon','sky','feather','feather','rose','hormone','hormone','thunder','thunder','soul','inferno','inferno','puffer','puffer','puffer','puffer','polar','freedom','freedom','chaos','proto','blade','voice','shadow','song','song','chaotic','swing','swing','swing','swing','swing'];
 
 // 育成ガイドの順序と保存済みのチェック項目の順序は独立させる。
 const agentGuides = [
@@ -1436,7 +1586,7 @@ agentGuides.push({
   engine:'十面百錬の星。異常掌握を伸ばし、追加能力で異常マスタリーも上げる。A級なら「双生の涙」が候補。',
   discs:'獣牙のヘヴィメタル4＋「パエトーン」の歌2。後者はフリーダム・ブルース2でも可。',
   main:['異常マスタリー','貫通率 ／ 物理属性ダメージ ／ 攻撃力%','異常掌握'],
-  sub:'異常マスタリーと攻撃力%を優先。次点は攻撃力固定値と貫通値。<br><strong>厳選ライン</strong>　無凸・モチーフ・「パエトーン」の歌2枚で、5番が貫通率か物理属性ダメージなら戦闘前の攻撃力3,000・異常マスタリー336が目安。部位別の基準は「ディスク」の早見表の下に掲載。',
+  sub:'異常マスタリーと攻撃力%を優先。次点は攻撃力固定値と貫通値。<br><strong>厳選ライン</strong>　無凸・モチーフ・「パエトーン」の歌2枚で、5番が貫通率か物理属性ダメージなら戦闘前の攻撃力3,000・異常マスタリー336が目安。',
   notes:[
     '<strong>集め始める前に</strong><br>所持分を含む累計でチェック。狂信の塊は3・6・9個、奇怪なる毒刃は30・60個が途中の目印。使い回す装備の費用は除く。進捗の件数には任意の項目も含む。',
     '<strong>周回先</strong><br>要警戒狩り「サクリファイス・ブリンガー」は週3回の無料枠を優先。不足分は深層追猟（1回60バッテリー）や秘蔵残留物で補える。エキスパート挑戦「サクリファイス・ヘレティック・ジェスター」は1回5個・40バッテリーなら60個まで12回、計480。バッジ・チップ・キット・経験値・ディニーは模擬実戦で不足分を集める。',
@@ -1658,6 +1808,11 @@ agentGuides.push({
 });
 
 const archiveMarks={
+  葉瞬光:['ffd996','M5 36L30 5l6-1-1 6L9 37M5 23l12 12M6 8l9 3-8 5z'],
+  アリア:['ed8fff','M9 30q-6 0-6 4t6 4q5 0 5-6V9l20-5v22q0 6-6 6t-6-4q0-4 7-4M14 17l20-5'],
+  ヴェリナ:['80e5ed','M3 13h20a5 5 0 1 0-5-5M3 20h29a5 5 0 1 0-5-5M3 27h15a5 5 0 1 1-5 5'],
+  ピュロイス:['ff9b77','M20 3l14 27H6zM10 10l20 20M20 16v20'],
+  レミエール:['ff9ac4','M3 36 30 9M8 31Q8 5 37 3l-5 12-10 5h7Q22 32 8 31Z'],
   アストラ:['ef85bd','M9 28a5 5 0 1 0 5 5V10l18-5v21a5 5 0 1 1-5-5M14 16l18-5M6 5v10M1 10h10'],
   アリス:['ffd18b','M8 31 31 5l4-1-1 5L11 34M5 21q-3 13 14 15M20 8V3m-5 5h10M4 15h8m-4-4v8'],
   猫又:['ff8665','M5 16 6 4 16 11Q20 10 24 11L34 4 35 16Q39 30 20 36 1 30 5 16ZM11 19l4 2m14-2-4 2M17 26h6l-3 3zM2 25l8 2m20 0 8-2'],
@@ -1824,6 +1979,26 @@ function agentPanel(g){
           </dl>
         </div>
       </div>
+      ${g.id==='alice'?`<div class="agent-notes" id="alice-discs">
+        <details><summary>アリスの厳選ライン</summary>
+        <p>アストラ・アリス・月城柳で使うなら、<strong>戦闘前に攻撃力3,000・異常マスタリー336前後</strong>でいったん厳選を終えるのがおすすめです。以下はこの構成での目安です。</p>
+        <p class="muted">無凸・Lv.60・コアF、十面百錬の星（無凸・Lv.60）、獣牙のヘヴィメタル4枚＋「パエトーン」の歌2枚。S級6枚をLv.15にし、4番は異常マスタリー、5番は貫通率か物理属性ダメージ、6番は異常掌握。</p>
+        <div class="grid">
+          <div class="fit"><small>実用ライン</small><strong>攻撃力2,960 ／ 異常マスタリー300</strong><span>攻撃力%が12回分、異常マスタリーが10回分</span></div>
+          <div class="fit"><small>おすすめの終了ライン</small><strong>攻撃力3,000 ／ 異常マスタリー336</strong><span>攻撃力%が13回分、異常マスタリーが14回分</span></div>
+          <div class="fit"><small>さらに伸ばすなら</small><strong>攻撃力3,100 ／ 異常マスタリー354</strong><span>攻撃力%が15回分、異常マスタリーが16回分</span></div>
+        </div>
+        <p><strong>数え方</strong>　初期から付いている分も1回。攻撃力6%と異常マスタリー27なら、2回＋3回で合計5回分です。攻撃力固定値と貫通値は別枠で評価し、同程度なら多い方を残します。</p>
+        <p><strong>1〜3番</strong>　攻撃力%と異常マスタリーが両方あればロック。Lv.15で合計5回分を目標にします。初期サブが3個で片方だけなら、まずLv.3で4個目を確認。</p>
+        <p><strong>4番</strong>　メインの異常マスタリーはサブに付きません。攻撃力9%（3回分）まで伸びれば十分です。</p>
+        <p><strong>5・6番</strong>　まずメイン一致を確保。攻撃力%と異常マスタリーが合計4回分なら残し、5回分を狙います。5番の貫通率とサブの貫通値は別の効果です。</p>
+        <details><summary>戦闘前の数値と装備による違い</summary>
+          <p>異常掌握は戦闘前で約195。戦闘中にモチーフの効果で60上がり、追加能力で140を超えた分の1.6倍が異常マスタリーに加わります。上の目安はこの加算や味方のバフを含みません。</p>
+          <p>異常マスタリーは基礎118＋4番の92＋サブ1回につき9。フリーダム・ブルース2枚なら同じサブで表示が30高くなり、異常掌握は下がります。攻撃力は基礎合計1,593、音動機の30%、2番の316、サブ1回につき3%で概算し、サブの固定値は除いています。別の音動機を使う場合や5番を攻撃力%にする場合は、数値よりサブの回数を目安にしてください。</p>
+          <p class="muted">参考　<a href="https://wikiwiki.jp/zenless/アリス" target="_blank" rel="noopener">アリスの能力</a> ／ <a href="https://wikiwiki.jp/zenless/ドライバディスク" target="_blank" rel="noopener">ディスクの数値</a> ／ <a href="https://gamewith.jp/zenless/502052" target="_blank" rel="noopener">モチーフと装備例</a>。3段階の目標は当サイトの独自目安です。</p>
+        </details>
+        </details>
+      </div>`:''}
       <div class="agent-notes">
         <h4>育成素材 <span>Lv.1からの累計</span></h4>
         <dl>
@@ -2694,7 +2869,31 @@ $('restoreBackup').onclick=()=>{try{let o=JSON.parse($('backupText').value);if(o
 
 
 // 溝と中心の図案で見分ける、セットごとのレコード。
-const stageNames={star:'従者と私兵',wing:'従者と私兵',snow:'蛟竜と戦車',prison:'蛟竜と戦車',cloud:'口撃と剣戟',mountain:'口撃と剣戟',dawn:'鉄則と暴拳',moon:'鉄則と暴拳',fang:'悪拳と凶銃'};
+const stageNames={star:'従者と私兵',wing:'従者と私兵',snow:'蛟竜と戦車',prison:'蛟竜と戦車',cloud:'口撃と剣戟',mountain:'口撃と剣戟',dawn:'鉄則と暴拳',moon:'鉄則と暴拳',fang:'悪拳と凶銃',
+  shock:'狩人と忠犬',
+  wood:'高塔と巨砲',
+  anthem:'幻惑と鉄壁',
+  aria:'幻惑と鉄壁',
+  salon:'パイロット&アーマード',
+  sky:'パイロット&アーマード',
+  feather:'背骨と鉤爪',
+  rose:'背骨と鉤爪',
+  hormone:'悪拳と凶銃',
+  thunder:'狩人と忠犬',
+  soul:'高塔と巨砲',
+  inferno:'狂人と追従者',
+  puffer:'狂人と追従者',
+  polar:'鋭牙と鈍斧',
+  freedom:'鋭牙と鈍斧',
+  chaos:'狩人と凶獣',
+  proto:'狩人と凶獣',
+  blade:'モンスター・デュエット',
+  voice:'モンスター・デュエット',
+  shadow:'遊侠と護衛',
+  song:'遊侠と護衛',
+  chaotic:'怪獣と怪客',
+  swing:'怪獣と怪客'
+};
 const discArt={
   star:['9cb1ff','M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'],
   wing:['ff849b','M3 19Q3 4 22 3L16 9h5l-7 5h3l-7 5zM3 21l9-9'],
@@ -2704,7 +2903,30 @@ const discArt={
   mountain:['ffbf60','M1 20l9-17 5 9 3-5 5 13zM6 12l4-3 4 3'],
   dawn:['ffb758','M12 8C6 0 18 0 12 8M16 12C24 6 24 18 16 12M12 16C18 24 6 24 12 16M8 12C0 18 0 6 8 12M12 8a4 4 0 1 0 .01 0'],
   moon:['ccb3ff','M13 2A10 10 0 1 0 22 15A10 10 0 0 1 13 2M19 3v6M16 6h6'],
-  fang:['ffab72','M3 4l7 2-3 15Q2 14 3 4ZM21 4l-7 2 3 15q5-7 4-17Z']
+  fang:['ffab72','M3 4l7 2-3 15Q2 14 3 4ZM21 4l-7 2 3 15q5-7 4-17Z'],
+  shock:['ffbc52','M14 2L3 14h8l-1 8 11-13h-8z'],
+  wood:['ff8472','M4 21L7 5l7-3 3 6 5 3-7 1-5 8zM11 8h1'],
+  anthem:['ffe4bc','M3 16L14 3l-2 8h9L10 21l2-5z'],
+  aria:['ff83d7','M9 17V5l12-3v12M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 14a3 3 0 1 1-6 0 3 3 0 1 1 6 0'],
+  salon:['7dd9de','M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M2 16h10a3 3 0 1 1-3 3'],
+  sky:['f49ac6','M2 16h20M5 16a7 7 0 0 1 14 0M12 3v2M3 6l2 2m16-2-2 2M6 20h12'],
+  feather:['ff99cb','M3 22L18 6M5 19C3 5 15 2 22 2l-2 8-7 2h5Q15 19 5 19Z'],
+  rose:['f38891','M12 2l4 4 6 1-2 7-8 8-8-8-2-7 6-1zM7 8l5 8 5-8-5 2z'],
+  hormone:['ff956c','M12 21L3 11Q0 2 8 4l4 4 4-4q8-2 5 7zM3 12h5l2-3 4 6 2-3h5'],
+  thunder:['8bbdff','M3 8l5-5h8l5 5v8l-5 5H8l-5-5zM14 4l-6 9h5l-2 7 6-10h-5z'],
+  soul:['ffb862','M12 2l9 4-1 9-8 7-8-7-1-9zM12 6l4 5-4 6-4-6z'],
+  inferno:['ff865e','M12 2C13 10 4 9 4 15a8 8 0 1 0 16 0l-3-8-3 5zM9 20l3-6 3 6'],
+  puffer:['87dfea','M3 12l9-9 9 9-9 9zM7 12h10m-5-5v10'],
+  polar:['82d5fc','M12 2v20M3 7l18 10M3 17L21 7M8 4l4 4 4-4M8 20l4-4 4 4'],
+  freedom:['72dff2','M21 4L9 7v11a3 3 0 1 1-3-3h3M9 11l12-3v7a3 3 0 1 1-3-3h3V4'],
+  chaos:['ff7dba','M3 4l7 7-7 9 9-6 9 6-7-9 7-7-9 5z'],
+  proto:['e4b974','M12 2l9 4v7l-9 9-9-9V6zM7 12l4 4 6-7'],
+  blade:['b49aff','M4 20L20 4l-2 7-8 7zM4 11l9 9M3 21l4-4'],
+  voice:['ef92d3','M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM3 3l3 3m12 12 3 3'],
+  shadow:['a4acfd','M4 5l8 7-8 7M12 5l8 7-8 7'],
+  song:['f4d78c','M12 2l9 10-9 10-9-10zM8 12h8M12 7v10'],
+  chaotic:['cd90fd','M12 2C2 4 2 20 12 22c10-2 10-18 0-20zM4 12h16M12 7v10'],
+  swing:['b8e975','M3 9h4v6H3zM10 4h4v16h-4zM17 7h4v10h-4z']
 };
 // 一覧と比較表と判定で、用途が異なっても同じセット名を使う。
 const discImages=Object.fromEntries(discThumbs.map((key,i)=>[key,sets[i][0]]));
@@ -2738,11 +2960,50 @@ document.querySelectorAll('#diskcards article').forEach((card,i)=>{
 
 
 function colorGrade(el){const val=el.textContent.trim()[0];const grade={'◎':3,'○':2,'△':1,'×':0}[val];if(grade!==undefined)el.classList.add('grade-'+grade)}
-document.querySelectorAll('#matrix td').forEach(colorGrade);
-const originalMobileDisk=mobileDisk;
-mobileDisk=function(){originalMobileDisk();document.querySelectorAll('#mobileStatList b').forEach(colorGrade)};$('mobileDiskView').onchange=mobileDisk;mobileDisk();
-
-document.querySelectorAll('#matrix tr:first-child th:not(:first-child)').forEach((h,i)=>h.insertAdjacentHTML('afterbegin',gameDisc(discThumbs[i])));
+// 早見表もカードも、汎用保存判定と同じ4〜6番・サブ評価を使う。
+const matrixHeaders=['会心率','会心<br>ダメージ','防御力<br>%','防御力<br>固定値','攻撃力<br>%','攻撃力<br>固定値','HP<br>%','HP<br>固定値','異常<br>マスタリー','貫通値'];
+function mainChoices(value){
+  return value.split(' / ').map(v=>'<span>'+v+'</span>').join('<wbr>');
+}
+function discMatrix(){
+  const heads=['セット名・用途','4番メイン','5番メイン','6番メイン',...matrixHeaders];
+  const head=heads.map((label,i)=>'<th scope="col"'+(i<4?'':' aria-label="'+stats[i-4]+'"')+'>'+label+'</th>').join('');
+  const rows=sets.map((s,i)=>{
+    const title=gameDisc(discThumbs[i])+'<div>'+s[0]+'<small>'+s[1]+'</small></div>';
+    const mains=s.slice(2,5).map(v=>'<td class="keep-main">'+mainChoices(v)+'</td>').join('');
+    const grades=s[5].map((v,j)=>'<td title="'+stats[j]+' '+mark(v)+'">'+mark(v)+'</td>').join('');
+    return '<tr><th scope="row"><div class="disk-name">'+title+'</div></th>'+mains+grades+'</tr>';
+  }).join('');
+  return '<thead><tr>'+head+'</tr></thead><tbody>'+rows+'</tbody>';
+}
+$('matrix').innerHTML=discMatrix();
+const diskRows=[...$('matrix').tBodies[0].rows];
+const diskCards=[...$('diskcards').children];
+const diskKeywords=sets.map((s,i)=>[...s.slice(0,5),suitable[i][0],stageNames[discThumbs[i]],...stats.filter((_,j)=>s[5][j]>=.4)].join(' ').toLowerCase());
+function filterDiscs(){
+  const query=$('search').value.trim().toLowerCase();
+  const term=query|| (mq.matches?'':$('diskFilter').value.trim().toLowerCase());
+  const shown=new Set();
+  let count=0;
+  diskRows.forEach((row,i)=>{
+    const match=diskKeywords[i].includes(term)||!!query&&suitable[i][1].toLowerCase().includes(query);
+    row.hidden=diskCards[i].hidden=!match;
+    if(match){shown.add(sets[i][0]);count++}
+  });
+  $('diskCount').textContent=shown.size+'セット ／ '+count+'用途';
+  $('diskFilter').disabled=!!query;
+  $('diskEmpty').hidden=!!count;
+  $('matrix').parentElement.hidden=!count;
+  $('matrix').parentElement.scrollTop=0;
+  $('diskDetails').hidden=!count;
+  if(mq.matches||query)$('diskDetails').open=true;
+}
+$('diskDetails').open=mq.matches;
+$('diskFilter').addEventListener('input',filterDiscs);
+$('search').addEventListener('input',filterDiscs);
+mq.addEventListener('change',()=>{$('diskDetails').open=mq.matches;filterDiscs()});
+filterDiscs();
+document.querySelectorAll('#matrix td:not(.keep-main)').forEach(colorGrade);
 // S級ディスク。重みは stats 順の独自指標。セット適性とメイン適性は別に判定する。
 const judgeSets = [
   {name:sets[0][0],art:'star',uses:[0]},
@@ -2751,11 +3012,32 @@ const judgeSets = [
   {name:sets[4][0],art:'prison',uses:[4,5]},
   {name:sets[6][0],art:'cloud',uses:[6,7]},
   {name:sets[8][0],art:'mountain',uses:[8]},
-  {name:'ショックスター・ディスコ',art:'shock',uses:[]},
-  {name:'ウッドペッカー・エレクトロ',art:'wood',uses:[]},
+  {name:sets[16][0],art:'shock',uses:[16,17]},
+  {name:sets[18][0],art:'wood',uses:[18,19,20]},
   {name:sets[9][0],art:'dawn',uses:[9,10]},
   {name:sets[11][0],art:'moon',uses:[11,12,13]},
-  {name:sets[14][0],art:'fang',uses:[14,15]}
+  {name:sets[14][0],art:'fang',uses:[14,15]},
+  {name:sets[21][0],art:'anthem',uses:[21]},
+  {name:sets[22][0],art:'aria',uses:[22]},
+  {name:sets[23][0],art:'salon',uses:[23]},
+  {name:sets[24][0],art:'sky',uses:[24]},
+  {name:sets[25][0],art:'feather',uses:[25,26]},
+  {name:sets[27][0],art:'rose',uses:[27]},
+  {name:sets[28][0],art:'hormone',uses:[28,29]},
+  {name:sets[30][0],art:'thunder',uses:[30,31]},
+  {name:sets[32][0],art:'soul',uses:[32]},
+  {name:sets[33][0],art:'inferno',uses:[33,34]},
+  {name:sets[35][0],art:'puffer',uses:[35,36,37,38]},
+  {name:sets[39][0],art:'polar',uses:[39]},
+  {name:sets[40][0],art:'freedom',uses:[40,41]},
+  {name:sets[42][0],art:'chaos',uses:[42]},
+  {name:sets[43][0],art:'proto',uses:[43]},
+  {name:sets[44][0],art:'blade',uses:[44]},
+  {name:sets[45][0],art:'voice',uses:[45]},
+  {name:sets[46][0],art:'shadow',uses:[46]},
+  {name:sets[47][0],art:'song',uses:[47,48]},
+  {name:sets[49][0],art:'chaotic',uses:[49]},
+  {name:sets[50][0],art:'swing',uses:[50,51,52,53,54]}
 ];
 const judgeAgents={
   sun:{kind:'sun',roles:['鋭撃・会心重視','防御力重視'],four:['star'],two:['wood','star'],
