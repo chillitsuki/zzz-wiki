@@ -317,7 +317,7 @@ function setupOfficial(plan,storage,manual){
     try{result=m.parse([data],old,crypto.randomUUID())}
     catch(e){notice('取り込み中止　'+explain(e));return {status:'shown'}}
     const unanchored=old&&m.keys.every(c=>!old.channels[c].rows.length);
-    if((!link||unanchored)&&!confirm('今ログイン中のWikiに公式統計を保存して、このブラウザと連携しますか？\n'+
+    if((!link||unanchored)&&!(window.archiveLocale?.confirm??window.confirm)('今ログイン中のWikiに公式統計を保存して、このブラウザと連携しますか？\n'+
       describe(result)+'\n公式とWikiの両方がご自身のアカウントか確認してください。過去のS級がない場合は次回も確認します。')){
       notice('取り込みをキャンセルしました。');return {status:'shown'};
     }
@@ -344,7 +344,7 @@ function setupOfficial(plan,storage,manual){
         ${r.changed||imageCount?'<button id="ofCommit">差分を保存</button>':''} <button id="ofCancel">キャンセル</button>`;
       el('Cancel').onclick=()=>box.replaceChildren();
       if(el('Commit'))el('Commit').onclick=async()=>{
-        if(!confirm('同じ公式アカウントの統計と確認しましたか？ 凸計画は変更しません。'))return;
+        if(!(window.archiveLocale?.confirm??window.confirm)('同じ公式アカウントの統計と確認しましたか？ 凸計画は変更しません。'))return;
         try{await save(r,values,gen);box.replaceChildren()}catch{if(gen===epoch)notice(err)}
       };
     }catch(e){if(gen===epoch)box.textContent=explain(e)}
@@ -483,7 +483,7 @@ function setupOfficial(plan,storage,manual){
     btn.onclick=async()=>{
       const chosen=Array.from(box.querySelectorAll('input:checked'),input=>fields[+input.value]);
       if(!chosen.length){el('Status').textContent='反映する項目を選んでください。';return}
-      if(!confirm('選択した現在値で凸計画を更新しますか？'))return;
+      if(!(window.archiveLocale?.confirm??window.confirm)('選択した現在値で凸計画を更新しますか？'))return;
       btn.disabled=true;
       const live=()=>gen===epoch&&doc===store.values.snapshot&&btn.isConnected;
       try{
