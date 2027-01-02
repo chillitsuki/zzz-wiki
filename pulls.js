@@ -331,7 +331,7 @@ function setupPulls(plan,storage){
     if(button.dataset.page){page+=Number(button.dataset.page);render();show(el('List'));return}
     const id=button.closest('[data-id]').dataset.id;
     if(button.dataset.action==='delete'){
-      if(confirm('この履歴を削除しますか？ 反映済みの凸計画は変わりません。')&&store.edit({[id]:{rev:uuid(),deleted:true}})){
+      if((window.archiveLocale?.confirm??window.confirm)('この履歴を削除しますか？ 反映済みの凸計画は変わりません。')&&store.edit({[id]:{rev:uuid(),deleted:true}})){
         cancel();render();message('履歴を削除しました。');
       }
     }else if(button.dataset.action==='review')inspect(id);
@@ -423,8 +423,8 @@ function setupPulls(plan,storage){
       rows:read().sort((a,b)=>a.time.localeCompare(b.time))};
     if(b.rows.some(r=>r.hit==='special'&&(!m.special(b.channel)||r.rank!=='S')))return fail('特別確定PUは独占再上映・音動機再奏のS級のみ指定できます。');
     if(!m.valid(id,b))return fail('日時・名前・ランク・種類と数値を確認してください。UIDやURLは登録できません。');
-    if(duplicates()&&!confirm('同時刻・同名の重複候補があります。別の獲得としてすべて残しますか？'))return;
-    if((photo||rev)&&!confirm(b.rows.length+'件の内容と順序を確認しましたか？ 履歴のみ保存します。'))return;
+    if(duplicates()&&!(window.archiveLocale?.confirm??window.confirm)('同時刻・同名の重複候補があります。別の獲得としてすべて残しますか？'))return;
+    if((photo||rev)&&!(window.archiveLocale?.confirm??window.confirm)(b.rows.length+'件の内容と順序を確認しましたか？ 履歴のみ保存します。'))return;
     if(!store.edit({[id]:b}))return fail('保存できません。保存状態を確認してください。');
     cancel();page=0;filter.value=b.channel;filter.onchange();message('履歴を保存しました。凸計画は変更していません。');
     if(plan.values['receipt:'+id])inspect(id);else show(el('Stats'));
@@ -460,7 +460,7 @@ function setupPulls(plan,storage){
     if(el('Apply'))el('Apply').onclick=async()=>{
       const selected=Array.from(review.querySelectorAll('input:checked'),n=>fields[+n.value]);
       if(!selected.length){el('Notice').textContent='反映する項目を選んでください。';return}
-      if(!confirm('選択した'+selected.length+'項目だけを一度反映します。よろしいですか？'))return;
+      if(!(window.archiveLocale?.confirm??window.confirm)('選択した'+selected.length+'項目だけを一度反映します。よろしいですか？'))return;
       const active=()=>preview===ticket&&db===store.values;
       const patch=Object.fromEntries(selected.map(([k,,v])=>[k,v]));
       patch[receipt]={rev:db[id].rev,fields:selected};

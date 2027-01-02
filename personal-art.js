@@ -214,7 +214,7 @@
     if (file) change(file);
   };
   remove.onclick = () => {
-    if (confirm('このブラウザの個人画像だけを削除しますか？ 進捗や変調履歴、他の端末には影響しません。')) change(null);
+    if ((window.archiveLocale?.confirm??window.confirm)('このブラウザの個人画像だけを削除しますか？ 進捗や変調履歴、他の端末には影響しません。')) change(null);
   };
   window.personalArt = {open};
 })();
