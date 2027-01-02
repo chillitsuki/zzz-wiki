@@ -16,7 +16,7 @@ const {agents,teams,lists,keys,marks}=vm.runInNewContext(data+`
   ({agents:agentGuides.map(g=>({g,html:agentPanel(g)})),marks:archiveMarks,
     teams:teamGuides.map(t=>({t,html:teamCard(t)})),lists,keys:syncKeys()})`,
   {period:weekly=>weekly?'2026-12-14':'2026-12-17'});
-assert.equal(Object.keys(marks).length,47);
+assert.equal(Object.keys(marks).length,65);
 // 用途が分かれるセットも、一覧・比較表で画像キーを欠落させない。
 const discData=segment('const sets=', 'const suitable=')+
   segment('const discThumbs=', 'const agentGuides =')+

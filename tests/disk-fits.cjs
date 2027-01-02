@@ -28,11 +28,21 @@ const {chromium}=require('playwright');
     assert.equal(await rows.count(),32);
     assert.equal(await page.locator('#diskDetails').isVisible(),false);
     assert.equal(await page.locator('#fitCount').textContent(),'32セット ／ 65人');
-    assert.deepEqual(new Set(await rows.locator('[data-art]').evaluateAll(els=>els.map(e=>e.dataset.art))),sets);
+    assert.deepEqual(new Set(await rows.locator('th [data-art]').evaluateAll(els=>els.map(e=>e.dataset.art))),sets);
     const options=await select.locator('option').allTextContents();
     assert.equal(options.shift(),'全キャラ');
     assert.equal(new Set(options).size,65);
     assert.equal(options.length,65);
+    const checkIcons=async expected=>{
+      const chips=rows.locator('.fit-names span:not(.fit-none)');
+      const icons=await chips.evaluateAll(els=>els.map(el=>{
+        const icon=el.querySelector('svg.archive-badge[aria-hidden="true"]');
+        return [el.textContent.replace(/^[◎○] /,''),icon?.dataset.art];
+      }));
+      assert.deepEqual(new Set(icons.map(([,key])=>key)),new Set(expected));
+      for(const [name,key] of icons)assert.equal(key,name);
+    };
+    await checkIcons(options);
     for(const row of await rows.all()){
       const [four,two]=await row.locator('.fit-names').evaluateAll(cells=>cells.map(c=>
         [...c.querySelectorAll('span')].map(el=>el.textContent.replace(/^[◎○] /,''))));
@@ -50,6 +60,7 @@ const {chromium}=require('playwright');
     for(const name of options){
       await select.selectOption({label:name});
       assert.deepEqual(await names(),[name]);
+      await checkIcons([name]);
       assert.ok(await rows.first().locator('.fit-first').count(),name);
       assert.ok(await rows.locator('td:last-child span:not(.fit-none)').count(),name);
     }
